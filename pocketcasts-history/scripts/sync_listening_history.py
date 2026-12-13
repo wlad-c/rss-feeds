@@ -689,6 +689,7 @@ def sync_docs() -> None:
         "episode-themes.json",
         "notes.json",
         "notes-meta.json",
+        "word-cloud.json",
     ):
         src = TABLES / name
         if src.exists():

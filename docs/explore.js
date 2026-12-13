@@ -65,6 +65,7 @@
     episodeThemes: null,
     episodeThemeWeights: null,
     notes: null,
+    wordCloud: null,
     themeById: {},
     activeTheme: "",
     focusedParentId: "",
@@ -73,6 +74,8 @@
     themeMatchPageSize: 25,
     _themeMatchThemeId: "",
     _themeShowsThemeId: "",
+    _wordCloudHitRegions: null,
+    _wordCloudLayoutKey: "",
     metric: "episodes", // "episodes" | "hours"
     chartPeriod: {
       from: "",
@@ -131,7 +134,7 @@
 
   const $ = (sel, el = document) => el.querySelector(sel);
   const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
-  const JUMP_TARGETS = ["trends", "shows", "themes", "patterns", "explorePanel"];
+  const JUMP_TARGETS = ["trends", "shows", "themes", "words", "patterns", "explorePanel"];
   const TAB_MQ = window.matchMedia("(max-width: 860px)");
   let activeTabId = "trends";
   let sectionScrollSpy = null;
@@ -178,6 +181,10 @@
     }
     requestAnimationFrame(() => {
       resizeAllCharts();
+      if (id === "words") {
+        state._wordCloudLayoutKey = "";
+        renderWordCloud();
+      }
       requestAnimationFrame(resizeAllCharts);
     });
   }
@@ -811,6 +818,7 @@
       renderCountryChart();
       renderDurationChart();
       renderHeatmap();
+      renderWordCloud();
     } catch (err) {
       console.error("period render failed", err);
     } finally {
@@ -1931,6 +1939,8 @@
           ? "Daily episode count for the selected period. Darker = more listens."
           : "Daily episode count for the last ~12 months. Darker = more listens.";
     }
+    const wcTitle = $("#wordCloudTitle");
+    if (wcTitle) wcTitle.textContent = hours ? "By hours" : "By episodes";
   }
 
   async function loadJSON(path) {
@@ -3564,6 +3574,215 @@
     }));
   }
 
+  function wordCloudScoredTerms(limit = 90) {
+    const doc = state.wordCloud;
+    if (!doc?.terms?.length) return [];
+    const matched = matchedEpisodeIndexes();
+    const nEp = state.episodes?.length || 0;
+    const mask = new Uint8Array(nEp);
+    for (let k = 0; k < matched.length; k++) mask[matched[k]] = 1;
+    const hoursArr = state._epHours;
+    const hoursMode = metricIsHours();
+    const out = [];
+    for (const term of doc.terms) {
+      const idxs = term.i || [];
+      let eps = 0;
+      let hours = 0;
+      for (let j = 0; j < idxs.length; j++) {
+        const i = idxs[j];
+        if (i < 0 || i >= nEp || !mask[i]) continue;
+        eps += 1;
+        hours += hoursArr ? hoursArr[i] : 0;
+      }
+      const weight = hoursMode ? hours : eps;
+      if (weight <= 0) continue;
+      out.push({
+        w: term.w,
+        eps,
+        hours: Math.round(hours * 10) / 10,
+        weight,
+      });
+    }
+    out.sort((a, b) => b.weight - a.weight || a.w.localeCompare(b.w));
+    return out.slice(0, limit);
+  }
+
+  function layoutWordCloud(terms, width, height) {
+    const placed = [];
+    if (!terms.length || width < 40 || height < 40) return placed;
+    const maxW = Math.max(...terms.map((t) => t.weight), 1);
+    const minW = Math.min(...terms.map((t) => t.weight), maxW);
+    const span = Math.max(maxW - minW, 1e-6);
+    const cx = width / 2;
+    const cy = height / 2;
+    const canvas = document.createElement("canvas");
+    const measure = canvas.getContext("2d");
+    const pad = 3;
+    const hits = (x, y, w, h) => {
+      const left = x - w / 2 - pad;
+      const right = x + w / 2 + pad;
+      const top = y - h / 2 - pad;
+      const bottom = y + h / 2 + pad;
+      for (const p of placed) {
+        if (left < p.right && right > p.left && top < p.bottom && bottom > p.top) {
+          return true;
+        }
+      }
+      return left < 4 || right > width - 4 || top < 4 || bottom > height - 4;
+    };
+
+    terms.forEach((term, idx) => {
+      const t = (term.weight - minW) / span;
+      const fontSize = Math.round(12 + Math.pow(t, 0.65) * Math.min(42, width * 0.055));
+      measure.font = `600 ${fontSize}px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif`;
+      const tw = measure.measureText(term.w).width;
+      const th = fontSize * 1.15;
+      let x = cx;
+      let y = cy;
+      let found = false;
+      if (idx === 0) {
+        found = !hits(x, y, tw, th);
+      }
+      if (!found) {
+        const step = 6;
+        for (let r = step; r < Math.max(width, height) && !found; r += step) {
+          const turns = Math.ceil((2 * Math.PI * r) / step);
+          for (let k = 0; k < turns; k++) {
+            const ang = (k / turns) * Math.PI * 2 + idx * 0.35;
+            x = cx + Math.cos(ang) * r * 0.92;
+            y = cy + Math.sin(ang) * r * 0.72;
+            if (!hits(x, y, tw, th)) {
+              found = true;
+              break;
+            }
+          }
+        }
+      }
+      if (!found) return;
+      placed.push({
+        ...term,
+        x,
+        y,
+        fontSize,
+        tw,
+        th,
+        left: x - tw / 2 - pad,
+        right: x + tw / 2 + pad,
+        top: y - th / 2 - pad,
+        bottom: y + th / 2 + pad,
+        colorIdx: idx % CATEGORICAL.length,
+      });
+    });
+    return placed;
+  }
+
+  function renderWordCloud() {
+    const canvas = $("#wordCloudCanvas");
+    const empty = $("#wordCloudEmpty");
+    const note = $("#wordCloudNote");
+    const legend = $("#wordCloudLegend");
+    if (!canvas) return;
+
+    if (!state.wordCloud?.terms?.length) {
+      state._wordCloudHitRegions = [];
+      if (empty) {
+        empty.hidden = false;
+        empty.textContent = "Word cloud data is not available yet.";
+      }
+      if (note) note.textContent = "Run the word-cloud build to populate this view.";
+      if (legend) legend.textContent = "";
+      const ctx = canvas.getContext("2d");
+      ctx && ctx.clearRect(0, 0, canvas.width, canvas.height);
+      return;
+    }
+
+    const box = $("#wordCloudBox");
+    const cssW = Math.max(280, Math.floor(box?.clientWidth || canvas.clientWidth || 640));
+    const cssH = Math.max(260, Math.floor(box?.clientHeight || 420));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(cssW * dpr);
+    canvas.height = Math.floor(cssH * dpr);
+    canvas.style.width = `${cssW}px`;
+    canvas.style.height = `${cssH}px`;
+
+    const scored = wordCloudScoredTerms(isTabMode() ? 70 : 90);
+    const key = `${chartPeriodKey()}|${state.metric}|${cssW}x${cssH}|${scored
+      .slice(0, 12)
+      .map((t) => t.w)
+      .join(",")}`;
+    let placed = state._wordCloudHitRegions;
+    if (!placed || state._wordCloudLayoutKey !== key) {
+      placed = layoutWordCloud(scored, cssW, cssH);
+      state._wordCloudHitRegions = placed;
+      state._wordCloudLayoutKey = key;
+    }
+
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, cssW, cssH);
+
+    if (!placed.length) {
+      if (empty) {
+        empty.hidden = false;
+        empty.textContent = "No words match the current filters.";
+      }
+      if (legend) legend.textContent = "";
+      if (note) {
+        note.textContent = metricIsHours()
+          ? "No transcript/title phrases under the current filters."
+          : "No transcript/title phrases under the current filters.";
+      }
+      return;
+    }
+    if (empty) empty.hidden = true;
+
+    const dark = document.documentElement.getAttribute("data-theme") === "dark";
+    const palette = dark ? CATEGORICAL_DARK : CATEGORICAL;
+    for (const p of placed) {
+      ctx.font = `600 ${p.fontSize}px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif`;
+      ctx.fillStyle = palette[p.colorIdx % palette.length];
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.globalAlpha = 0.92;
+      ctx.fillText(p.w, p.x, p.y);
+    }
+    ctx.globalAlpha = 1;
+
+    const top = placed[0];
+    if (note) {
+      note.textContent = metricIsHours()
+        ? `Top: ${top.w} (${fmtHours(top.hours)}h) · ${placed.length} phrases from titles + transcripts`
+        : `Top: ${top.w} (${fmt(top.eps)} episodes) · ${placed.length} phrases from titles + transcripts`;
+    }
+    if (legend) {
+      legend.textContent = "Tap a word to search episodes. Non-English terms are translated to English.";
+    }
+  }
+
+  function wordCloudPointerTerm(evt) {
+    const canvas = $("#wordCloudCanvas");
+    const regions = state._wordCloudHitRegions;
+    if (!canvas || !regions?.length) return null;
+    const rect = canvas.getBoundingClientRect();
+    const x = ((evt.clientX - rect.left) / rect.width) * (canvas.clientWidth || rect.width);
+    const y = ((evt.clientY - rect.top) / rect.height) * (canvas.clientHeight || rect.height);
+    for (let i = regions.length - 1; i >= 0; i--) {
+      const p = regions[i];
+      if (x >= p.left && x <= p.right && y >= p.top && y <= p.bottom) return p;
+    }
+    return null;
+  }
+
+  function applyWordCloudSearch(term) {
+    if (!term?.w) return;
+    const q = term.w;
+    const input = $("#periodQ");
+    if (input) input.value = q;
+    state.themeMatchPage = 0;
+    patchChartPeriod({ q });
+    goToSection("explorePanel");
+  }
+
   function renderHeatmap() {
     const cells = heatmapCells();
     const host = $("#heatmap");
@@ -4352,7 +4571,9 @@
 
     $("#themeToggle")?.addEventListener("click", () => {
       applyTheme(isDark() ? "light" : "dark");
+      state._wordCloudLayoutKey = "";
       rerenderCharts();
+      renderWordCloud();
     });
     $$("[data-metric]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -4360,6 +4581,37 @@
         applyMetric(btn.dataset.metric);
       });
     });
+    const wcCanvas = $("#wordCloudCanvas");
+    if (wcCanvas) {
+      wcCanvas.addEventListener("click", (evt) => {
+        const hit = wordCloudPointerTerm(evt);
+        if (hit) applyWordCloudSearch(hit);
+      });
+      wcCanvas.addEventListener("pointermove", (evt) => {
+        const hit = wordCloudPointerTerm(evt);
+        wcCanvas.style.cursor = hit ? "pointer" : "default";
+        const legend = $("#wordCloudLegend");
+        if (!legend) return;
+        if (hit) {
+          legend.textContent = metricIsHours()
+            ? `${hit.w} — ${fmtHours(hit.hours)}h across ${fmt(hit.eps)} episodes`
+            : `${hit.w} — ${fmt(hit.eps)} episodes` +
+              (hit.hours ? ` · ${fmtHours(hit.hours)}h` : "");
+        } else {
+          legend.textContent =
+            "Tap a word to search episodes. Non-English terms are translated to English.";
+        }
+      });
+    }
+    window.addEventListener(
+      "resize",
+      () => {
+        if (!state.wordCloud) return;
+        state._wordCloudLayoutKey = "";
+        if (!isTabMode() || activeTabId === "words") renderWordCloud();
+      },
+      { passive: true }
+    );
     $("#periodDatesBtn")?.addEventListener("click", (e) => {
       e.preventDefault();
       e.stopPropagation();
@@ -4529,6 +4781,7 @@
         d.episodeThemeWeights || null,
         d.notes || null,
         d.countries || null,
+        d.wordCloud || null,
       ];
     }
     return Promise.all([
@@ -4540,6 +4793,7 @@
       loadJSON("tables/episode-theme-weights.json").catch(() => null),
       loadJSON("tables/notes.json").catch(() => null),
       loadJSON("tables/podcast-countries.json").catch(() => null),
+      loadJSON("tables/word-cloud.json").catch(() => null),
     ]);
   }
 
@@ -4556,8 +4810,17 @@
     syncTabMode();
     $("#bootStatus").textContent = "Loading listening history…";
     try {
-      const [agg, episodes, podcasts, themesDoc, episodeThemes, episodeThemeWeights, notes, countriesDoc] =
-        await loadAll();
+      const [
+        agg,
+        episodes,
+        podcasts,
+        themesDoc,
+        episodeThemes,
+        episodeThemeWeights,
+        notes,
+        countriesDoc,
+        wordCloud,
+      ] = await loadAll();
       state.agg = agg;
       state.episodes = episodes;
       state.podcasts = podcasts;
@@ -4566,6 +4829,7 @@
       state.episodeThemeWeights = episodeThemeWeights;
       state.notes = notes || {};
       state.countriesDoc = countriesDoc || { byPodcast: {}, byAuthor: {} };
+      state.wordCloud = wordCloud;
       state._periodIndex = null;
       invalidateChartStats();
       const flat = themesDoc?.flat || [];
@@ -4595,6 +4859,7 @@
       renderCountryChart();
       renderDurationChart();
       renderHeatmap();
+      renderWordCloud();
       renderThemeChart();
       renderThemeYearChart();
       renderThemePodcastCharts();

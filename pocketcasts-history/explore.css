@@ -1995,6 +1995,7 @@ footer {
 body:not(.ready) .charts-block,
 body:not(.ready) #explorePanel,
 body:not(.ready) #themes,
+body:not(.ready) #words,
 body:not(.ready) #shows {
   opacity: 0.4;
 }
@@ -2002,11 +2003,88 @@ body:not(.ready) #shows {
 /* Filter changes: keep controls snappy; charts catch up in the background. */
 body.is-filtering .charts-block,
 body.is-filtering #themes,
+body.is-filtering #words,
 body.is-filtering #shows,
 body.is-filtering #explorePanel .ep-list {
   opacity: 0.72;
   transition: opacity 120ms var(--ease-out);
   pointer-events: none;
+}
+
+/* ——— Word cloud ——— */
+.word-cloud-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+}
+
+.word-cloud-toolbar h3 {
+  margin: 0;
+}
+
+.word-cloud-toolbar .panel-note {
+  margin: 0;
+  flex: 1 1 12rem;
+  text-align: right;
+}
+
+.word-cloud-box {
+  position: relative;
+  width: 100%;
+  min-height: 320px;
+  height: min(62vh, 560px);
+  border-radius: 14px;
+  background:
+    radial-gradient(120% 80% at 10% 0%, color-mix(in srgb, var(--system-blue) 10%, transparent), transparent 55%),
+    radial-gradient(90% 70% at 90% 100%, color-mix(in srgb, var(--system-teal, #30B0C7) 8%, transparent), transparent 50%),
+    var(--grouped-bg-elevated, transparent);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.word-cloud-box canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.word-cloud-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 24px;
+  text-align: center;
+  color: var(--secondary-label);
+  pointer-events: none;
+}
+
+.word-cloud-empty[hidden] {
+  display: none !important;
+}
+
+.word-cloud-legend {
+  margin-top: 10px;
+  min-height: 1.25rem;
+  font-size: 0.8125rem;
+  color: var(--secondary-label);
+}
+
+@media (max-width: 860px) {
+  .word-cloud-toolbar .panel-note {
+    text-align: left;
+  }
+
+  .word-cloud-box {
+    min-height: 280px;
+    height: min(54vh, 440px);
+  }
 }
 body.is-filtering #periodSummary {
   opacity: 0.85;
