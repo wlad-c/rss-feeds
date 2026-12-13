@@ -49,6 +49,7 @@ python3 -m http.server 8765
 - [Excel workbook](./PocketCasts_Listening_History.xlsx)
 - [Aggregates JSON](./tables/aggregates.json)
 - [Themes JSON](./tables/themes.json) — suggested topics across listened episodes
+- [Word cloud JSON](./tables/word-cloud.json) — English title/transcript phrases for the Words tab
 - [Notes / transcripts JSON](./tables/notes.json) — RSS show notes + published transcripts where available
 - [History coverage](./tables/coverage.json) — account stats + years probed (2010–2018 empty)
 - [Played without timestamp](./tables/played_without_listen_timestamp.json) — marked-played episodes with no listen date
@@ -79,6 +80,7 @@ python3 scripts/selective_stt.py --engine auto --max-episodes 40 --max-minutes 4
 
 # 4) Rebuild flat themes using full text when available
 python3 scripts/rebuild_theme_hierarchy.py
+python3 scripts/build_word_cloud.py
 
 # 5) Sync slim tables into docs/ for Pages
 python3 scripts/sync_docs_tables.py

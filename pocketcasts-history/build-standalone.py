@@ -28,6 +28,7 @@ def main() -> None:
     episode_theme_weights_path = ROOT / "tables/episode-theme-weights.json"
     notes_path = ROOT / "tables/notes.json"
     countries_path = ROOT / "tables/podcast-countries.json"
+    word_cloud_path = ROOT / "tables/word-cloud.json"
     themes = json.loads(themes_path.read_text(encoding="utf-8")) if themes_path.exists() else None
     episode_themes = (
         json.loads(episode_themes_path.read_text(encoding="utf-8"))
@@ -42,6 +43,9 @@ def main() -> None:
     notes = json.loads(notes_path.read_text(encoding="utf-8")) if notes_path.exists() else {}
     countries = (
         json.loads(countries_path.read_text(encoding="utf-8")) if countries_path.exists() else None
+    )
+    word_cloud = (
+        json.loads(word_cloud_path.read_text(encoding="utf-8")) if word_cloud_path.exists() else None
     )
 
     # Optional local webfonts (Apple redesign uses system SF stack; keep for any leftovers).
@@ -92,6 +96,7 @@ def main() -> None:
             "episodeThemeWeights": episode_theme_weights,
             "notes": notes,
             "countries": countries,
+            "wordCloud": word_cloud,
         },
         separators=(",", ":"),
     )

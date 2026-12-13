@@ -23,6 +23,7 @@ COPY = [
     "podcasts.json",
     "podcast-countries.json",
     "themes.json",
+    "word-cloud.json",
 ]
 
 
