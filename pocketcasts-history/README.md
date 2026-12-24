@@ -124,6 +124,12 @@ python3 scripts/sync_listening_history.py
 
 **Schedule (active):** a Cursor cloud-agent timer runs this around **00:05 Australia/Sydney** (AEST/AEDT) using the existing Cursor `POCKETCAST_*` secrets, then pushes to `main`.
 
+Each sync rewrites `episodes.json` newest-first. Theme tags, notes, word-cloud
+indexes, and transcript `episode_idx` values are remapped or rebuilt in the
+same run. `python3 scripts/audit_transcript_alignment.py` must pass before
+those tables are published — a length/order mismatch shows another episode's
+tags on the current episode.
+
 **GitHub Action (optional mirror):** workflow **Listening Log daily sync** is also on `main` with the same midnight Sydney window + `workflow_dispatch`. It needs repo Actions secrets `POCKETCAST_EMAIL` / `POCKETCAST_PASSWORD`. The Cursor GitHub App cannot create those secrets (API 403 — requires a repo admin session).
 
 ## Rebuild standalone file

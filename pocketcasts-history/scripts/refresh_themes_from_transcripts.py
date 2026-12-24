@@ -215,26 +215,72 @@ def main() -> int:
     if args.adopt_remote_branch:
         adopted = adopt_remote_store(args.adopt_remote_branch.strip())
 
+    sys.path.insert(0, str(SCRIPTS))
+    from episode_index_align import alignment_errors, episode_digest
+    from transcript_store import ensure_sqlite_materialized
+
+    ensure_sqlite_materialized()
     fp = fingerprint()
+    episodes = json.loads((TABLES / "episodes.json").read_text(encoding="utf-8"))
+    episode_fp = {
+        "episodeCount": len(episodes),
+        "episodeDigest": episode_digest(episodes),
+    }
     stamp = load_stamp()
-    same = (
+    theme_errors = alignment_errors(TABLES, episodes)
+    same_store = (
         stamp is not None
         and stamp.get("digest") == fp.get("digest")
         and stamp.get("chars") == fp.get("chars")
     )
-    print(json.dumps({"fingerprint": fp, "stampDigest": (stamp or {}).get("digest"), "same": same, "adopted": adopted}, indent=2))
+    same_episodes = (
+        stamp is not None
+        and stamp.get("episodeDigest") == episode_fp["episodeDigest"]
+        and int(stamp.get("episodeCount") or 0) == episode_fp["episodeCount"]
+    )
+    same = same_store and same_episodes and not theme_errors
+    print(
+        json.dumps(
+            {
+                "fingerprint": fp,
+                "episodeFingerprint": episode_fp,
+                "stampDigest": (stamp or {}).get("digest"),
+                "stampEpisodeDigest": (stamp or {}).get("episodeDigest"),
+                "themeAlignmentErrors": theme_errors,
+                "same": same,
+                "adopted": adopted,
+            },
+            indent=2,
+        )
+    )
 
     if same and not args.force and not adopted:
-        print("unchanged — themes already match transcript store", flush=True)
+        print("unchanged — themes already match transcript store and episodes.json", flush=True)
         return 0
 
     if args.dry_run:
         print("dry-run — would rebuild themes", flush=True)
         return 0
 
-    reason = "force" if args.force else ("adopted-remote" if adopted else "store-changed")
+    if args.force:
+        reason = "force"
+    elif adopted:
+        reason = "adopted-remote"
+    elif theme_errors or not same_episodes:
+        reason = "episodes-changed"
+    else:
+        reason = "store-changed"
     rebuild()
-    write_stamp(fp if not adopted else fingerprint(), reason=reason)
+    stamp_fp = fp if not adopted else fingerprint()
+    episodes = json.loads((TABLES / "episodes.json").read_text(encoding="utf-8"))
+    write_stamp(
+        {
+            **stamp_fp,
+            "episodeCount": len(episodes),
+            "episodeDigest": episode_digest(episodes),
+        },
+        reason=reason,
+    )
     print(f"refreshed themes ({reason})", flush=True)
     return 0
 

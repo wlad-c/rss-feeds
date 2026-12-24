@@ -84,6 +84,10 @@ jobs:
           POCKETCAST_PASSWORD: ${{ secrets.POCKETCAST_PASSWORD }}
         run: python3 pocketcasts-history/scripts/sync_listening_history.py
 
+      - name: Audit episode index alignment
+        if: steps.tz.outputs.should_run == 'true'
+        run: python3 pocketcasts-history/scripts/audit_transcript_alignment.py
+
       - name: Commit and push if changed
         if: steps.tz.outputs.should_run == 'true'
         run: |

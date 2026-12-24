@@ -9,13 +9,51 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+REPO = ROOT.parent
 TABLES = ROOT / "tables"
 TRANSCRIPTS = ROOT / "transcripts"
 DB_PATH = TRANSCRIPTS / "full.sqlite"
 SNIPPET_CHARS = 900
+_LFS_PREFIX = b"version https://git-lfs"
+
+
+def sqlite_is_lfs_pointer(db_path: Path = DB_PATH) -> bool:
+    if not db_path.exists() or db_path.stat().st_size < 32:
+        return False
+    with db_path.open("rb") as fh:
+        return fh.read(32).startswith(_LFS_PREFIX)
+
+
+def sqlite_ready(db_path: Path = DB_PATH) -> bool:
+    return (
+        db_path.exists()
+        and db_path.stat().st_size > 1024
+        and not sqlite_is_lfs_pointer(db_path)
+    )
+
+
+def ensure_sqlite_materialized(db_path: Path = DB_PATH) -> bool:
+    """Materialize Git LFS sqlite when the working tree only has a pointer."""
+    if sqlite_ready(db_path):
+        return True
+    if sqlite_is_lfs_pointer(db_path) or not db_path.exists():
+        try:
+            subprocess.check_call(
+                [
+                    "git",
+                    "lfs",
+                    "pull",
+                    "--include=pocketcasts-history/transcripts/full.sqlite",
+                ],
+                cwd=str(REPO),
+            )
+        except (OSError, subprocess.CalledProcessError) as exc:
+            print(f"git lfs pull failed ({exc})")
+    return sqlite_ready(db_path)
 
 
 def _norm(s: str | None) -> str:

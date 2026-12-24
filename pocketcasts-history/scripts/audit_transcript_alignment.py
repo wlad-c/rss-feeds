@@ -59,7 +59,10 @@ def main() -> None:
     episodes = json.loads((TABLES / "episodes.json").read_text(encoding="utf-8"))
     total_poison = 0
 
-    if DB.exists():
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from transcript_store import ensure_sqlite_materialized, sqlite_ready
+
+    if ensure_sqlite_materialized() and sqlite_ready(DB):
         conn = sqlite3.connect(DB)
         pairs = [
             (int(i), p, e)
@@ -69,6 +72,8 @@ def main() -> None:
         ]
         conn.close()
         total_poison += audit_pairs("full.sqlite", episodes, pairs)
+    elif DB.exists():
+        print("full.sqlite: Git LFS pointer or unreadable — skip sqlite audit")
     else:
         print("full.sqlite: missing")
 
@@ -105,6 +110,14 @@ def main() -> None:
                 total_poison += 1
         else:
             print(f"episode-themes.json: unexpected type {type(et).__name__}")
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from episode_index_align import alignment_errors
+
+    extra = alignment_errors(TABLES, episodes, docs_tables=DOCS)
+    for err in extra:
+        print(f"index-align: {err}")
+    total_poison += len(extra)
 
     print(f"TOTAL_POISON={total_poison}")
     if total_poison:

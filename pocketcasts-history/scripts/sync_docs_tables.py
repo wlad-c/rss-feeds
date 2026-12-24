@@ -7,11 +7,13 @@ Does NOT copy transcripts/full.sqlite (too large for GitHub Pages).
 from __future__ import annotations
 
 import shutil
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "pocketcasts-history" / "tables"
 DST = ROOT / "docs" / "tables"
+SCRIPTS = ROOT / "pocketcasts-history" / "scripts"
 
 COPY = [
     "aggregates.json",
@@ -24,6 +26,7 @@ COPY = [
     "podcast-countries.json",
     "themes.json",
     "word-cloud.json",
+    "episode-index-stamp.json",
 ]
 
 
@@ -41,6 +44,11 @@ def main() -> None:
     if cov.exists():
         shutil.copy2(cov, DST / "transcript-coverage.json")
         print("copied transcript-coverage.json")
+    if str(SCRIPTS) not in sys.path:
+        sys.path.insert(0, str(SCRIPTS))
+    from episode_index_align import assert_aligned
+
+    assert_aligned(SRC, docs_tables=DST)
 
 
 if __name__ == "__main__":

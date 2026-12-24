@@ -71,6 +71,26 @@ With a long show title selected:
 4. `document.documentElement.scrollWidth <= window.innerWidth`
 5. **Desktop / iPad landscape (≥861px):** clicking Show, Country, and Theme opens a full-width dropdown with a scrollable option list (not Paste/AutoFill alone, not a tiny blue stub). Typing filters the list; choosing an option applies it.
 
+## Theme / index alignment ship gate
+
+`episodes.json` is rebuilt newest-first. Theme tags, weights, notes, word-cloud
+episode indexes, and `transcripts/full.sqlite` `episode_idx` values are only
+valid for that exact episode order. Never publish a sync that updates
+`episodes.json` while leaving those tables on an older length or order —
+that paints another episode's tags onto the current one.
+
+Before merging Listening Log data or pipeline changes:
+
+```bash
+python3 pocketcasts-history/scripts/test_episode_index_align.py
+python3 pocketcasts-history/scripts/audit_transcript_alignment.py
+```
+
+Daily sync must remap or rebuild index-keyed artifacts after rewriting
+`episodes.json`. `SKIP_THEMES=1` is ignored when theme rows no longer match
+the episode list. Theme refresh must rebuild when the episode digest changes,
+even if the transcript store fingerprint is unchanged.
+
 ### Deploy note
 
 GitHub Pages serves **`main:/docs`** (this is what users should open). Also force-update **`gh-pages/pocketcasts-history/`** from `docs/`, bump `?v=` **and** the footer `build-stamp`, and purge jsDelivr `index.html` + CSS/JS. **Verify** `cdn.jsdelivr.net/.../index.html` actually shows the new `?v=` — branch CDN can keep serving old HTML for hours; tell users to use **github.io** if edges still clip. Never diagnose layout bugs from a stale CDN tab.
