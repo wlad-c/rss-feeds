@@ -47,6 +47,20 @@ def main() -> None:
     word_cloud = (
         json.loads(word_cloud_path.read_text(encoding="utf-8")) if word_cloud_path.exists() else None
     )
+    n_eps = len(episodes)
+    if isinstance(episode_themes, list) and len(episode_themes) != n_eps:
+        raise SystemExit(
+            f"episode-themes.json length {len(episode_themes)} != episodes {n_eps}"
+        )
+    if isinstance(episode_theme_weights, list) and len(episode_theme_weights) != n_eps:
+        raise SystemExit(
+            f"episode-theme-weights.json length {len(episode_theme_weights)} != episodes {n_eps}"
+        )
+    wc_n = int(((word_cloud or {}).get("meta") or {}).get("episodeCount") or 0)
+    if word_cloud and wc_n and wc_n != n_eps:
+        raise SystemExit(
+            f"word-cloud.json episodeCount {wc_n} != episodes {n_eps}"
+        )
 
     # Optional local webfonts (Apple redesign uses system SF stack; keep for any leftovers).
     fonts = {

@@ -490,7 +490,7 @@ SHOW_DEFAULTS: dict[str, list[str]] = {
     "the national security podcast": ["defence-war", "indo-pacific-security"],
     "aspi podcast: policy, guns & money": ["defence-war", "indo-pacific-security"],
     "asia geopolitics": ["indo-pacific-security", "diplomacy"],
-    "beyond the ballot box": ["my-elections", "my-government"],
+    "beyond the ballot box": ["my-government"],
     "straight talk southeast asia": ["diplomacy"],
     "are we ok?": ["my-government"],
     "cna correspondent": ["diplomacy", "international-affairs"],
@@ -920,8 +920,13 @@ def primary_evidence(
     *,
     ep_p: str = "",
     ep_e: str = "",
+    title_only: str | None = None,
 ) -> tuple[str, str, bool]:
-    """Return (text, src, is_long) with priority: transcript → notes → title/show.
+    """Return (text, src, is_long) with priority: transcript → notes → title.
+
+    Title-only fallback uses the episode title, not the show name. Show names
+    such as "Beyond the Ballot Box" otherwise leak topic tokens ("ballot")
+    into every episode of that show.
 
     ``full_texts`` must already be alignment-safe (podcast+title matched).
     Notes are rejected when embedded p/e labels disagree with the episode.
@@ -944,7 +949,8 @@ def primary_evidence(
         nt = scrub_theme_text((note.get("text") or "").strip())
         if nt:
             return nt, note.get("src") or "notes", len(nt) > 800
-    return scrub_theme_text(title_show), "title", False
+    fallback = title_only if title_only is not None else title_show
+    return scrub_theme_text(fallback), "title", False
 
 
 def show_key(show: str) -> str:
@@ -1016,8 +1022,13 @@ def tag_episode(
         if not (specific_asia and tid in ("sea-government", "sea-elections"))
     ]
     by_id = {c["id"]: c for c in COMPILED}
+    title_only = (title_show or "").split("\n", 1)[0]
+    election_ids = {tid for tid in THEME_IDS if tid.endswith("-elections")}
+    election_cue = matches(_compile(ELEC), primary) or matches(_compile(ELEC), title_only)
     grounded: list[str] = []
     for tid in defaults:
+        if tid in election_ids and not election_cue:
+            continue
         if not primary_long:
             add(tid)
             continue
@@ -1039,6 +1050,8 @@ def tag_episode(
         else:
             # transcript didn't support any prior — still keep a soft baseline
             for tid in defaults:
+                if tid in election_ids and not election_cue:
+                    continue
                 add(tid)
 
     # 2) Title actors → local compounds (geo-gated; titles carry witty politics cues)
@@ -1253,6 +1266,7 @@ def tag_all(
             title_show,
             ep_p=show,
             ep_e=title,
+            title_only=title,
         )
         src_counts[src] += 1
         geo_hit = {k: matches(rs, title_show) for k, rs in GEO_RE.items()}
@@ -1369,11 +1383,15 @@ def main() -> None:
         from transcript_store import (
             assert_aligned,
             connect,
+            ensure_sqlite_materialized,
             full_text_map,
             repair_episode_indices,
+            sqlite_ready,
             write_slim_notes,
         )
 
+        if not ensure_sqlite_materialized() or not sqlite_ready():
+            raise FileNotFoundError("transcript sqlite missing or Git LFS pointer")
         conn = connect()
         repair = repair_episode_indices(conn, episodes)
         print(
@@ -1412,6 +1430,11 @@ def main() -> None:
     if poison_notes:
         print(f"dropped_poisoned_notes={poison_notes}")
     tagged, weights, doc = tag_all(episodes, notes, full_texts)
+    if len(tagged) != len(episodes) or len(weights) != len(episodes):
+        raise SystemExit(
+            "FATAL theme rebuild produced "
+            f"{len(tagged)} tags / {len(weights)} weights for {len(episodes)} episodes"
+        )
     (TABLES / "episode-themes.json").write_text(
         json.dumps(tagged, separators=(",", ":")), encoding="utf-8"
     )
@@ -1420,6 +1443,17 @@ def main() -> None:
     )
     (TABLES / "themes.json").write_text(
         json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    from episode_index_align import write_stamp
+
+    write_stamp(
+        TABLES,
+        episodes,
+        extra={
+            "themesNeedRebuild": False,
+            "themeCount": doc["meta"]["themeCount"],
+            "episodesWithTheme": doc["meta"]["episodesWithTheme"],
+        },
     )
     print(
         f"themes={doc['meta']['themeCount']} "

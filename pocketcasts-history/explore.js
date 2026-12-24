@@ -4126,6 +4126,31 @@
     return (state.episodeThemes && state.episodeThemes[i]) || [];
   }
 
+  function dropMisalignedIndexTables() {
+    const n = state.episodes?.length || 0;
+    const themeLen = Array.isArray(state.episodeThemes) ? state.episodeThemes.length : -1;
+    const metaTotal = Number(state.themesDoc?.meta?.totalEpisodes || 0);
+    if (themeLen !== n || (metaTotal && metaTotal !== n)) {
+      console.warn(
+        "Dropping misaligned episode themes",
+        { episodes: n, themeRows: themeLen, themesMeta: metaTotal }
+      );
+      state.episodeThemes = Array.from({ length: n }, () => []);
+      state.episodeThemeWeights = null;
+    } else if (
+      Array.isArray(state.episodeThemeWeights) &&
+      state.episodeThemeWeights.length !== n
+    ) {
+      console.warn("Dropping misaligned episode theme weights");
+      state.episodeThemeWeights = null;
+    }
+    const wcCount = Number(state.wordCloud?.meta?.episodeCount || 0);
+    if (state.wordCloud && wcCount && wcCount !== n) {
+      console.warn("Dropping misaligned word cloud", { episodes: n, wordCloud: wcCount });
+      state.wordCloud = null;
+    }
+  }
+
   function themeWeightForIndex(i, themeId) {
     if (i == null || !themeId) return 0;
     const wmap = state.episodeThemeWeights && state.episodeThemeWeights[i];
@@ -4830,6 +4855,7 @@
       state.notes = notes || {};
       state.countriesDoc = countriesDoc || { byPodcast: {}, byAuthor: {} };
       state.wordCloud = wordCloud;
+      dropMisalignedIndexTables();
       state._periodIndex = null;
       invalidateChartStats();
       const flat = themesDoc?.flat || [];

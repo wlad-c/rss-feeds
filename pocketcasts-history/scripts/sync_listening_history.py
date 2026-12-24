@@ -687,6 +687,8 @@ def sync_docs() -> None:
         "podcasts.json",
         "themes.json",
         "episode-themes.json",
+        "episode-theme-weights.json",
+        "episode-index-stamp.json",
         "notes.json",
         "notes-meta.json",
         "word-cloud.json",
@@ -711,6 +713,32 @@ def run_themes() -> None:
         return
     print("rebuilding theme hierarchy…")
     subprocess.check_call([sys.executable, str(script)], cwd=str(ROOT))
+
+
+def run_word_cloud() -> None:
+    script = ROOT / "scripts" / "build_word_cloud.py"
+    if not script.exists():
+        print("word-cloud script missing — skip")
+        return
+    print("rebuilding word cloud…")
+    try:
+        import argostranslate  # noqa: F401
+    except Exception:  # noqa: BLE001
+        print(
+            "argostranslate missing — leaving remapped word-cloud.json "
+            "(do not rebuild without translation)"
+        )
+        return
+    subprocess.check_call([sys.executable, str(script)], cwd=str(ROOT))
+
+
+def assert_index_alignment() -> None:
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from episode_index_align import assert_aligned
+
+    docs_tables = DOCS / "tables" if DOCS.exists() else None
+    assert_aligned(TABLES, docs_tables=docs_tables)
+    print("episode index alignment ok")
 
 
 def run_standalone() -> None:
@@ -789,10 +817,27 @@ def repair_durations_offline() -> None:
         y for y, c in (coverage.get("yearsProbed") or {}).items() if c == 0
     ]
 
-    write_tables(rows, built)
+    old_compact: list[dict] = []
+    eps_path = TABLES / "episodes.json"
+    if eps_path.exists():
+        old_compact = json.loads(eps_path.read_text(encoding="utf-8"))
+    compact = write_tables(rows, built)
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from episode_index_align import realign_index_artifacts
+
+    if old_compact:
+        stats = realign_index_artifacts(old_compact, compact)
+        print(f"realigned index artifacts {stats}")
     write_excel(rows, coverage, built["meta"])
+    run_themes()
+    wc_path = TABLES / "word-cloud.json"
+    if wc_path.exists():
+        wc = json.loads(wc_path.read_text(encoding="utf-8"))
+        if int((wc.get("meta") or {}).get("episodeCount") or 0) != len(compact):
+            run_word_cloud()
     sync_docs()
     run_standalone()
+    assert_index_alignment()
     print(
         f"duration repair complete: fixed={fixed} episodes={len(rows)} "
         f"totalDurationHours={built['meta'].get('totalDurationHours')}"
@@ -825,18 +870,19 @@ def main() -> None:
 
     built, coverage = build_aggregates(rows, stats, year_counts_raw)
     compact = write_tables(rows, built)
-    # Transcripts are keyed by episode_idx. Daily re-exports reorder episodes, so
-    # the sqlite store MUST be remapped by podcast+title before themes/notes use it.
-    # notes.json is regenerated from the repaired store. Never leave sqlite poisoned
-    # while only remapping notes — that caused cross-show theme contamination.
+    # Transcripts, notes, themes, and word-cloud hits are keyed by episode_idx.
+    # Daily re-exports prepend new listens, so every index-keyed artifact MUST be
+    # remapped/rebuilt against the new episodes.json before docs/ are published.
     sys.path.insert(0, str(ROOT / "scripts"))
+    from episode_index_align import realign_index_artifacts
+    from transcript_store import ensure_sqlite_materialized, sqlite_ready
+
+    if old_compact:
+        stats = realign_index_artifacts(old_compact, compact)
+        print(f"realigned index artifacts {stats}")
     sqlite_path = ROOT / "transcripts" / "full.sqlite"
-    sqlite_ready = False
-    if sqlite_path.exists() and sqlite_path.stat().st_size > 1024:
-        # Skip Git LFS pointer stubs (small text files starting with "version https://git-lfs").
-        head = sqlite_path.read_bytes()[:64]
-        sqlite_ready = not head.startswith(b"version https://git-lfs")
-    if sqlite_ready:
+    sqlite_ok = ensure_sqlite_materialized()
+    if sqlite_ok and sqlite_ready():
         from transcript_store import (
             assert_aligned,
             connect,
@@ -880,12 +926,27 @@ def main() -> None:
             encoding="utf-8",
         )
     write_excel(rows, coverage, built["meta"])
-    if os.environ.get("SKIP_THEMES") == "1":
-        print("SKIP_THEMES=1 — leaving existing theme tables")
+    theme_rows = []
+    et_path = TABLES / "episode-themes.json"
+    if et_path.exists():
+        theme_rows = json.loads(et_path.read_text(encoding="utf-8"))
+    themes_stale = not isinstance(theme_rows, list) or len(theme_rows) != len(compact)
+    if os.environ.get("SKIP_THEMES") == "1" and not themes_stale:
+        print("SKIP_THEMES=1 — remapped theme tables already match episodes.json")
     else:
+        if os.environ.get("SKIP_THEMES") == "1" and themes_stale:
+            print("SKIP_THEMES=1 ignored — theme tables drifted from episodes.json")
         run_themes()
+    wc_path = TABLES / "word-cloud.json"
+    wc_stale = True
+    if wc_path.exists():
+        wc = json.loads(wc_path.read_text(encoding="utf-8"))
+        wc_stale = int((wc.get("meta") or {}).get("episodeCount") or 0) != len(compact)
+    if wc_stale:
+        run_word_cloud()
     sync_docs()
     run_standalone()
+    assert_index_alignment()
     print(
         f"sync complete: episodes={len(rows)} latest={coverage.get('historyLatestListen')} "
         f"accountHours={coverage.get('timeListenedHours')}"
