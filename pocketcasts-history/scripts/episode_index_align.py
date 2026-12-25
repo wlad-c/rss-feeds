@@ -139,9 +139,16 @@ def remap_word_cloud(
         )
         terms_out.append({**term, "i": idxs, "eps": len(idxs)})
     meta = dict(doc.get("meta") or {})
+    # Keep the last full-build digest. Remapping indexes is not a rebuild:
+    # new listens stay invisible to Words until titles/transcripts are reindexed.
+    if not meta.get("indexedEpisodeDigest"):
+        meta["indexedEpisodeDigest"] = meta.get("episodeDigest") or episode_digest(
+            old_episodes
+        )
     meta["episodeCount"] = len(new_episodes)
     meta["episodeDigest"] = episode_digest(new_episodes)
     meta["realignedFromEpisodeCount"] = len(old_episodes)
+    meta["needsFullRebuild"] = meta.get("indexedEpisodeDigest") != meta["episodeDigest"]
     return {"meta": meta, "terms": terms_out}
 
 
@@ -230,6 +237,7 @@ def alignment_errors(
                     f"{label} word-cloud.json episodeCount {wc_n} != episodes {n}"
                 )
             max_i = -1
+            covered: set[int] = set()
             for term in wc.get("terms") or []:
                 for idx in term.get("i") or []:
                     if not isinstance(idx, int) or idx < 0 or idx >= n:
@@ -237,8 +245,16 @@ def alignment_errors(
                             f"{label} word-cloud.json index {idx} out of range for {n} episodes"
                         )
                         return
+                    covered.add(idx)
                     if idx > max_i:
                         max_i = idx
+            newest = min(80, n)
+            if newest:
+                hit = sum(1 for i in range(newest) if i in covered)
+                if hit / newest < 0.5:
+                    errors.append(
+                        f"{label} word-cloud.json covers only {hit}/{newest} newest episodes"
+                    )
         notes_path = folder / "notes.json"
         if notes_path.exists():
             notes = load_json(notes_path)
