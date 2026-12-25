@@ -331,6 +331,17 @@ def realign_index_artifacts(
                 remap_parallel_rows(old_episodes, new_episodes, old_rows, list),
             )
             stats["themesRemapped"] = True
+            # Remap keeps tags aligned, but themes.json meta still describes the
+            # previous episode count. Alignment checks require the new total.
+            th_path = tables / "themes.json"
+            if th_path.exists():
+                doc = load_json(th_path)
+                if isinstance(doc, dict):
+                    meta = dict(doc.get("meta") or {})
+                    meta["totalEpisodes"] = len(new_episodes)
+                    doc["meta"] = meta
+                    write_json(th_path, doc, indent=2)
+                    stats["themesMetaUpdated"] = True
         elif isinstance(old_rows, list):
             stats["themesRemapSkipped"] = (
                 f"theme rows {len(old_rows)} != old episodes {len(old_episodes)}"
