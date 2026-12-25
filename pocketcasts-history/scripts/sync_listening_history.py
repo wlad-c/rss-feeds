@@ -715,6 +715,38 @@ def run_themes() -> None:
     subprocess.check_call([sys.executable, str(script)], cwd=str(ROOT))
 
 
+def word_cloud_needs_rebuild(episode_count: int) -> bool:
+    path = TABLES / "word-cloud.json"
+    if not path.exists():
+        return True
+    meta = (json.loads(path.read_text(encoding="utf-8")).get("meta") or {})
+    if int(meta.get("episodeCount") or 0) != episode_count:
+        return True
+    if meta.get("needsFullRebuild"):
+        return True
+    indexed = meta.get("indexedEpisodeDigest")
+    current = meta.get("episodeDigest")
+    return bool(indexed and current and indexed != current)
+
+
+def patch_word_cloud_titles() -> None:
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from build_word_cloud import attach_uncovered_title_terms
+
+    path = TABLES / "word-cloud.json"
+    episodes = json.loads((TABLES / "episodes.json").read_text(encoding="utf-8"))
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    patched = attach_uncovered_title_terms(doc, episodes)
+    path.write_text(
+        json.dumps(patched, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+    )
+    print(
+        "patched word cloud titles for uncovered episodes "
+        f"added={patched['meta'].get('titlePatchAdded')}"
+    )
+
+
 def run_word_cloud() -> None:
     script = ROOT / "scripts" / "build_word_cloud.py"
     if not script.exists():
@@ -725,11 +757,15 @@ def run_word_cloud() -> None:
         import argostranslate  # noqa: F401
     except Exception:  # noqa: BLE001
         print(
-            "argostranslate missing — leaving remapped word-cloud.json "
-            "(do not rebuild without translation)"
+            "argostranslate missing — patching remapped word-cloud.json from titles"
         )
+        patch_word_cloud_titles()
         return
-    subprocess.check_call([sys.executable, str(script)], cwd=str(ROOT))
+    try:
+        subprocess.check_call([sys.executable, str(script)], cwd=str(ROOT))
+    except subprocess.CalledProcessError:
+        print("word-cloud rebuild failed — patching remapped cloud from titles")
+        patch_word_cloud_titles()
 
 
 def assert_index_alignment() -> None:
@@ -830,11 +866,8 @@ def repair_durations_offline() -> None:
         print(f"realigned index artifacts {stats}")
     write_excel(rows, coverage, built["meta"])
     run_themes()
-    wc_path = TABLES / "word-cloud.json"
-    if wc_path.exists():
-        wc = json.loads(wc_path.read_text(encoding="utf-8"))
-        if int((wc.get("meta") or {}).get("episodeCount") or 0) != len(compact):
-            run_word_cloud()
+    if word_cloud_needs_rebuild(len(compact)):
+        run_word_cloud()
     sync_docs()
     run_standalone()
     assert_index_alignment()
@@ -937,12 +970,7 @@ def main() -> None:
         if os.environ.get("SKIP_THEMES") == "1" and themes_stale:
             print("SKIP_THEMES=1 ignored — theme tables drifted from episodes.json")
         run_themes()
-    wc_path = TABLES / "word-cloud.json"
-    wc_stale = True
-    if wc_path.exists():
-        wc = json.loads(wc_path.read_text(encoding="utf-8"))
-        wc_stale = int((wc.get("meta") or {}).get("episodeCount") or 0) != len(compact)
-    if wc_stale:
+    if word_cloud_needs_rebuild(len(compact)):
         run_word_cloud()
     sync_docs()
     run_standalone()

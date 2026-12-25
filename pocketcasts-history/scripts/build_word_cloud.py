@@ -550,17 +550,25 @@ def make_translator(cache: dict[str, str]):
                 out = term
             cache[key] = out
             return out
-        # Prefer Portuguese model; fall back to Spanish
+        # Prefer Portuguese model; fall back to Spanish. A broken Argos/Stanza
+        # install must not leak untranslated Portuguese/Spanish into the cloud.
         out = None
+        errors: list[str] = []
         for src in ("pt", "es"):
             try:
-                out = argostranslate.translate.translate(term, src, "en")
-                if out and norm_key(out) and norm_key(out) != key:
+                candidate = argostranslate.translate.translate(term, src, "en")
+                if candidate and norm_key(candidate) and norm_key(candidate) != key:
+                    out = candidate
                     break
-            except Exception:  # noqa: BLE001
+            except Exception as exc:  # noqa: BLE001
+                errors.append(f"{src}: {exc}")
                 continue
         if not out:
-            out = term
+            raise SystemExit(
+                "argostranslate failed for "
+                f"{term!r}; refusing to ship untranslated terms. "
+                + ("; ".join(errors) if errors else "no translation returned")
+            )
         out = WS_RE.sub(" ", out).strip()
         # Normalize casing
         if " " in out:
@@ -810,6 +818,51 @@ def load_transcript_map(conn: sqlite3.Connection) -> dict[tuple[str, str], str]:
     return {k: v[2] for k, v in best.items()}
 
 
+def attach_uncovered_title_terms(doc: dict, episodes: list[dict]) -> dict:
+    """Index titles for episodes missing from a remapped cloud.
+
+    Full rebuilds need Argos. Until that runs, attach new episode indexes to
+    existing vocabulary when the title already contains that phrase, so a
+    Last 7 days filter is not an empty cloud.
+    """
+    terms = list(doc.get("terms") or [])
+    covered: set[int] = set()
+    for term in terms:
+        covered.update(int(i) for i in (term.get("i") or []) if isinstance(i, int))
+    vocab = [(norm_key(term.get("w") or ""), term) for term in terms]
+    added = 0
+    for i, ep in enumerate(episodes):
+        if i in covered:
+            continue
+        title = ep.get("e") or ""
+        title_key = norm_key(title)
+        title_toks = set(tokenize(title))
+        hit_any = False
+        for key, term in vocab:
+            if not key:
+                continue
+            words = key.split()
+            if len(words) == 1:
+                hit = words[0] in title_toks and words[0] not in STOP and len(words[0]) >= 3
+            else:
+                hit = key in title_key or all(w in title_toks for w in words)
+            if not hit:
+                continue
+            idxs = set(int(x) for x in (term.get("i") or []) if isinstance(x, int))
+            if i not in idxs:
+                idxs.add(i)
+                term["i"] = sorted(idxs)
+                term["eps"] = len(idxs)
+                added += 1
+                hit_any = True
+        if hit_any:
+            covered.add(i)
+    meta = dict(doc.get("meta") or {})
+    meta["titlePatchAdded"] = added
+    meta["titlePatchAt"] = datetime.now(timezone.utc).isoformat()
+    return {"meta": meta, "terms": terms}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--min-df", type=int, default=12, help="Min episodes for a term")
@@ -975,10 +1028,18 @@ def main() -> None:
             }
         )
 
+    try:
+        from episode_index_align import episode_digest
+    except ImportError:  # pragma: no cover
+        episode_digest = None
+    digest = episode_digest(episodes) if episode_digest else ""
     payload = {
         "meta": {
             "builtAt": datetime.now(timezone.utc).isoformat(),
             "episodeCount": len(episodes),
+            "episodeDigest": digest,
+            "indexedEpisodeDigest": digest,
+            "needsFullRebuild": False,
             "episodesWithText": with_text,
             "termCount": len(terms_out),
             "minDf": args.min_df,

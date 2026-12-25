@@ -67,6 +67,7 @@ class EpisodeIndexAlignTests(unittest.TestCase):
         }
         remapped = remap_word_cloud(self.old, self.new, doc)
         self.assertEqual(remapped["meta"]["episodeCount"], 4)
+        self.assertTrue(remapped["meta"]["needsFullRebuild"])
         by_word = {t["w"]: t["i"] for t in remapped["terms"]}
         self.assertEqual(by_word["Brazil"], [1])
         self.assertEqual(by_word["Malaysia"], [2])
