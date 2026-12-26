@@ -879,6 +879,148 @@ def load_transcript_map(conn: sqlite3.Connection) -> dict[tuple[str, str], str]:
     return {k: v[2] for k, v in best.items()}
 
 
+# Fold near-duplicate cloud labels into one canonical term.
+# Person surnames collapse into a single full name. Bolsonaro stays separate
+# from Flavio Bolsonaro because those are different people in this corpus.
+PERSON_CANON: dict[str, str] = {
+    "trump": "donald trump",
+    "biden": "joe biden",
+    "biden's": "joe biden",
+    "albanese": "anthony albanese",
+    "dutton": "peter dutton",
+    "harris": "kamala harris",
+    "chalmers": "jim chalmers",
+    "morrison": "scott morrison",
+    "wong": "penny wong",
+    "rudd": "kevin rudd",
+    "hanson": "pauline hanson",
+    "joyce": "barnaby joyce",
+    "musk": "elon musk",
+    "epstein": "jeffrey epstein",
+    "moraes": "alexandre de moraes",
+}
+TERM_ALIASES: dict[str, str] = {
+    "america": "united states",
+    "usa": "united states",
+    "u.s.": "united states",
+    "u.s": "united states",
+    "uk": "united kingdom",
+    "britain": "united kingdom",
+    "covid-19": "covid",
+    "coronavirus": "covid",
+    "ai": "artificial intelligence",
+    "climate": "climate change",
+    "gaza": "gaza strip",
+    "supreme": "supreme court",
+    "chinese": "china",
+    "australian": "australia",
+    "australians": "australia",
+    "brazilian": "brazil",
+    "malaysian": "malaysia",
+    "russian": "russia",
+    "ukrainian": "ukraine",
+    "israeli": "israel",
+    "iranian": "iran",
+    "american": "united states",
+    "china's": "china",
+    "australia's": "australia",
+    "trump's": "donald trump",
+}
+PLURAL_CANON: dict[str, str] = {
+    "elections": "election",
+    "prices": "price",
+    "protests": "protest",
+    "attacks": "attack",
+    "voters": "voter",
+    "tariffs": "tariff",
+}
+
+
+def _strip_possessive(key: str) -> str:
+    for suffix in ("'s", "’s"):
+        if key.endswith(suffix) and len(key) > len(suffix) + 1:
+            return key[: -len(suffix)]
+    return key
+
+
+def canonical_term_key(label: str, available: set[str] | None = None) -> str:
+    key = _strip_possessive(norm_key(label))
+    key = TERM_ALIASES.get(key, key)
+    key = PERSON_CANON.get(key, key)
+    plural = PLURAL_CANON.get(key)
+    if plural and (available is None or plural in available or key in available):
+        key = plural
+    return key
+
+
+def collapse_duplicate_terms(
+    merged: dict[str, set[int]],
+    display_for: dict[str, str],
+) -> tuple[dict[str, set[int]], dict[str, str]]:
+    """Union episode hits for labels that name the same person, place, or topic."""
+    available = set(merged)
+    collapsed: dict[str, set[int]] = defaultdict(set)
+    displays: dict[str, str] = {}
+    for key, eps_set in merged.items():
+        label = display_for.get(key, key)
+        canon = canonical_term_key(label, available | set(PERSON_CANON.values()) | set(TERM_ALIASES.values()))
+        # Only fold onto a canonical label that already exists or is a known canon.
+        if canon not in available and canon not in PERSON_CANON.values() and canon not in TERM_ALIASES.values() and canon not in PLURAL_CANON.values():
+            canon = key
+        collapsed[canon] |= set(eps_set)
+        prev = displays.get(canon)
+        canon_display = display_for.get(canon, label)
+        if canon in PERSON_CANON.values() or canon in TERM_ALIASES.values():
+            canon_display = " ".join(
+                part.upper() if part in {"covid", "ai", "uk", "usa"} else part.capitalize()
+                for part in canon.split()
+            )
+            if canon == "covid":
+                canon_display = "COVID"
+            elif canon == "united states":
+                canon_display = "United States"
+            elif canon == "united kingdom":
+                canon_display = "United Kingdom"
+            elif canon == "artificial intelligence":
+                canon_display = "Artificial Intelligence"
+            elif canon == "climate change":
+                canon_display = "Climate Change"
+            elif canon == "gaza strip":
+                canon_display = "Gaza Strip"
+            elif canon == "supreme court":
+                canon_display = "Supreme Court"
+            elif canon == "donald trump":
+                canon_display = "Donald Trump"
+            elif canon == "joe biden":
+                canon_display = "Joe Biden"
+        if prev is None or (" " in canon_display and " " not in prev):
+            displays[canon] = canon_display
+        elif prev is None:
+            displays[canon] = label
+    return collapsed, displays
+
+
+def collapse_word_cloud_doc(doc: dict) -> dict:
+    merged: dict[str, set[int]] = {}
+    display_for: dict[str, str] = {}
+    for term in doc.get("terms") or []:
+        key = norm_key(term.get("w") or "")
+        if not key:
+            continue
+        merged.setdefault(key, set()).update(int(i) for i in (term.get("i") or []) if isinstance(i, int))
+        display_for[key] = term.get("w") or key
+    collapsed, displays = collapse_duplicate_terms(merged, display_for)
+    terms = []
+    for key, eps_set in collapsed.items():
+        idxs = sorted(eps_set)
+        terms.append({"w": displays.get(key, key), "eps": len(idxs), "i": idxs})
+    terms.sort(key=lambda t: (-(1 if " " in t["w"] else 0), -t["eps"], t["w"].casefold()))
+    meta = dict(doc.get("meta") or {})
+    meta["termCount"] = len(terms)
+    meta["dedupedAt"] = datetime.now(timezone.utc).isoformat()
+    return {"meta": meta, "terms": terms}
+
+
 def attach_uncovered_title_terms(doc: dict, episodes: list[dict]) -> dict:
     """Index titles for episodes missing from a remapped cloud.
 
@@ -930,7 +1072,24 @@ def main() -> None:
     ap.add_argument("--top", type=int, default=280, help="Max terms to ship")
     ap.add_argument("--max-chars", type=int, default=60000, help="Cap transcript chars/ep")
     ap.add_argument("--skip-translate", action="store_true")
+    ap.add_argument(
+        "--collapse-existing",
+        action="store_true",
+        help="Deduplicate an existing word-cloud.json without rebuilding terms",
+    )
     args = ap.parse_args()
+    if args.collapse_existing:
+        doc = json.loads(OUT_PATH.read_text(encoding="utf-8"))
+        collapsed = collapse_word_cloud_doc(doc)
+        OUT_PATH.write_text(
+            json.dumps(collapsed, ensure_ascii=False, separators=(",", ":")) + "\n",
+            encoding="utf-8",
+        )
+        print(
+            f"collapsed {OUT_PATH} ({len(doc.get('terms') or [])} → {len(collapsed['terms'])} terms)",
+            flush=True,
+        )
+        return
 
     episodes = json.loads((TABLES / "episodes.json").read_text(encoding="utf-8"))
     notes = {}
@@ -1050,6 +1209,8 @@ def main() -> None:
             english[:1].isupper() and prev[:1].islower()
         ):
             display_for[eng_key] = english
+
+    merged, display_for = collapse_duplicate_terms(merged, display_for)
 
     if not args.skip_translate:
         save_translation_cache(cache)
