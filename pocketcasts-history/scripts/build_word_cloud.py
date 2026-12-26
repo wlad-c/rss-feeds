@@ -16,6 +16,7 @@ import json
 import math
 import re
 import sqlite3
+import subprocess
 import sys
 import unicodedata
 from collections import Counter, defaultdict
@@ -480,12 +481,7 @@ def looks_non_english(term: str) -> bool:
         "fronteira", "refugiados", "asilo", "terrorismo", "ataque", "míssil",
         "missil", "exército", "exercito", "marinha", "aérea", "aerea",
     }
-    if any(w in pt_hints for w in words):
-        # Single known proper-ish tokens that are already international may stay;
-        # still translate multi-word PT phrases and clearly PT lemmas.
-        if len(words) > 1:
-            return True
-        if words[0] in {
+    translate_unigrams = {
             "governo", "política", "politica", "eleições", "eleicoes", "eleicao",
             "eleição", "congresso", "senado", "economia", "mercado", "guerra",
             "justiça", "justica", "segurança", "seguranca", "saúde", "saude",
@@ -496,7 +492,19 @@ def looks_non_english(term: str) -> bool:
             "exército", "exercito", "ministro", "ministério", "ministerio",
             "deputado", "senador", "prefeito", "governador", "oposição",
             "oposicao", "imposto", "juros", "petróleo", "petroleo", "energia",
-        }:
+            "vacina", "mundo", "pandemia", "caso", "pede", "plano", "anuncia",
+            "ataques", "futuro", "eleitoral", "fogo", "supremo", "queda",
+            "maior", "dias", "militares", "protestos", "risco", "brasileiros",
+            "volta", "quarentena",
+    }
+    if len(words) == 1 and words[0] in translate_unigrams:
+        return True
+    if any(w in pt_hints for w in words):
+        # Single known proper-ish tokens that are already international may stay;
+        # still translate multi-word PT phrases and clearly PT lemmas.
+        if len(words) > 1:
+            return True
+        if words[0] in translate_unigrams:
             return True
     return False
 
@@ -517,9 +525,62 @@ def load_translation_cache() -> dict[str, str]:
         return {}
     try:
         data = json.loads(CACHE_PATH.read_text(encoding="utf-8"))
-        return {str(k): str(v) for k, v in (data or {}).items()}
+        cache = {str(k): str(v) for k, v in (data or {}).items()}
     except Exception:  # noqa: BLE001
         return {}
+    # Drop failed identity translations left by a broken Argos run.
+    return {
+        key: value
+        for key, value in cache.items()
+        if not (looks_non_english(key) and norm_key(value) == norm_key(key))
+    }
+
+
+def _allow_stanza_checkpoints() -> None:
+    """Stanza checkpoints used by Argos fail under PyTorch 2.6 weights_only=True."""
+    try:
+        import torch
+    except ImportError:
+        return
+    if getattr(torch.load, "_listening_log_weights_only_patched", False):
+        return
+    original = torch.load
+
+    def _load(*args, **kwargs):
+        kwargs["weights_only"] = False
+        return original(*args, **kwargs)
+
+    _load._listening_log_weights_only_patched = True  # type: ignore[attr-defined]
+    torch.load = _load  # type: ignore[assignment]
+
+
+def ensure_translator_runtime() -> None:
+    """Install Argos models if needed and prove PT→EN translation works."""
+    _allow_stanza_checkpoints()
+    try:
+        import argostranslate.package as argos_package
+        import argostranslate.translate as argos_translate
+    except ImportError:
+        print("installing argostranslate…", flush=True)
+        subprocess.check_call([sys.executable, "-m", "pip", "install", "argostranslate"])
+        import argostranslate.package as argos_package
+        import argostranslate.translate as argos_translate
+
+    installed = {
+        (pkg.from_code, pkg.to_code) for pkg in argos_package.get_installed_packages()
+    }
+    needed = {("pt", "en"), ("es", "en")}
+    if not needed.issubset(installed):
+        print("installing Argos pt→en / es→en packages…", flush=True)
+        argos_package.update_package_index()
+        for pkg in argos_package.get_available_packages():
+            if (pkg.from_code, pkg.to_code) in needed:
+                argos_package.install_from_path(pkg.download())
+    _allow_stanza_checkpoints()
+    probe = argos_translate.translate("eleições", "pt", "en")
+    if not probe or norm_key(probe) == "eleições":
+        raise SystemExit(f"Argos PT→EN probe failed: {probe!r}")
+    print(f"translator ready: eleições → {probe}", flush=True)
 
 
 def save_translation_cache(cache: dict[str, str]) -> None:
@@ -530,13 +591,8 @@ def save_translation_cache(cache: dict[str, str]) -> None:
 
 
 def make_translator(cache: dict[str, str]):
-    try:
-        import argostranslate.translate  # noqa: WPS433
-    except ImportError as exc:
-        raise SystemExit(
-            "argostranslate is required. pip install argostranslate "
-            "and install pt→en / es→en packages."
-        ) from exc
+    ensure_translator_runtime()
+    import argostranslate.translate  # noqa: WPS433
 
     def translate_term(term: str) -> str:
         key = norm_key(term)
@@ -554,16 +610,21 @@ def make_translator(cache: dict[str, str]):
         # install must not leak untranslated Portuguese/Spanish into the cloud.
         out = None
         errors: list[str] = []
+        translated = False
         for src in ("pt", "es"):
             try:
                 candidate = argostranslate.translate.translate(term, src, "en")
-                if candidate and norm_key(candidate) and norm_key(candidate) != key:
-                    out = candidate
-                    break
             except Exception as exc:  # noqa: BLE001
                 errors.append(f"{src}: {exc}")
                 continue
-        if not out:
+            translated = True
+            if candidate and norm_key(candidate) and norm_key(candidate) != key:
+                out = candidate
+                break
+            if candidate and not out:
+                # Proper names and already-English spellings can come back unchanged.
+                out = candidate
+        if not translated or not out:
             raise SystemExit(
                 "argostranslate failed for "
                 f"{term!r}; refusing to ship untranslated terms. "

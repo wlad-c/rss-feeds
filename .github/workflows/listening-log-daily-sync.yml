@@ -61,7 +61,7 @@ jobs:
 
       - name: Install deps
         if: steps.tz.outputs.should_run == 'true'
-        run: pip install -r requirements.txt openpyxl
+        run: pip install -r requirements.txt openpyxl argostranslate
 
       - name: Require Pocket Casts secrets
         if: steps.tz.outputs.should_run == 'true'
