@@ -169,6 +169,9 @@ YT_CHANNELS: dict[str, dict] = {
         "handle": "@XadrezVerbal",
         "title_must": None,
         "reject_title": [],
+        # Numbered episodes match at 0.92; specials need a strong title score
+        # so a weekly upload cannot steal a one-off.
+        "min_score": 0.80,
     },
     "Lowy Institute": {
         "handle": "@LowyInstitute",
@@ -368,6 +371,14 @@ def episode_video_score(
     conf = YT_CHANNELS.get(podcast) or {}
     ep_title = ep.get("e") or ""
     tscore = title_score(ep_title, yt_title)
+    if podcast == "Xadrez Verbal":
+        ep_n = xv_episode_number_for(ep, ep_title)
+        yt_n = xv_episode_number(yt_title)
+        if ep_n and yt_n and ep_n != yt_n:
+            return 0.0
+        if ep_n and yt_n and ep_n == yt_n:
+            # Pocket Casts and YouTube often use different subtitles.
+            return max(tscore, 0.92)
     if not conf.get("cross_lang"):
         return tscore
     dscore = duration_score(ep.get("dur"), yt_duration)
@@ -472,13 +483,209 @@ def yt_dump(url_or_query: str, limit: int = 50) -> list[dict]:
     return out
 
 
+_INNERTUBE_UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
+_INNERTUBE: dict[str, str] = {}
+
+
+def _innertube_bootstrap() -> tuple[str, str]:
+    """Return (api_key, client_version) scraped from a YouTube HTML page."""
+    if _INNERTUBE.get("key") and _INNERTUBE.get("ver"):
+        return _INNERTUBE["key"], _INNERTUBE["ver"]
+    req = urllib.request.Request(
+        "https://www.youtube.com/@XadrezVerbal/videos",
+        headers={"User-Agent": _INNERTUBE_UA},
+    )
+    with urllib.request.urlopen(req, timeout=45) as resp:
+        html = resp.read().decode("utf-8", errors="replace")
+    key_m = re.search(r'"INNERTUBE_API_KEY":"([^"]+)"', html)
+    ver_m = re.search(r'"INNERTUBE_CLIENT_VERSION":"([^"]+)"', html)
+    if not key_m or not ver_m:
+        raise RuntimeError("YouTube Innertube key/version not found")
+    _INNERTUBE["key"] = key_m.group(1)
+    _INNERTUBE["ver"] = ver_m.group(1)
+    _INNERTUBE["html"] = html
+    return _INNERTUBE["key"], _INNERTUBE["ver"]
+
+
+def _innertube_post(endpoint: str, payload: dict) -> dict:
+    key, ver = _innertube_bootstrap()
+    body = {
+        "context": {
+            "client": {
+                "clientName": "WEB",
+                "clientVersion": ver,
+                "hl": "pt",
+                "gl": "BR",
+            }
+        },
+        **payload,
+    }
+    req = urllib.request.Request(
+        f"https://www.youtube.com/youtubei/v1/{endpoint}?key={key}",
+        data=json.dumps(body).encode(),
+        method="POST",
+        headers={
+            "User-Agent": _INNERTUBE_UA,
+            "Content-Type": "application/json",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=45) as resp:
+        return json.loads(resp.read().decode())
+
+
+def _lockup_videos(contents: list) -> tuple[list[dict], str | None]:
+    vids: list[dict] = []
+    token = None
+    for item in contents or []:
+        if "continuationItemRenderer" in item:
+            token = (
+                item["continuationItemRenderer"]
+                .get("continuationEndpoint", {})
+                .get("continuationCommand", {})
+                .get("token")
+            )
+            continue
+        lockup = ((item.get("richItemRenderer") or {}).get("content") or {}).get(
+            "lockupViewModel"
+        )
+        if not lockup:
+            continue
+        title_obj = (
+            ((lockup.get("metadata") or {}).get("lockupMetadataViewModel") or {}).get(
+                "title"
+            )
+            or {}
+        )
+        title = title_obj.get("content") if isinstance(title_obj, dict) else str(title_obj)
+        vid = lockup.get("contentId")
+        if not vid:
+            continue
+        vids.append(
+            {
+                "id": vid,
+                "title": title or "",
+                "uploader": "",
+                "url": f"https://www.youtube.com/watch?v={vid}",
+                "duration": None,
+            }
+        )
+    return vids, token
+
+
+def _find_continuation_items(obj) -> list | None:
+    if isinstance(obj, dict):
+        if "continuationItems" in obj:
+            return obj["continuationItems"]
+        for val in obj.values():
+            found = _find_continuation_items(val)
+            if found is not None:
+                return found
+    elif isinstance(obj, list):
+        for val in obj:
+            found = _find_continuation_items(val)
+            if found is not None:
+                return found
+    return None
+
+
+def innertube_channel_uploads(handle: str, limit: int = 250) -> list[dict]:
+    """List channel /videos via Innertube when yt-dlp is bot-blocked."""
+    handle = handle if handle.startswith("@") else f"@{handle}"
+    req = urllib.request.Request(
+        f"https://www.youtube.com/{handle}/videos",
+        headers={"User-Agent": _INNERTUBE_UA},
+    )
+    with urllib.request.urlopen(req, timeout=45) as resp:
+        html = resp.read().decode("utf-8", errors="replace")
+    m = re.search(r"var ytInitialData = (\{.*?\});</script>", html)
+    if not m:
+        return []
+    data = json.loads(m.group(1))
+    try:
+        contents = data["contents"]["twoColumnBrowseResultsRenderer"]["tabs"][1][
+            "tabRenderer"
+        ]["content"]["richGridRenderer"]["contents"]
+    except (KeyError, IndexError, TypeError):
+        return []
+    out, token = _lockup_videos(contents)
+    pages = 1
+    while token and len(out) < limit and pages < 120:
+        page = _innertube_post("browse", {"continuation": token})
+        items = _find_continuation_items(page) or []
+        vids, token = _lockup_videos(items)
+        if not vids and not token:
+            break
+        out.extend(vids)
+        pages += 1
+        time.sleep(0.12)
+    return out[:limit]
+
+
+def innertube_search(query: str, n: int = 5) -> list[dict]:
+    """Search YouTube via Innertube when yt-dlp search is bot-blocked."""
+    page = _innertube_post("search", {"query": query})
+    found: list[dict] = []
+    seen: set[str] = set()
+
+    def walk(obj) -> None:
+        if len(found) >= n:
+            return
+        if isinstance(obj, dict):
+            vr = obj.get("videoRenderer")
+            if isinstance(vr, dict) and vr.get("videoId"):
+                vid = vr["videoId"]
+                if vid not in seen:
+                    seen.add(vid)
+                    title = vr.get("title") or {}
+                    text = ""
+                    if isinstance(title, dict):
+                        text = "".join(
+                            r.get("text", "") for r in (title.get("runs") or [])
+                        ) or (title.get("simpleText") or "")
+                    found.append(
+                        {
+                            "id": vid,
+                            "title": text,
+                            "uploader": "",
+                            "url": f"https://www.youtube.com/watch?v={vid}",
+                            "duration": None,
+                        }
+                    )
+            for val in obj.values():
+                walk(val)
+        elif isinstance(obj, list):
+            for val in obj:
+                walk(val)
+
+    walk(page)
+    return found[:n]
+
+
 def yt_search(query: str, n: int = 5) -> list[dict]:
-    return yt_dump(f"ytsearch{n}:{query}", limit=n)
+    rows = yt_dump(f"ytsearch{n}:{query}", limit=n)
+    if rows:
+        return rows
+    try:
+        return innertube_search(query, n=n)
+    except Exception as exc:  # noqa: BLE001
+        print(f"  innertube search failed: {exc}", flush=True)
+        return []
 
 
 def channel_uploads(handle: str, limit: int = 250) -> list[dict]:
     handle = handle if handle.startswith("@") else f"@{handle}"
-    return yt_dump(f"https://www.youtube.com/{handle}/videos", limit=limit)
+    rows = yt_dump(f"https://www.youtube.com/{handle}/videos", limit=limit)
+    if rows:
+        return rows
+    print("  yt-dlp blocked; listing channel via Innertube", flush=True)
+    try:
+        return innertube_channel_uploads(handle, limit=limit)
+    except Exception as exc:  # noqa: BLE001
+        print(f"  innertube channel list failed: {exc}", flush=True)
+        return []
 
 
 def playlist_videos(playlist_id: str, limit: int = 500) -> list[dict]:
@@ -616,23 +823,34 @@ def fetch_yt_transcript_net(video_id: str) -> str | None:
 
     Returns None for videos without captions (HTTP 404) or transient failures.
     """
-    url = f"{YT_TRANSCRIPT_NET_URL}/{urllib.parse.quote(video_id)}?fmt=text"
-    req = urllib.request.Request(
-        url,
-        headers={"User-Agent": UA, "Accept": "text/plain, */*"},
-        method="GET",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            text = resp.read().decode("utf-8", errors="replace")
-    except urllib.error.HTTPError as exc:
-        if exc.code == 429:
-            raise RateLimited()
-        return None
-    except Exception:  # noqa: BLE001
-        return None
-    text = re.sub(r"\s+", " ", (text or "").strip())
-    return text if len(text) >= 80 else None
+    # Default English lookup 404s on Portuguese-only XV captions.
+    last_rate = None
+    for lang in ("pt", "pt-BR", ""):
+        qs = "fmt=text" + (f"&lang={urllib.parse.quote(lang)}" if lang else "")
+        url = (
+            f"{YT_TRANSCRIPT_NET_URL}/{urllib.parse.quote(video_id)}?{qs}"
+        )
+        req = urllib.request.Request(
+            url,
+            headers={"User-Agent": UA, "Accept": "text/plain, */*"},
+            method="GET",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                text = resp.read().decode("utf-8", errors="replace")
+        except urllib.error.HTTPError as exc:
+            if exc.code == 429:
+                last_rate = RateLimited()
+                break
+            continue
+        except Exception:  # noqa: BLE001
+            continue
+        text = re.sub(r"\s+", " ", (text or "").strip())
+        if len(text) >= 80 and not text.lstrip().startswith("{"):
+            return text
+    if last_rate:
+        raise last_rate
+    return None
 
 
 def fetch_transcribe_yt(video_id: str) -> str | None:
@@ -1181,9 +1399,38 @@ def needs_youtube(
     return row["chars"] < min_chars
 
 
+# Pocket Casts mislabeled two listens; YouTube uses the sequential number.
+XV_NUMBER_FIXES = {
+    ("2024-01-28", "Xadrez Verbal #365 Greve Geral na Argentina"): 364,
+    ("2025-11-04", "Xadrez Verbal #339 Happy Birthday, Senhor Presidente"): 439,
+}
+
+
+def xv_episode_number(title: str) -> int | None:
+    """Episode number from an XV pocket/YouTube title, ignoring Atila clip numbers."""
+    t = (title or "").replace("\xa0", " ")
+    m = re.search(
+        r"xadrez\s+verbal(?:\s+podcast)?\s*#\s*(\d+)",
+        t,
+        flags=re.I,
+    )
+    if m:
+        return int(m.group(1))
+    m = re.search(r"^xadrez\s+verbal\s*#\s*(\d+)", t, flags=re.I)
+    return int(m.group(1)) if m else None
+
+
+def xv_episode_number_for(ep: dict | None, title: str | None = None) -> int | None:
+    ep = ep or {}
+    key = (ep.get("d") or "", ep.get("e") or title or "")
+    if key in XV_NUMBER_FIXES:
+        return XV_NUMBER_FIXES[key]
+    return xv_episode_number(title or ep.get("e") or "")
+
+
 def video_allowed(podcast: str, yt_title: str) -> bool:
     conf = YT_CHANNELS.get(podcast) or {}
-    low = (yt_title or "").lower()
+    low = (yt_title or "").replace("\xa0", " ").lower()
     must = conf.get("title_must")
     if must:
         musts = must if isinstance(must, (list, tuple)) else [must]
@@ -1191,6 +1438,11 @@ def video_allowed(podcast: str, yt_title: str) -> bool:
             return False
     for rej in conf.get("reject_title") or []:
         if rej in low:
+            return False
+    # XV publishes topic-first segment cuts ("Giro… - Xadrez Verbal Podcast #N").
+    # Keep full-episode uploads, which start with the show name.
+    if podcast == "Xadrez Verbal" and "xadrez verbal" in low:
+        if not low.lstrip().startswith("xadrez verbal"):
             return False
     return True
 
@@ -1575,11 +1827,40 @@ def main() -> None:
             continue
         except RateLimited as rl:
             stats["rateLimited"] += 1
-            print(
-                f"  RATE LIMITED — stopping (retry_after≈{rl.retry_after})",
-                flush=True,
-            )
-            break
+            text = None
+            backend = None
+            recovered = False
+            for attempt in range(1, 6):
+                wait = float(rl.retry_after or 90.0)
+                wait = max(30.0, min(wait, 300.0))
+                print(
+                    f"  RATE LIMITED — sleeping {wait:.0f}s "
+                    f"(retry {attempt}/5)",
+                    flush=True,
+                )
+                time.sleep(wait)
+                try:
+                    text, backend = fetch_captions(
+                        vid["id"],
+                        backends,
+                        duration=dur,
+                        gemini_model=args.gemini_model,
+                        gemini_parallel=args.gemini_parallel,
+                    )
+                    recovered = True
+                    break
+                except RateLimited as rl2:
+                    rl = rl2
+                    continue
+                except Exception as exc:  # noqa: BLE001
+                    stats["errors"].append(f"fetch {vid['id']}: {exc}")
+                    print(f"  fetch ERROR {exc}", flush=True)
+                    recovered = True
+                    text = None
+                    break
+            if not recovered:
+                print("  RATE LIMITED — stopping after retries", flush=True)
+                break
         except Exception as exc:  # noqa: BLE001
             stats["errors"].append(f"fetch {vid['id']}: {exc}")
             print(f"  fetch ERROR {exc}", flush=True)
