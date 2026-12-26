@@ -60,10 +60,14 @@ def _inflate_sqlite_gz(db_path: Path = DB_PATH) -> bool:
 
 
 def ensure_sqlite_materialized(db_path: Path = DB_PATH) -> bool:
-    """Materialize Git LFS sqlite when the working tree only has a pointer."""
-    if sqlite_ready(db_path):
-        return True
-    if sqlite_is_lfs_pointer(db_path) or not db_path.exists():
+    """Materialize Git LFS sqlite when the working tree only has a pointer.
+
+    When Git LFS cannot publish a newer store, ``full.sqlite.gz`` is the
+    source of truth if it inflates to a larger database than the LFS object.
+    """
+    if not sqlite_ready(db_path) and (
+        sqlite_is_lfs_pointer(db_path) or not db_path.exists()
+    ):
         try:
             subprocess.check_call(
                 [
@@ -76,9 +80,26 @@ def ensure_sqlite_materialized(db_path: Path = DB_PATH) -> bool:
             )
         except (OSError, subprocess.CalledProcessError) as exc:
             print(f"git lfs pull failed ({exc})")
-    if sqlite_ready(db_path):
-        return True
-    return _inflate_sqlite_gz(db_path)
+    gz_path = db_path.with_suffix(db_path.suffix + ".gz")
+    if gz_path.exists() and gz_path.stat().st_size >= 1024:
+        current = db_path.stat().st_size if sqlite_ready(db_path) else 0
+        tmp_path = db_path.with_suffix(db_path.suffix + ".tmp")
+        try:
+            with gzip.open(gz_path, "rb") as src, tmp_path.open("wb") as dst:
+                while True:
+                    chunk = src.read(1024 * 1024)
+                    if not chunk:
+                        break
+                    dst.write(chunk)
+            if tmp_path.stat().st_size > current:
+                tmp_path.replace(db_path)
+            elif tmp_path.exists():
+                tmp_path.unlink()
+        except OSError as exc:
+            print(f"sqlite gzip restore failed ({exc})")
+            if tmp_path.exists():
+                tmp_path.unlink()
+    return sqlite_ready(db_path)
 
 
 def _norm(s: str | None) -> str:
