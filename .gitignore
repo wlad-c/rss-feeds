@@ -5,6 +5,7 @@ venv/
 data/
 site/
 *.mp3
+!docs/translations/*.mp3
 *.mp4
 *.m4a
 *.wav
