@@ -7,6 +7,7 @@ notes.json keeps searchable snippets + coverage flags for GitHub Pages.
 
 from __future__ import annotations
 
+import gzip
 import json
 import sqlite3
 import subprocess
@@ -36,6 +37,28 @@ def sqlite_ready(db_path: Path = DB_PATH) -> bool:
     )
 
 
+def _inflate_sqlite_gz(db_path: Path = DB_PATH) -> bool:
+    """Restore full.sqlite from the repo gzip when Git LFS cannot serve it."""
+    gz_path = db_path.with_suffix(db_path.suffix + ".gz")
+    if not gz_path.exists() or gz_path.stat().st_size < 1024:
+        return False
+    tmp_path = db_path.with_suffix(db_path.suffix + ".tmp")
+    try:
+        with gzip.open(gz_path, "rb") as src, tmp_path.open("wb") as dst:
+            while True:
+                chunk = src.read(1024 * 1024)
+                if not chunk:
+                    break
+                dst.write(chunk)
+        tmp_path.replace(db_path)
+    except OSError as exc:
+        print(f"sqlite gzip restore failed ({exc})")
+        if tmp_path.exists():
+            tmp_path.unlink()
+        return False
+    return sqlite_ready(db_path)
+
+
 def ensure_sqlite_materialized(db_path: Path = DB_PATH) -> bool:
     """Materialize Git LFS sqlite when the working tree only has a pointer."""
     if sqlite_ready(db_path):
@@ -53,7 +76,9 @@ def ensure_sqlite_materialized(db_path: Path = DB_PATH) -> bool:
             )
         except (OSError, subprocess.CalledProcessError) as exc:
             print(f"git lfs pull failed ({exc})")
-    return sqlite_ready(db_path)
+    if sqlite_ready(db_path):
+        return True
+    return _inflate_sqlite_gz(db_path)
 
 
 def _norm(s: str | None) -> str:
@@ -62,6 +87,8 @@ def _norm(s: str | None) -> str:
 
 def connect(db_path: Path = DB_PATH) -> sqlite3.Connection:
     TRANSCRIPTS.mkdir(parents=True, exist_ok=True)
+    if db_path == DB_PATH and not sqlite_ready(db_path):
+        ensure_sqlite_materialized(db_path)
     # timeout helps when parallel harvest workers commit concurrently
     conn = sqlite3.connect(db_path, timeout=60)
     try:

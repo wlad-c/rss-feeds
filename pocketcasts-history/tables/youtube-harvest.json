@@ -1,48 +1,42 @@
 {
   "harvest": {
-    "tried": 30,
-    "fetched": 12,
-    "upserted": 12,
-    "noCaptions": 18,
+    "tried": 164,
+    "fetched": 164,
+    "upserted": 164,
+    "noCaptions": 0,
     "rateLimited": 0,
-    "pairs": 30,
+    "pairs": 164,
     "byBackend": {
-      "yt_transcript_net": 12
+      "yt_transcript_net": 164
     },
     "byShow": {
-      "The Daily": 12
+      "Xadrez Verbal": 164
     },
     "errors": []
   },
   "coverage": {
-    "withAnyText": 10477,
-    "withPublisherOrSttTranscript": 3946,
-    "withLongText2000plus": 4372,
-    "pctTranscript": 17.93,
-    "pctLongText": 19.86,
+    "withAnyText": 13815,
+    "withPublisherOrSttTranscript": 7894,
+    "withLongText2000plus": 8327,
+    "pctTranscript": 34.75,
+    "pctLongText": 36.66,
     "bySrc": {
       "show-notes": {
-        "count": 6531,
-        "chars": 6374330
+        "count": 5921,
+        "chars": 5900757
       },
       "stt": {
-        "count": 161,
-        "chars": 2466048
+        "count": 3939,
+        "chars": 67387442
       },
       "transcript": {
-        "count": 1702,
-        "chars": 32049141
+        "count": 1692,
+        "chars": 32005743
       },
       "youtube": {
-        "count": 2083,
-        "chars": 53432189
+        "count": 2263,
+        "chars": 87012559
       }
     }
-  },
-  "lastCheckpoint": "2026-10-18T21:34Z",
-  "youtubeCount": 2083,
-  "sttCount": 203,
-  "dailyYoutube": 1023,
-  "abcYoutube": 635,
-  "misaligned": 0
+  }
 }
