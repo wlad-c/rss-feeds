@@ -3574,6 +3574,84 @@
     }));
   }
 
+  const WORD_CLOUD_PERSON_CANON = {
+    trump: "Donald Trump",
+    biden: "Joe Biden",
+    "biden's": "Joe Biden",
+    albanese: "Anthony Albanese",
+    dutton: "Peter Dutton",
+    harris: "Kamala Harris",
+    chalmers: "Jim Chalmers",
+    morrison: "Scott Morrison",
+    wong: "Penny Wong",
+    rudd: "Kevin Rudd",
+    hanson: "Pauline Hanson",
+    joyce: "Barnaby Joyce",
+    musk: "Elon Musk",
+    epstein: "Jeffrey Epstein",
+    moraes: "Alexandre de Moraes",
+  };
+  const WORD_CLOUD_ALIASES = {
+    america: "United States",
+    usa: "United States",
+    "u.s.": "United States",
+    "u.s": "United States",
+    uk: "United Kingdom",
+    britain: "United Kingdom",
+    "covid-19": "COVID",
+    coronavirus: "COVID",
+    ai: "Artificial Intelligence",
+    climate: "Climate Change",
+    gaza: "Gaza Strip",
+    supreme: "Supreme Court",
+    chinese: "China",
+    australian: "Australia",
+    australians: "Australia",
+    brazilian: "Brazil",
+    malaysian: "Malaysia",
+    russian: "Russia",
+    ukrainian: "Ukraine",
+    israeli: "Israel",
+    iranian: "Iran",
+    american: "United States",
+    "china's": "China",
+    "australia's": "Australia",
+    "trump's": "Donald Trump",
+    elections: "election",
+    prices: "price",
+    protests: "protest",
+    attacks: "attack",
+    voters: "voter",
+    tariffs: "tariff",
+  };
+
+  function canonicalWordCloudLabel(label) {
+    let key = String(label || "")
+      .trim()
+      .toLowerCase()
+      .replace(/[’']s$/, "");
+    if (WORD_CLOUD_PERSON_CANON[key]) return WORD_CLOUD_PERSON_CANON[key];
+    if (WORD_CLOUD_ALIASES[key]) return WORD_CLOUD_ALIASES[key];
+    return label;
+  }
+
+  function collapsedWordCloudTerms(terms) {
+    const byCanon = new Map();
+    for (const term of terms || []) {
+      const label = canonicalWordCloudLabel(term.w);
+      const key = label.toLowerCase();
+      const prev = byCanon.get(key);
+      const idxs = term.i || [];
+      if (!prev) {
+        byCanon.set(key, { w: label, i: idxs.slice() });
+        continue;
+      }
+      const seen = new Set(prev.i);
+      for (const i of idxs) if (!seen.has(i)) prev.i.push(i);
+    }
+    return [...byCanon.values()];
+  }
+
   function wordCloudScoredTerms(limit = 90) {
     const doc = state.wordCloud;
     if (!doc?.terms?.length) return [];
@@ -3584,7 +3662,7 @@
     const hoursArr = state._epHours;
     const hoursMode = metricIsHours();
     const out = [];
-    for (const term of doc.terms) {
+    for (const term of collapsedWordCloudTerms(doc.terms)) {
       const idxs = term.i || [];
       let eps = 0;
       let hours = 0;
