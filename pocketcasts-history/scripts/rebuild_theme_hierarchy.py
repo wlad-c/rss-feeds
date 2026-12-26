@@ -37,7 +37,8 @@ ROOT = Path(__file__).resolve().parents[1]
 TABLES = ROOT / "tables"
 
 # ---------------------------------------------------------------------------
-# Geo cues — title / show / safe folder only
+# Geo cues — title / show, plus a long transcript when a place is discussed
+# often enough to clear the length-scaled hit floor.
 # ---------------------------------------------------------------------------
 GEO: dict[str, list[str]] = {
     "br": [
@@ -58,20 +59,22 @@ GEO: dict[str, list[str]] = {
         r"\babc news\b", r"\brobodebt\b", r"\bnacc\b", r"\bpenny wong\b",
     ],
     "us": [
-        r"\bunited states\b", r"\bu\.s\.a\.\b", r"\bu\.s\.\b", r"\btrump\b",
+        r"\bunited states\b", r"\bestados unidos\b", r"\bu\.s\.a\.\b", r"\bu\.s\.\b", r"\btrump\b",
         r"\bbiden\b", r"\bharris\b", r"\bkamala\b", r"\bobama\b",
         r"\bwhite house\b", r"\bwashington\b", r"\bcongress\b", r"\bscotus\b",
         r"\bmaga\b", r"\bgop\b", r"\bpentagon\b", r"\bcapitol\b",
         r"\bcapit[oó]lio\b", r"\bfbi\b", r"\bvance\b", r"\bhegseth\b",
     ],
     "eu": [
-        r"\beurope\b", r"\beuropean\b", r"\beu\b", r"\bfrance\b", r"\bfran[cç]a\b",
+        r"\beurope\b", r"\beuropean\b", r"\beuropa\b", r"\beuropeu",
+        r"\beu\b", r"\bfrance\b", r"\bfran[cç]a\b",
         r"\bmacron\b", r"\bgermany\b", r"\balemanha\b", r"\bscholz\b",
         r"\bmerkel\b", r"\buk\b", r"\bbritain\b", r"\bunited kingdom\b",
-        r"\bbrexit\b", r"\bstarmer\b", r"\bspain\b", r"\bespanha\b",
-        r"\bitaly\b", r"\bitalia\b", r"\bmeloni\b", r"\bnetherlands\b",
-        r"\bsweden\b", r"\bpoland\b", r"\bhungary\b", r"\bhungria\b",
-        r"\borb[aá]n\b", r"\bportugal\b", r"\bbrussels\b", r"\bafd\b",
+        r"\breino unido\b", r"\bbrexit\b", r"\bstarmer\b", r"\bspain\b", r"\bespanha\b",
+        r"\bitaly\b", r"\bitalia\b", r"\bit[aá]lia\b", r"\bmeloni\b",
+        r"\bnetherlands\b", r"\bholanda\b", r"\bsweden\b", r"\bsu[eé]cia\b",
+        r"\bpoland\b", r"\bpol[oô]nia\b", r"\bhungary\b", r"\bhungria\b",
+        r"\borb[aá]n\b", r"\bportugal\b", r"\bbrussels\b", r"\bruxelas\b", r"\bafd\b",
         r"\ble pen\b",
     ],
     "my": [
@@ -135,28 +138,36 @@ GEO: dict[str, list[str]] = {
         r"\bsouth china sea\b", r"\bfreedom of navigation\b",
     ],
     "israel_gaza": [
-        r"\bisrael\b", r"\bisraeli\b", r"\bgaza\b", r"\bpalestinian\b",
-        r"\bpalestina\b", r"\bhamas\b", r"\bnetanyahu\b", r"\bwest bank\b",
-        r"\bidf\b", r"\bhezbollah\b", r"\blebanon\b",
+        r"\bisrael\b", r"\bisraeli\b", r"\bisraelense", r"\bgaza\b",
+        r"\bpalestinian\b", r"\bpalestin", r"\bpalestina\b", r"\bhamas\b",
+        r"\bnetanyahu\b", r"\bwest bank\b", r"\bcisjord[aâ]nia\b",
+        r"\bidf\b", r"\bhezbollah\b", r"\blebanon\b", r"\bl[ií]bano\b",
     ],
-    "iran": [r"\biran\b", r"\btehran\b", r"\bkhamenei\b", r"\birgc\b"],
+    "iran": [
+        r"\biran\b", r"\bir[aã]\b", r"\biranian", r"\btehran\b", r"\bteer[aã]\b",
+        r"\bkhamenei\b", r"\birgc\b",
+    ],
     "me_other": [
-        r"\bsaudi\b", r"\bmiddle east\b", r"\bqatar\b", r"\bsyria\b",
-        r"\byemen\b", r"\bhouthis\b", r"\biraq\b",
+        r"\bsaudi\b", r"\bar[aá]bia saudita\b", r"\bmiddle east\b",
+        r"\boriente m[eé]dio\b", r"\bqatar\b", r"\bcater\b", r"\bsyria\b",
+        r"\bs[ií]ria\b", r"\byemen\b", r"\bi[eê]men\b", r"\bhouthis\b",
+        r"\biraq\b", r"\biraque\b",
     ],
     "ukraine": [
-        r"\bukraine\b", r"\bukrainian\b", r"\bzelensky\b", r"\bkyiv\b",
-        r"\bkiev\b", r"\bdonbas\b", r"\bcrimea\b",
+        r"\bukraine\b", r"\bukrainian\b", r"\bucr[aâ]nia\b", r"\bucranian",
+        r"\bzelensky\b", r"\bkyiv\b", r"\bkiev\b", r"\bdonbas\b",
+        r"\bcrimea\b", r"\bcrimeia\b",
     ],
     "russia": [
-        r"\brussia\b", r"\brussian\b", r"\bputin\b", r"\bmoscow\b",
-        r"\bkremlin\b",
+        r"\brussia\b", r"\brussian\b", r"\br[uú]ssia\b", r"\bruss[oa]",
+        r"\bputin\b", r"\bmoscow\b", r"\bmoscou\b", r"\bkremlin\b",
     ],
     "latam": [
         r"\bargentina\b", r"\bchile\b", r"\bcol[oó]mbia\b", r"\bvenezuela\b",
         r"\bmexico\b", r"\bm[eé]xico\b", r"\bperu\b", r"\bper[uú]\b",
         r"\bbolivia\b", r"\bbol[ií]via\b",
-        r"\becuador\b", r"\buruguay\b", r"\bparaguay\b", r"\bcuba\b",
+        r"\becuador\b", r"\bequador\b", r"\buruguay\b", r"\buruguai\b",
+        r"\bparaguay\b", r"\bparaguai\b", r"\bcuba\b", r"\bhonduras\b",
         r"\bmaduro\b", r"\bmilei\b", r"\bboric\b", r"\bpetro\b",
         r"\bamlo\b", r"\blatin america\b", r"\bam[eé]rica latina\b",
     ],
@@ -1090,8 +1101,14 @@ def tag_episode(
         if t["kind"] == "story" and not topic_re:
             add(t["id"])
             continue
-        if topic_re and matches(
-            topic_re, primary, min_hits=t["min_hits"], long_text=primary_long
+        title_topic = bool(topic_re) and matches(
+            topic_re, title_only, min_hits=1, long_text=False
+        )
+        if topic_re and (
+            title_topic
+            or matches(
+                topic_re, primary, min_hits=t["min_hits"], long_text=primary_long
+            )
         ):
             add(t["id"])
 
@@ -1103,20 +1120,20 @@ def tag_episode(
         topic_re = t["topic_re"]
         if not topic_re:
             continue
-        if matches(topic_re, primary, min_hits=t["min_hits"], long_text=primary_long):
+        title_hit = matches(topic_re, title_only, min_hits=1, long_text=False)
+        if title_hit or matches(
+            topic_re, primary, min_hits=t["min_hits"], long_text=primary_long
+        ):
             if t["kind"] == "frame":
                 add(t["id"])
             else:
-                domain_hits.append((match_count(topic_re, primary), t["id"]))
+                domain_hits.append((max(match_count(topic_re, primary), 1), t["id"]))
 
-    # On long transcripts keep the strongest domains only (plus any already added).
-    if primary_long:
-        domain_hits.sort(reverse=True)
-        for _n, tid in domain_hits[:8]:
-            add(tid)
-    else:
-        for _n, tid in domain_hits:
-            add(tid)
+    # Keep every domain that cleared the transcript hit floor. Time shares
+    # later split the episode duration by hit density, so a smaller topic
+    # stays in the database without receiving the whole episode.
+    for _n, tid in domain_hits:
+        add(tid)
 
     # Hard-news shows: entertainment domains when the episode is *actually*
     # covering that beat — not banned, but not lit by soundbite beds, metaphors
@@ -1192,10 +1209,29 @@ def theme_weights(
         w = 1.0 / len(hits)
         return {tid: w for tid in hits}
     scores: dict[str, float] = {}
+    generic_ids: set[str] = set()
+    geo_generic_n: dict[str, int] = {}
+    raw_topic = {t["id"]: t.get("topic") or [] for t in THEMES}
     for tid in hits:
         meta = theme_by_id.get(tid) or {}
-        pats = list(meta.get("topic_re") or []) + list(meta.get("geo_re") or [])
-        scores[tid] = float(max(match_count(pats, primary), 1))
+        topic = raw_topic.get(tid) or []
+        # Shared government/election word lists fire on every country. Weight
+        # those themes by the place itself so one generic verb cannot give
+        # Brazil, the US, and Europe the same inflated share.
+        if meta.get("geo") and (not topic or topic == GOV or topic == ELEC):
+            generic_ids.add(tid)
+            geo_generic_n[meta["geo"]] = geo_generic_n.get(meta["geo"], 0) + 1
+    for tid in hits:
+        meta = theme_by_id.get(tid) or {}
+        topic_re = meta.get("topic_re") or []
+        geo_re = meta.get("geo_re") or []
+        if tid in generic_ids and geo_re:
+            hits_n = max(match_count(geo_re, primary), 1)
+            scores[tid] = hits_n / max(geo_generic_n.get(meta.get("geo") or "", 1), 1)
+        elif topic_re:
+            scores[tid] = float(max(match_count(topic_re, primary), 1))
+        else:
+            scores[tid] = float(max(match_count(geo_re, primary), 1))
     total = sum(scores.values()) or float(len(hits))
     return {tid: scores[tid] / total for tid in hits}
 
@@ -1269,7 +1305,13 @@ def tag_all(
             title_only=title,
         )
         src_counts[src] += 1
-        geo_hit = {k: matches(rs, title_show) for k, rs in GEO_RE.items()}
+        # Title/show still gate local themes, and a long transcript can also
+        # establish a place when that place is discussed at length.
+        geo_hit = {}
+        for k, rs in GEO_RE.items():
+            geo_hit[k] = matches(rs, title_show) or (
+                primary_long and matches(rs, primary, long_text=True)
+            )
         hits = tag_episode(
             title_show=title_show,
             primary=primary,
