@@ -729,43 +729,16 @@ def word_cloud_needs_rebuild(episode_count: int) -> bool:
     return bool(indexed and current and indexed != current)
 
 
-def patch_word_cloud_titles() -> None:
-    sys.path.insert(0, str(ROOT / "scripts"))
-    from build_word_cloud import attach_uncovered_title_terms
-
-    path = TABLES / "word-cloud.json"
-    episodes = json.loads((TABLES / "episodes.json").read_text(encoding="utf-8"))
-    doc = json.loads(path.read_text(encoding="utf-8"))
-    patched = attach_uncovered_title_terms(doc, episodes)
-    path.write_text(
-        json.dumps(patched, ensure_ascii=False, separators=(",", ":")) + "\n",
-        encoding="utf-8",
-    )
-    print(
-        "patched word cloud titles for uncovered episodes "
-        f"added={patched['meta'].get('titlePatchAdded')}"
-    )
-
-
 def run_word_cloud() -> None:
     script = ROOT / "scripts" / "build_word_cloud.py"
     if not script.exists():
         print("word-cloud script missing — skip")
         return
     print("rebuilding word cloud…")
-    try:
-        import argostranslate  # noqa: F401
-    except Exception:  # noqa: BLE001
-        print(
-            "argostranslate missing — patching remapped word-cloud.json from titles"
-        )
-        patch_word_cloud_titles()
-        return
-    try:
-        subprocess.check_call([sys.executable, str(script)], cwd=str(ROOT))
-    except subprocess.CalledProcessError:
-        print("word-cloud rebuild failed — patching remapped cloud from titles")
-        patch_word_cloud_titles()
+    subprocess.check_call([sys.executable, str(script)], cwd=str(ROOT))
+    meta = (json.loads((TABLES / "word-cloud.json").read_text(encoding="utf-8")).get("meta") or {})
+    if meta.get("needsFullRebuild"):
+        raise SystemExit("word-cloud rebuild finished without clearing needsFullRebuild")
 
 
 def assert_index_alignment() -> None:

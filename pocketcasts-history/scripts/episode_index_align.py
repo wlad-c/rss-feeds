@@ -255,6 +255,10 @@ def alignment_errors(
                     errors.append(
                         f"{label} word-cloud.json covers only {hit}/{newest} newest episodes"
                     )
+            if (wc.get("meta") or {}).get("needsFullRebuild"):
+                errors.append(
+                    f"{label} word-cloud.json still needs a full rebuild after episode changes"
+                )
         notes_path = folder / "notes.json"
         if notes_path.exists():
             notes = load_json(notes_path)
