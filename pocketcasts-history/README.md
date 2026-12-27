@@ -88,6 +88,11 @@ python3 scripts/harvest_youtube_transcripts.py --shows "Xadrez Verbal" \
 #    auto = NoteTakers free 10/day, then local faster-whisper
 python3 scripts/selective_stt.py --engine auto --max-episodes 40 --max-minutes 480 --model base
 
+# 3b) Full transcripts for a listened show (publisher RSS, then local Whisper).
+#     Beyond the Ballot Box is English Omny audio; most episodes have no
+#     publisher transcript, so this is the backfill + new-listen path.
+python3 scripts/harvest_show_transcripts.py --shows "Beyond the Ballot Box" --model small.en
+
 # 4) Rebuild flat themes using full text when available
 python3 scripts/rebuild_theme_hierarchy.py
 python3 scripts/build_word_cloud.py
@@ -123,6 +128,12 @@ python3 scripts/refresh_themes_from_transcripts.py \
 (`:05` UTC at 00:05 / 06:05 / 12:05 / 18:05) and adopts
 `cursor/xv-gemini-transcripts-8084` when that branch has more transcript chars
 than `main`. Manual: Actions → Listening Log theme refresh → Run workflow.
+
+**Beyond the Ballot Box:** GitHub Action **Listening Log show transcripts**
+runs after each successful daily sync and every 6 hours. It harvests publisher
+transcripts when Omny publishes them, otherwise local Whisper (`small.en`) for
+newly listened episodes (up to 6 per run), then rebuilds themes if the store
+grew. Manual: Actions → Listening Log show transcripts → Run workflow.
 
 ## Daily sync
 
