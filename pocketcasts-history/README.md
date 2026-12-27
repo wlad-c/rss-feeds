@@ -62,6 +62,16 @@ Episode **themes** are inferred from titles across the full history (news titles
 
 **Full transcripts** live in `transcripts/full.sqlite` (not shipped to GitHub Pages). `tables/notes.json` keeps searchable **snippets** plus `full` / `chars` flags.
 
+Readable copies are published at https://wlad-c.github.io/rss-feeds/transcripts/ with one folder per show. Each show page starts with **Overall**, a single URL that gathers that show’s transcripts for NotebookLM.
+
+```bash
+# Export one show into docs/transcripts/<show-slug>/ and rebuild indexes
+python3 scripts/export_transcripts.py --shows "Xadrez Verbal"
+
+# Rebuild catalog / overall pages after dropping .txt files into a show folder
+python3 scripts/export_transcripts.py --rebuild
+```
+
 ```bash
 # 1) Seed store from any existing notes, then harvest publisher transcripts (full text, free)
 python3 scripts/seed_store_from_notes.py

@@ -91,6 +91,20 @@ Daily sync must remap or rebuild index-keyed artifacts after rewriting
 the episode list. Theme refresh must rebuild when the episode digest changes,
 even if the transcript store fingerprint is unchanged.
 
+## Transcript folders
+
+Published transcripts live under `docs/transcripts/<show-slug>/`, one folder per
+show. Do not write new episode `.txt` files into `docs/transcripts/` itself.
+
+After adding or replacing transcripts for a show:
+
+```bash
+python3 pocketcasts-history/scripts/export_transcripts.py --rebuild
+```
+
+That rebuilds the catalog, each show `index.html` (Overall stays the first item),
+and the NotebookLM overall pages.
+
 ### Deploy note
 
 GitHub Pages serves **`main:/docs`** (this is what users should open). Also force-update **`gh-pages/pocketcasts-history/`** from `docs/`, bump `?v=` **and** the footer `build-stamp`, and purge jsDelivr `index.html` + CSS/JS. **Verify** `cdn.jsdelivr.net/.../index.html` actually shows the new `?v=` — branch CDN can keep serving old HTML for hours; tell users to use **github.io** if edges still clip. Never diagnose layout bugs from a stale CDN tab.
