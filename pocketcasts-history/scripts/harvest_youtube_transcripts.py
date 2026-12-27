@@ -364,6 +364,41 @@ def duration_score(ep_dur: str | None, yt_seconds: int | None) -> float:
     return 0.0
 
 
+def xv_coronavirus_number(title: str) -> int | None:
+    m = re.search(r"coronav[ií]rus\s*#\s*0*(\d+)\b", title or "", flags=re.I)
+    return int(m.group(1)) if m else None
+
+
+def xv_special_score(ep_title: str, yt_title: str) -> float | None:
+    """High-confidence XV specials whose Pocket and YouTube titles diverge."""
+    ep = (ep_title or "").replace("\xa0", " ")
+    yt = (yt_title or "").replace("\xa0", " ")
+    ep_l, yt_l = ep.lower(), yt.lower()
+    ep_c = xv_coronavirus_number(ep)
+    yt_c = xv_coronavirus_number(yt)
+    if ep_c or yt_c:
+        if ep_c and yt_c and ep_c == yt_c:
+            return 0.96
+        if ep_c or yt_c:
+            return 0.0
+    if "6 anos" in ep_l and "seis anos" in yt_l:
+        return 0.95
+    if "repert" in ep_l and "repert" in yt_l:
+        guest = [
+            tok
+            for tok in re.findall(r"[A-Za-zÀ-ÿ]{4,}", ep)
+            if tok.lower() not in {"repertório", "repertorio", "xadrez", "verbal"}
+        ]
+        if guest and all(tok.lower() in yt_l for tok in guest):
+            return 0.94
+    if "mercosul" in ep_l and "pt.1" in ep_l.replace(" ", ""):
+        if "palestra" in yt_l:
+            return 0.0
+        if "mercosul" in yt_l and ("parte 1" in yt_l or "pt.1" in yt_l or "pt 1" in yt_l):
+            return 0.95
+    return None
+
+
 def episode_video_score(
     podcast: str, ep: dict, yt_title: str, yt_duration: int | None
 ) -> float:
@@ -372,11 +407,14 @@ def episode_video_score(
     ep_title = ep.get("e") or ""
     tscore = title_score(ep_title, yt_title)
     if podcast == "Xadrez Verbal":
+        special = xv_special_score(ep_title, yt_title)
+        if special is not None:
+            return special
         ep_n = xv_episode_number_for(ep, ep_title)
         yt_n = xv_episode_number(yt_title)
         if ep_n and yt_n and ep_n != yt_n:
             return 0.0
-        if ep_n and yt_n and ep_n == yt_n:
+        if ep_n and yt_n and ep_n == yt_n and not ep.get("_xv_dup_number"):
             # Pocket Casts and YouTube often use different subtitles.
             return max(tscore, 0.92)
     if not conf.get("cross_lang"):
@@ -1410,10 +1448,14 @@ def xv_episode_number(title: str) -> int | None:
     """Episode number from an XV pocket/YouTube title, ignoring Atila clip numbers."""
     t = (title or "").replace("\xa0", " ")
     m = re.search(
-        r"xadrez\s+verbal(?:\s+podcast)?\s*#\s*(\d+)",
+        r"xadrez\s+v\w*(?:\s+podcasts?)?\s*#\s*(\d+)",
         t,
         flags=re.I,
     )
+    if m:
+        return int(m.group(1))
+    # Older Pocket Casts titles are often just "#275 COP26".
+    m = re.search(r"^\s*#\s*(\d+)\b", t)
     if m:
         return int(m.group(1))
     m = re.search(r"^xadrez\s+verbal\s*#\s*(\d+)", t, flags=re.I)
@@ -1621,6 +1663,18 @@ def build_pairs(
             if conf.get("skip_youtube"):
                 reason = conf.get("skip_reason") or "configured skip_youtube"
                 print(f"[skip] {name}: {reason}", flush=True)
+
+    # Two listens can share a mistyped episode number. In that case, do not
+    # let the number alone outrank the title.
+    xv_counts: dict[int, int] = defaultdict(int)
+    for _i, ep in pool_by_show.get("Xadrez Verbal") or []:
+        n = xv_episode_number_for(ep)
+        if n:
+            xv_counts[n] += 1
+    for _i, ep in pool_by_show.get("Xadrez Verbal") or []:
+        n = xv_episode_number_for(ep)
+        if n and xv_counts[n] > 1:
+            ep["_xv_dup_number"] = True
 
     order = [s for s in PRIORITY_SHOWS if s in need_by_show]
     order += sorted(k for k in need_by_show if k not in order)
