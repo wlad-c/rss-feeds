@@ -108,6 +108,8 @@ docs/transcripts/<show-slug>/
   index.html                                # Overall first, then episodes
   overall.html                              # single entry URL for the whole show
   overall-NN.html                           # NotebookLM-sized combined parts
+  notebooklm.zip                            # one download: all parts as .txt files
+  notebooklm-urls.txt                       # part URLs, one per line, for bulk paste
 ```
 
 Show slug: lowercase the Pocket Casts show name, drop apostrophes, replace
@@ -141,7 +143,7 @@ python3 pocketcasts-history/scripts/export_transcripts.py --rebuild
 - Do not publish one giant concatenated transcript file. NotebookLM / Gemini
   Notebook caps a source at 500,000 words and scrapes one HTML URL; it does
   not follow episode links. The rebuild script splits Overall into parts under
-  that cap (`overall-01.html`, …).
+  that cap and packs those parts into `notebooklm.zip` for one download.
 - Do not delete another agent’s show folder or rewrite the catalog by hand.
 
 `pocketcasts-history/transcripts/full.sqlite` remains the internal full-text
