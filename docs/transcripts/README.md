@@ -13,8 +13,11 @@ python3 pocketcasts-history/scripts/export_transcripts.py --shows "Show Name"
 python3 pocketcasts-history/scripts/export_transcripts.py --rebuild
 ```
 
+Xadrez Verbal pack: https://wlad-c.github.io/rss-feeds/transcripts/xadrez-verbal/notebooklm.zip
+
 Every show folder has an **Overall** page (`overall.html`) that gathers the
-show’s transcripts for NotebookLM. Parts stay under 500,000 words so each URL
-can be added as one source. Do not hand-edit generated HTML.
+show’s transcripts for NotebookLM. A single file with every transcript will not
+import: NotebookLM caps one source at 500,000 words. Download `notebooklm.zip`,
+unzip it, and upload every `.txt` part in one go. Do not hand-edit generated HTML.
 
 Full agent rules: [`AGENTS.md`](../../AGENTS.md#transcript-folders-hard-rule).
