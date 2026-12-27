@@ -132,7 +132,8 @@ than `main`. Manual: Actions → Listening Log theme refresh → Run workflow.
 **Beyond the Ballot Box:** GitHub Action **Listening Log show transcripts**
 runs after each successful daily sync and every 6 hours. It harvests publisher
 transcripts when Omny publishes them, otherwise local Whisper (`small.en`) for
-newly listened episodes (up to 6 per run), then rebuilds themes if the store
+newly listened episodes (up to 6 per run), exports readable copies to
+`docs/transcripts/beyond-the-ballot-box/`, then rebuilds themes if the store
 grew. Manual: Actions → Listening Log show transcripts → Run workflow.
 
 ## Daily sync

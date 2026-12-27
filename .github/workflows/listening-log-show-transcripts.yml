@@ -2,7 +2,8 @@ name: Listening Log show transcripts
 
 # After the midnight listening-history sync (and every 6 hours), fill any
 # newly listened Beyond the Ballot Box episodes with publisher transcripts
-# or local Whisper STT, then rebuild themes / word cloud when the store grew.
+# or local Whisper STT, publish readable copies under
+# docs/transcripts/beyond-the-ballot-box/, then rebuild themes / word cloud.
 on:
   schedule:
     - cron: "35 */6 * * *"
@@ -59,13 +60,16 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Rebuild themes when transcripts landed
+      - name: Publish readable transcripts and rebuild themes
         if: steps.harvest.outputs.changed == 'true'
         run: |
           set -euo pipefail
+          python3 pocketcasts-history/scripts/export_transcripts.py \
+            --shows "Beyond the Ballot Box"
           python3 pocketcasts-history/scripts/refresh_themes_from_transcripts.py --force
           python3 pocketcasts-history/scripts/audit_transcript_alignment.py
           python3 pocketcasts-history/scripts/test_episode_index_align.py
+          python3 pocketcasts-history/scripts/test_export_transcripts.py
 
       - name: Commit and push if changed
         if: steps.harvest.outputs.changed == 'true'
