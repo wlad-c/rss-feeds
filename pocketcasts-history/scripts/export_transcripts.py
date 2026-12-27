@@ -4,7 +4,8 @@
 Each show folder holds:
   - one .txt file per episode
   - index.html with a fixed Overall item at the top
-  - overall.html plus NotebookLM-sized overall-NN.html parts
+  - overall.html plus NotebookLM-sized overall-NN.html / overall-NN.txt parts
+  - notebooklm.zip with those text parts, for one download and multi-file upload
 
 The catalog at docs/transcripts/index.html lists every show folder.
 
@@ -20,6 +21,7 @@ import json
 import re
 import sqlite3
 import unicodedata
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,6 +29,7 @@ REPO = ROOT.parent
 EPISODES = ROOT / "tables" / "episodes.json"
 DB = ROOT / "transcripts" / "full.sqlite"
 OUT = REPO / "docs" / "transcripts"
+PUBLIC_BASE = "https://wlad-c.github.io/rss-feeds/transcripts"
 MIN_CHARS = 2000
 # Stay under NotebookLM's 500,000-word source cap, with room for headings.
 NOTEBOOKLM_WORD_CAP = 480_000
@@ -221,17 +224,71 @@ def clear_overall_parts(folder: Path) -> None:
         path.unlink()
     for path in folder.glob("overall-*.txt"):
         path.unlink()
+    for name in ("notebooklm.zip", "notebooklm-urls.txt"):
+        path = folder / name
+        if path.exists():
+            path.unlink()
+
+
+def part_plain_text(show: str, index: int, total: int, chunk: list[dict]) -> str:
+    words = sum(ep["words"] for ep in chunk)
+    lines = [
+        f"{show} overall — part {index} of {total}",
+        f"{len(chunk)} episodes, {chunk[0]['date']} to {chunk[-1]['date']}, {words} words.",
+        "This file is one NotebookLM source.",
+        "",
+    ]
+    for ep in chunk:
+        lines.append(f"===== {ep['date']} — {ep['title']} =====")
+        lines.append("")
+        lines.append(ep["text"].rstrip())
+        lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def write_notebooklm_pack(
+    folder: Path, show: str, part_meta: list[dict], txt_bodies: list[str]
+) -> None:
+    if not part_meta:
+        return
+    slug_name = folder.name
+    urls = [
+        f"{PUBLIC_BASE}/{slug_name}/overall-{i:02d}.html"
+        for i in range(1, len(part_meta) + 1)
+    ]
+    url_text = "\n".join(urls) + "\n"
+    (folder / "notebooklm-urls.txt").write_text(url_text, encoding="utf-8")
+    readme = (
+        f"{show} transcripts for NotebookLM\n\n"
+        "A single file with every transcript will not import: NotebookLM caps one\n"
+        "source at 500,000 words. This zip holds the full corpus as "
+        f"{len(part_meta)} text files under that cap.\n\n"
+        "Upload:\n"
+        "1. Unzip this archive.\n"
+        "2. In NotebookLM, Add sources → Upload.\n"
+        "3. Select every .txt file in the folder (not urls.txt).\n\n"
+        "Or paste every URL from urls.txt into Add sources → Website in one go.\n"
+    )
+    zip_path = folder / "notebooklm.zip"
+    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("README.txt", readme)
+        zf.writestr("urls.txt", url_text)
+        for i, body in enumerate(txt_bodies, start=1):
+            zf.writestr(f"{slug_name}-part-{i:02d}.txt", body)
 
 
 def write_overall(folder: Path, show: str, episodes: list[dict], lang: str) -> dict:
     clear_overall_parts(folder)
     parts = pack_overall_parts(episodes)
     part_meta = []
+    txt_bodies: list[str] = []
     for i, chunk in enumerate(parts, start=1):
         name = f"overall-{i:02d}.html"
         words = sum(ep["words"] for ep in chunk)
         start = chunk[0]["date"]
         end = chunk[-1]["date"]
+        plain = part_plain_text(show, i, len(parts), chunk)
+        txt_bodies.append(plain)
         articles = []
         for ep in chunk:
             articles.append(
@@ -260,6 +317,7 @@ def write_overall(folder: Path, show: str, episodes: list[dict], lang: str) -> d
                 "end": end,
             }
         )
+    write_notebooklm_pack(folder, show, part_meta, txt_bodies)
 
     if not episodes:
         body = (
@@ -288,12 +346,24 @@ def write_overall(folder: Path, show: str, episodes: list[dict], lang: str) -> d
             for i, part in enumerate(part_meta, start=1)
         )
         total_words = sum(ep["words"] for ep in episodes)
+        url_block = html.escape(
+            "\n".join(
+                f"{PUBLIC_BASE}/{folder.name}/overall-{i:02d}.html"
+                for i in range(1, len(part_meta) + 1)
+            )
+        )
         body = (
             f'  <nav><a href="../">All shows</a> · <a href="index.html">{html.escape(show)}</a></nav>\n'
             f"  <h1>Overall — {html.escape(show)}</h1>\n"
             f"  <p>All {len(episodes)} transcripts, {total_words:,} words. "
-            f"NotebookLM accepts one URL at a time and caps a source at 500,000 words, "
-            f"so the corpus is split into {len(part_meta)} parts. Add each part URL as a source.</p>\n"
+            f"A single file with every transcript will not import into NotebookLM: "
+            f"one source is capped at 500,000 words. Download the pack, unzip it, "
+            f"then upload every .txt file in one go.</p>\n"
+            f'  <p class="overall"><a href="notebooklm.zip">Download NotebookLM pack</a>'
+            f' · <a href="notebooklm-urls.txt">URL list</a></p>\n'
+            f"  <p class=\"muted\">Or paste this URL list into Add sources → Website. "
+            f"NotebookLM accepts several links separated by new lines.</p>\n"
+            f"  <pre class=\"transcript\">{url_block}</pre>\n"
             f"  <ol>\n{items}\n  </ol>\n"
         )
     (folder / "overall.html").write_text(
