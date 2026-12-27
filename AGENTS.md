@@ -91,19 +91,61 @@ Daily sync must remap or rebuild index-keyed artifacts after rewriting
 the episode list. Theme refresh must rebuild when the episode digest changes,
 even if the transcript store fingerprint is unchanged.
 
-## Transcript folders
+## Transcript folders (hard rule)
 
-Published transcripts live under `docs/transcripts/<show-slug>/`, one folder per
-show. Do not write new episode `.txt` files into `docs/transcripts/` itself.
+Published transcripts live at https://wlad-c.github.io/rss-feeds/transcripts/.
+The site is a catalog of per-show folders. Multiple agents harvest different
+shows, so each agent writes only into its own show folder.
 
-After adding or replacing transcripts for a show:
+### Layout
+
+```
+docs/transcripts/index.html                 # catalog of shows; Overall pinned at top
+docs/transcripts/shows.json                 # slug → display name
+docs/transcripts/<show-slug>/
+  YYYY-MM-DD_title.txt                      # one episode transcript
+  manifest.json                             # date, title, file, words
+  index.html                                # Overall first, then episodes
+  overall.html                              # single entry URL for the whole show
+  overall-NN.html                           # NotebookLM-sized combined parts
+```
+
+Show slug: lowercase the Pocket Casts show name, drop apostrophes, replace
+other non-word runs with `-`. Examples: `Xadrez Verbal` → `xadrez-verbal`,
+`The Daily` → `the-daily`, `Bridget's Kerusi Panas` → `bridgets-kerusi-panas`.
+
+### Do
+
+- Write episode files only to `docs/transcripts/<show-slug>/`.
+- Name files `YYYY-MM-DD_<slug(title)>.txt` (UTF-8).
+- If the show has no folder yet, create `docs/transcripts/<show-slug>/` and add
+  the show to `docs/transcripts/shows.json`.
+- After adding, replacing, or deleting episode files, rebuild:
 
 ```bash
+# Preferred: export that show from full.sqlite, then rebuild catalog/overall pages
+python3 pocketcasts-history/scripts/export_transcripts.py --shows "Show Name"
+
+# If you dropped .txt files into the show folder yourself
 python3 pocketcasts-history/scripts/export_transcripts.py --rebuild
 ```
 
-That rebuilds the catalog, each show `index.html` (Overall stays the first item),
-and the NotebookLM overall pages.
+- Keep **Overall** as the first item on the catalog and on every show page.
+- Leave other shows’ folders, manifests, and episode files untouched.
+
+### Do not
+
+- Do not write episode `.txt` files into `docs/transcripts/` itself.
+- Do not hand-edit generated `index.html`, `overall.html`, or `overall-NN.html`.
+  Rebuild them with the script.
+- Do not publish one giant concatenated transcript file. NotebookLM / Gemini
+  Notebook caps a source at 500,000 words and scrapes one HTML URL; it does
+  not follow episode links. The rebuild script splits Overall into parts under
+  that cap (`overall-01.html`, …).
+- Do not delete another agent’s show folder or rewrite the catalog by hand.
+
+`pocketcasts-history/transcripts/full.sqlite` remains the internal full-text
+store. `docs/transcripts/` is the public readable copy.
 
 ### Deploy note
 

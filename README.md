@@ -29,6 +29,17 @@ Interactive **Listening Log** (charts, themes, topic search, trends, episode exp
 
 On iPad: open the standalone HTML on GitHub → **Download** → open the file (works offline). Or browse chart PNGs / CSVs in the folder above.
 
+## Podcast transcripts
+
+Readable transcripts: **https://wlad-c.github.io/rss-feeds/transcripts/**
+
+Each show has its own folder under [`docs/transcripts/`](./docs/transcripts/). The catalog and every show page start with **Overall**, the single entry URL for that show’s combined transcripts (split into NotebookLM-sized parts). Agents publishing transcripts must follow [AGENTS.md](./AGENTS.md#transcript-folders-hard-rule).
+
+```bash
+python3 pocketcasts-history/scripts/export_transcripts.py --shows "Xadrez Verbal"
+python3 pocketcasts-history/scripts/export_transcripts.py --rebuild
+```
+
 ---
 
 ## Mano a Mano (Spotify)
