@@ -101,19 +101,23 @@ GEO: dict[str, list[str]] = {
         r"\bvietnam\b", r"\bvietnamese\b", r"\bhanoi\b", r"\bho chi minh\b",
     ],
     "mm": [
-        r"\bmyanmar\b", r"\bburma\b", r"\bburmese\b",
+        r"\bmyanmar\b", r"\bmianmar\b", r"\bburma\b", r"\bburmese\b",
+        r"\bbirm[aâ]nia\b", r"\bbirman[eê]s",
         r"\baung san suu kyi\b", r"\btatmadaw\b",
     ],
     "pk": [
         r"\bpakistan\b", r"\bpakistani\b", r"\bislamabad\b", r"\bimran khan\b",
     ],
     "jp": [
-        r"\bjapan\b", r"\bjapanese\b", r"\btokyo\b", r"\bkishida\b",
+        r"\bjapan\b", r"\bjapanese\b", r"\bjap[aã]o\b", r"\bjapon[eê]s",
+        r"\btokyo\b", r"\bt[oó]quio\b", r"\bkishida\b",
         r"\bishiba\b",
     ],
     "kr": [
-        r"\bkorea\b", r"\bkorean\b", r"\bseoul\b", r"\bkim jong\b",
+        r"\bkorea\b", r"\bkorean\b", r"\bcoreia\b", r"\bcorean[oa]s?\b",
+        r"\bseoul\b", r"\bseul\b", r"\bkim jong\b",
         r"\bnorth korea\b", r"\bsouth korea\b", r"\bpyongyang\b",
+        r"\bcoreia do norte\b", r"\bcoreia do sul\b",
     ],
     "sea": [
         r"\basean\b", r"\bsoutheast asia\b", r"\bsouth[- ]east asia\b",
@@ -126,11 +130,13 @@ GEO: dict[str, list[str]] = {
         r"\bkongress\b", r"\bkashmir\b",
     ],
     "jp_kr": [
-        r"\bjapan\b", r"\bjapanese\b", r"\btokyo\b", r"\bkorea\b",
-        r"\bkorean\b", r"\bseoul\b", r"\bkim jong\b", r"\bnorth korea\b",
+        r"\bjapan\b", r"\bjapanese\b", r"\bjap[aã]o\b", r"\btokyo\b",
+        r"\bkorea\b", r"\bkorean\b", r"\bcoreia\b", r"\bseoul\b", r"\bseul\b",
+        r"\bkim jong\b", r"\bnorth korea\b", r"\bcoreia do norte\b",
     ],
     "cn_tw": [
-        r"\bchina\b", r"\bchinese\b", r"\bbeijing\b", r"\bxi jinping\b",
+        r"\bchina\b", r"\bchinese\b", r"\bchin[eê]s", r"\bbeijing\b",
+        r"\bpequim\b", r"\bxi jinping\b",
         r"\btaiwan\b", r"\btaipei\b", r"\bhong kong\b",
     ],
     "indopac": [
@@ -172,8 +178,10 @@ GEO: dict[str, list[str]] = {
         r"\bamlo\b", r"\blatin america\b", r"\bam[eé]rica latina\b",
     ],
     "af": [
-        r"\bafrica\b", r"\bafrican\b", r"\bnigeria\b", r"\bkenya\b",
-        r"\bsouth africa\b", r"\bethiopia\b", r"\bsahel\b", r"\bsudan\b",
+        r"\bafrica\b", r"\bafrican\b", r"\b[aá]frica\b", r"\bnigeria\b",
+        r"\bnig[eé]ria\b", r"\bkenya\b", r"\bqu[eê]nia\b",
+        r"\bsouth africa\b", r"\b[aá]frica do sul\b", r"\bethiopia\b",
+        r"\beti[oó]pia\b", r"\bsahel\b", r"\bsudan\b", r"\bsud[aã]o\b",
     ],
 }
 
