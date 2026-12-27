@@ -62,7 +62,7 @@ Episode **themes** are inferred from titles across the full history (news titles
 
 **Full transcripts** live in `transcripts/full.sqlite` (not shipped to GitHub Pages). `tables/notes.json` keeps searchable **snippets** plus `full` / `chars` flags.
 
-Readable copies are published at https://wlad-c.github.io/rss-feeds/transcripts/ with one folder per show. Each show page starts with **Overall**, a single URL that gathers that show’s transcripts for NotebookLM.
+Readable copies are published at https://wlad-c.github.io/rss-feeds/transcripts/ with one folder per show. Each show page starts with **Overall**, a single URL that gathers that show’s transcripts for NotebookLM. Write episode files only into `docs/transcripts/<show-slug>/`, then rebuild. Do not drop transcripts into `docs/transcripts/` itself. Full rules: [`AGENTS.md`](../AGENTS.md#transcript-folders-hard-rule).
 
 ```bash
 # Export one show into docs/transcripts/<show-slug>/ and rebuild indexes
