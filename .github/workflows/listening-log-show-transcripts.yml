@@ -1,0 +1,86 @@
+name: Listening Log show transcripts
+
+# After the midnight listening-history sync (and every 6 hours), fill any
+# newly listened Beyond the Ballot Box episodes with publisher transcripts
+# or local Whisper STT, publish readable copies under
+# docs/transcripts/beyond-the-ballot-box/, then rebuild themes / word cloud.
+on:
+  schedule:
+    - cron: "35 */6 * * *"
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Listening Log daily sync"]
+    types: [completed]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: listening-log-show-transcripts
+  cancel-in-progress: false
+
+jobs:
+  harvest:
+    if: >
+      github.event_name != 'workflow_run' ||
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install deps
+        run: |
+          pip install -r requirements.txt faster-whisper
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
+      - name: Harvest new Beyond the Ballot Box transcripts
+        id: harvest
+        run: |
+          set -euo pipefail
+          python3 pocketcasts-history/scripts/harvest_show_transcripts.py \
+            --shows "Beyond the Ballot Box" \
+            --model small.en \
+            --max-episodes 6 \
+            | tee /tmp/btbb-harvest.log
+          python3 pocketcasts-history/scripts/audit_transcript_alignment.py
+          if grep -q '"stt": 0' /tmp/btbb-harvest.log && grep -q '"publisher": 0' /tmp/btbb-harvest.log; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish readable transcripts and rebuild themes
+        if: steps.harvest.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          python3 pocketcasts-history/scripts/export_transcripts.py \
+            --shows "Beyond the Ballot Box"
+          python3 pocketcasts-history/scripts/refresh_themes_from_transcripts.py --force
+          python3 pocketcasts-history/scripts/audit_transcript_alignment.py
+          python3 pocketcasts-history/scripts/test_episode_index_align.py
+          python3 pocketcasts-history/scripts/test_export_transcripts.py
+
+      - name: Commit and push if changed
+        if: steps.harvest.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add pocketcasts-history/ docs/
+          if git diff --staged --quiet; then
+            echo "No file changes after harvest"
+            exit 0
+          fi
+          git commit -m "Harvest Beyond the Ballot Box transcripts ($(date -u +%Y-%m-%dT%H:%MZ))"
+          git push origin HEAD:main

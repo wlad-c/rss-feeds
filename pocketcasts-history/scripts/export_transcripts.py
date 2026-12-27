@@ -155,7 +155,7 @@ def page(title: str, body: str, lang: str = "en") -> str:
 def episode_txt_files(folder: Path) -> list[Path]:
     files = []
     for path in folder.glob("*.txt"):
-        if path.name.startswith("overall"):
+        if path.name.startswith("overall") or path.name == "notebooklm-urls.txt":
             continue
         files.append(path)
     return files
