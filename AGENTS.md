@@ -100,7 +100,7 @@ shows, so each agent writes only into its own show folder.
 ### Layout
 
 ```
-docs/transcripts/index.html                 # catalog of shows; Overall pinned at top
+docs/transcripts/index.html                 # catalog of shows; links to each show folder
 docs/transcripts/shows.json                 # slug → display name
 docs/transcripts/<show-slug>/
   YYYY-MM-DD_title.txt                      # one episode transcript
@@ -132,7 +132,8 @@ python3 pocketcasts-history/scripts/export_transcripts.py --shows "Show Name"
 python3 pocketcasts-history/scripts/export_transcripts.py --rebuild
 ```
 
-- Keep **Overall** as the first item on the catalog and on every show page.
+- Keep **Overall** as the first item on every show page. The catalog lists
+  only shows, so readers reach Overall by opening a show.
 - Name the NotebookLM pack after the show slug:
   `docs/transcripts/<show-slug>/<show-slug>-notebooklm.zip`.
   Example: `xadrez-verbal/xadrez-verbal-notebooklm.zip`.
