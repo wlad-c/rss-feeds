@@ -549,6 +549,17 @@ def export_show(name: str) -> int:
             (idx,),
         ).fetchone()
         if not hit or hit[2] != ep.get("e") or (hit[1] or 0) < MIN_CHARS:
+            # A second listen of the same episode can sit on a different index
+            # after a history rebuild. Publish the identity match in that case.
+            ident = conn.execute(
+                "SELECT src, chars, episode, text FROM transcripts "
+                "WHERE lower(trim(coalesce(podcast,''))) = lower(trim(?)) "
+                "AND lower(trim(coalesce(episode,''))) = lower(trim(?)) "
+                "ORDER BY chars DESC LIMIT 1",
+                (ep.get("p") or "", ep.get("e") or ""),
+            ).fetchone()
+            hit = ident
+        if not hit or (hit[1] or 0) < MIN_CHARS:
             continue
         if hit[0] not in PUBLIC_SOURCES:
             continue

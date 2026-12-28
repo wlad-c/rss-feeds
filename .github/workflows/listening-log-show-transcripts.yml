@@ -25,7 +25,7 @@ jobs:
       github.event_name != 'workflow_run' ||
       github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,10 +48,11 @@ jobs:
         id: harvest
         run: |
           set -euo pipefail
+          python3 -c "from pathlib import Path; import sys; sys.path.insert(0, 'pocketcasts-history/scripts'); from transcript_store import ensure_sqlite_materialized; raise SystemExit(0 if ensure_sqlite_materialized() else 1)"
           python3 pocketcasts-history/scripts/harvest_show_transcripts.py \
             --shows "Beyond the Ballot Box" \
             --model small.en \
-            --max-episodes 6 \
+            --max-episodes 12 \
             | tee /tmp/btbb-harvest.log
           python3 pocketcasts-history/scripts/audit_transcript_alignment.py
           if grep -q '"stt": 0' /tmp/btbb-harvest.log && grep -q '"publisher": 0' /tmp/btbb-harvest.log; then
@@ -83,4 +84,5 @@ jobs:
             exit 0
           fi
           git commit -m "Harvest Beyond the Ballot Box transcripts ($(date -u +%Y-%m-%dT%H:%MZ))"
+          git pull --rebase origin main
           git push origin HEAD:main

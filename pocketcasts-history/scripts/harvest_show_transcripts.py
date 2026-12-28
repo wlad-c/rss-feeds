@@ -22,6 +22,7 @@ import gzip
 import json
 import re
 import shutil
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -413,7 +414,15 @@ def main() -> int:
                 wav = tdir / f"{idx}.wav"
                 t0 = time.time()
                 try:
-                    download_audio(audio_url, raw)
+                    try:
+                        download_audio(audio_url, raw)
+                    except Exception:
+                        alt = (item or {}).get("audio") or ""
+                        if not alt or alt == audio_url:
+                            raise
+                        print(f"  audio URL failed; retrying RSS enclosure", flush=True)
+                        audio_url = alt
+                        download_audio(audio_url, raw)
                     to_wav_16k(raw, wav)
                     lang = SHOW_LANGUAGE.get(show)
                     text = transcribe_wav(wav, args.model, lang)
@@ -446,9 +455,15 @@ def main() -> int:
                     flush=True,
                 )
                 if n % 5 == 0:
-                    refresh_notes(conn, episodes)
+                    try:
+                        refresh_notes(conn, episodes)
+                    except sqlite3.Error as exc:
+                        print(f"  notes refresh skipped: {exc}", flush=True)
 
-        refresh_notes(conn, episodes)
+        try:
+            refresh_notes(conn, episodes)
+        except sqlite3.Error as exc:
+            print(f"  notes refresh skipped: {exc}", flush=True)
         need2, total2 = remaining_count(episodes, conn, shows)
         print(
             json.dumps(
