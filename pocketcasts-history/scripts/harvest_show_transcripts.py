@@ -29,6 +29,8 @@ import time
 import urllib.error
 import urllib.request
 import wave
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 from harvest_full_transcripts import (
@@ -154,6 +156,45 @@ def csv_audio_for(episodes: list[dict], idx: int, csv_rows: list[dict]) -> str:
     return ""
 
 
+def rss_publish_meta(xml_text: str) -> dict[str, dict]:
+    try:
+        root = ET.fromstring(xml_text)
+    except ET.ParseError:
+        return {}
+    out: dict[str, dict] = {}
+    for elem in root.iter("item"):
+        enc = elem.find("enclosure")
+        audio = enc.get("url") if enc is not None else ""
+        if not audio:
+            continue
+        info: dict = {}
+        try:
+            info["pub"] = parsedate_to_datetime(elem.findtext("pubDate") or "").date().isoformat()
+        except (TypeError, ValueError):
+            pass
+        for child in elem:
+            if child.tag.endswith("duration") and child.text:
+                raw = child.text.strip()
+                if raw.isdigit():
+                    info["secs"] = int(raw)
+                elif ":" in raw:
+                    info["secs"] = int(dur_minutes({"dur": raw}) * 60)
+        out[audio] = info
+    return out
+
+
+def republished_item(feed: dict, ep: dict) -> dict | None:
+    """Find the live RSS copy of an episode whose old enclosure was removed."""
+    secs = dur_minutes(ep) * 60
+    if not ep.get("pub") or not secs:
+        return None
+    hits = [
+        it for it in feed.get("items") or []
+        if it.get("pub") == ep.get("pub") and abs((it.get("secs") or -999) - secs) <= 5
+    ]
+    return hits[0] if len(hits) == 1 else None
+
+
 def load_feed_index(show: str) -> dict:
     try:
         feed = SHOW_FEEDS.get(show) or itunes_feed_url(show)
@@ -164,6 +205,9 @@ def load_feed_index(show: str) -> dict:
             feed, accept="application/rss+xml, application/xml, text/xml, */*"
         )
         items = parse_rss_items(xml_text)
+        meta = rss_publish_meta(xml_text)
+        for item in items:
+            item.update(meta.get(item.get("audio") or "", {}))
     except Exception as exc:  # noqa: BLE001
         print(f"  RSS unavailable for {show}: {exc}", flush=True)
         return {"by_norm": {}, "by_clip": {}, "items": []}
@@ -469,6 +513,7 @@ def main() -> int:
                     try:
                         download_audio(audio_url, raw)
                     except Exception:
+                        item = item or republished_item(feeds.get(show) or {}, ep)
                         alt = (item or {}).get("audio") or ""
                         if not alt or alt == audio_url:
                             raise

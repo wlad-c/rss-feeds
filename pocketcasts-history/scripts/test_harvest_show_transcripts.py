@@ -89,7 +89,18 @@ def test_split_archive_round_trip() -> None:
         assert db.read_bytes() == original
 
 
+def test_republished_item_needs_same_day_and_length() -> None:
+    from harvest_show_transcripts import republished_item
+
+    item = {"title": "Renamed", "pub": "2025-04-15", "secs": 2605}
+    feed = {"items": [item]}
+    assert republished_item(feed, {"pub": "2025-04-15", "dur": "43:25"}) is item
+    assert republished_item(feed, {"pub": "2025-04-15", "dur": "30:00"}) is None
+    assert republished_item(feed, {"pub": "2025-04-16", "dur": "43:25"}) is None
+
+
 if __name__ == "__main__":
+    test_republished_item_needs_same_day_and_length()
     test_split_archive_round_trip()
     test_clip_id_from_omny_url()
     test_match_prefers_clip_id_over_title()
