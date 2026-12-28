@@ -22,7 +22,11 @@ jobs:
   publish-gh-pages-branch:
     runs-on: ubuntu-latest
     steps:
+      # A run can wait in the queue while main moves on, so always publish
+      # the latest main instead of the commit that triggered this run.
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Checkout existing gh-pages
         continue-on-error: true
@@ -53,6 +57,25 @@ jobs:
             > site/index.html
           touch site/.nojekyll
 
+      - name: Record changed mirror files
+        continue-on-error: true
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          : > "$RUNNER_TEMP/changed"
+          record() {
+            git -c core.quotePath=false diff --name-only --no-renames --diff-filter=MD \
+              "$1" HEAD:docs >> "$RUNNER_TEMP/changed" || true
+          }
+          if [ -d gh-pages-prev/pocketcasts-history ]; then
+            git fetch -q --depth=1 origin gh-pages
+            record FETCH_HEAD:pocketcasts-history
+          fi
+          # Agents often update gh-pages before this job runs.
+          if [ -n "$BEFORE" ] && git fetch -q --depth=1 origin "$BEFORE" 2>/dev/null; then
+            record FETCH_HEAD:docs
+          fi
+
       - uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -62,13 +85,28 @@ jobs:
           user_name: github-actions[bot]
           user_email: github-actions[bot]@users.noreply.github.com
 
+      - name: Purge jsDelivr mirror
+        continue-on-error: true
+        run: |
+          python3 - "$RUNNER_TEMP/changed" <<'PY'
+          import sys
+          sys.path.insert(0, "pocketcasts-history/scripts")
+          import mirror_gh_pages
+          with open(sys.argv[1], encoding="utf-8") as fh:
+              mirror_gh_pages.purge([line.rstrip("\n") for line in fh if line.strip()])
+          PY
+
   deploy-pages:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # A run can wait in the queue while main moves on, so always publish
+      # the latest main instead of the commit that triggered this run.
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Build pages artifact
         run: |
