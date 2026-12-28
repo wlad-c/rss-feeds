@@ -352,7 +352,17 @@ def reuse_existing(conn, episodes: list[dict], idx: int, audio_url: str, title: 
     ).fetchall()
     for episode, src, url, text in rows:
         same_clip = bool(clip) and clip_id_from_url(url) == clip
+        # Title reuse is only safe for the same recording. A short clip must
+        # not satisfy a full episode just because an RSS fallback title drifted.
         same_title = bool(want) and normalize(episode or "") == want
+        if same_title and not same_clip:
+            src_mins = None
+            for other in episodes:
+                if (other.get("p") or "") == show and (other.get("e") or "") == episode:
+                    src_mins = dur_minutes(other)
+                    break
+            if src_mins is None or abs(src_mins - dur_minutes(ep)) > 1.0:
+                same_title = False
         if same_clip or same_title:
             wrote = upsert_full(conn, idx, text, src=src, podcast=show, episode=ep.get("e"), url=url)
             conn.commit()
