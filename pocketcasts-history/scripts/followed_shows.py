@@ -22,6 +22,7 @@ SHOW_LANGUAGE = {
     "Beyond the Ballot Box": "en",
     "Bridget's Kerusi Panas": "en",
     "Lowy Institute": "en",
+    "O Assunto": "pt",
     "Petit Journal": "pt",
     "Xadrez Verbal": "pt",
 }

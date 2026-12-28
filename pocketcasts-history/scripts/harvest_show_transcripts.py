@@ -80,6 +80,7 @@ SHOW_LANGUAGE: dict[str, str] = {
     "Beyond the Ballot Box": "en",
     "Bridget's Kerusi Panas": "en",
     "Lowy Institute": "en",
+    "O Assunto": "pt",
     "Petit Journal": "pt",
     "Xadrez Verbal": "pt",
 }
@@ -512,6 +513,10 @@ def main() -> int:
                     print("  reused transcript for the same audio", flush=True)
                     continue
                 pub = fetch_publisher_transcript(item)
+                if pub and show == "O Assunto" and len(pub[0]) < dur_minutes(ep) * 200:
+                    # Some O Assunto publisher transcripts are garbled fragments.
+                    print(f"  ignoring sparse publisher transcript chars={len(pub[0])}", flush=True)
+                    pub = None
                 if pub:
                     text, turl = pub
                     wrote = upsert_full(
