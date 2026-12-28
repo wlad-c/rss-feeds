@@ -61,7 +61,34 @@ def test_single_oversize_episode_kept() -> None:
     assert parts[0][0]["file"] == "long.txt"
 
 
+def test_catalog_links_only_to_shows() -> None:
+    import tempfile
+
+    import export_transcripts as et
+
+    original = et.OUT
+    with tempfile.TemporaryDirectory() as tmp:
+        et.OUT = Path(tmp)
+        try:
+            folder = et.ensure_show_folder("The Daily")
+            (folder / "2024-01-01_Ep.txt").write_text("hello world", encoding="utf-8")
+            et.rebuild_show("The Daily")
+            et.rebuild_show("7am")
+            et.write_catalog({"the-daily": {"name": "The Daily"}, "7am": {"name": "7am"}})
+            catalog = (et.OUT / "index.html").read_text(encoding="utf-8")
+            assert 'href="the-daily/"' in catalog
+            assert 'href="7am/"' in catalog
+            assert "overall.html" not in catalog
+            assert 'class="overall"' not in catalog
+            for slug_name in ("the-daily", "7am"):
+                show_page = (et.OUT / slug_name / "index.html").read_text(encoding="utf-8")
+                assert 'href="overall.html"' in show_page
+        finally:
+            et.OUT = original
+
+
 if __name__ == "__main__":
+    test_catalog_links_only_to_shows()
     test_slugs()
     test_pack_respects_word_cap()
     test_single_oversize_episode_kept()

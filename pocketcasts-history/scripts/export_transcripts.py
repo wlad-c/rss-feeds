@@ -7,7 +7,8 @@ Each show folder holds:
   - overall.html plus NotebookLM-sized overall-NN.html / overall-NN.txt parts
   - <show-slug>-notebooklm.zip with those text parts, for one download and multi-file upload
 
-The catalog at docs/transcripts/index.html lists every show folder.
+The catalog at docs/transcripts/index.html lists every show folder. Overall is
+reached from each show's own page.
 
 NotebookLM / Gemini Notebook caps one source at 500,000 words and scrapes a
 single HTML URL (it does not follow episode links). Overall parts stay under
@@ -446,7 +447,6 @@ def write_show_index(folder: Path, show: str, episodes: list[dict], lang: str) -
 
 def write_catalog(shows: dict[str, dict]) -> None:
     rows = []
-    overall_rows = []
     ranked = []
     for slug_name, meta in shows.items():
         folder = OUT / slug_name
@@ -454,26 +454,13 @@ def write_catalog(shows: dict[str, dict]) -> None:
         episodes = episodes_from_folder(folder, name) if folder.exists() else []
         ranked.append((0 if episodes else 1, name.lower(), slug_name, name, episodes))
     for _rank, _key, slug_name, name, episodes in sorted(ranked):
-        if episodes:
-            detail = f"{len(episodes)} transcripts"
-            overall = f' · <a href="{html.escape(slug_name)}/overall.html">Overall</a>'
-            overall_rows.append(
-                f'<div class="overall">\n'
-                f'    <a href="{html.escape(slug_name)}/overall.html">Overall — {html.escape(name)} transcripts</a>\n'
-                f'    <div class="muted">All {len(episodes)} transcripts from this show in one place.</div>\n'
-                f"  </div>"
-            )
-        else:
-            detail = "folder ready"
-            overall = ""
+        detail = f"{len(episodes)} transcripts" if episodes else "folder ready"
         rows.append(
             f'<li><a href="{html.escape(slug_name)}/">{html.escape(name)}</a>'
-            f' <span class="muted">({html.escape(detail)})</span>{overall}</li>'
+            f' <span class="muted">({html.escape(detail)})</span></li>'
         )
-    pinned = ("\n".join(overall_rows) + "\n") if overall_rows else ""
     body = (
         "  <h1>Podcast transcripts</h1>\n"
-        f"{pinned}"
         "  <p>Each show has its own folder. Open a show, then use the Overall item at the top to get every transcript from that show in one place.</p>\n"
         "  <ul>\n"
         + "\n".join(rows)
