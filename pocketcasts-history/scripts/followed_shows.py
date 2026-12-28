@@ -16,6 +16,7 @@ DOCS_TRANSCRIPTS = REPO / "docs" / "transcripts"
 FOLLOWED_PATH = DOCS_TRANSCRIPTS / "followed-shows.json"
 
 SHOW_LANGUAGE = {
+    "Australia in the World": "en",
     "Asia Geopolitics": "en",
     "Beyond the Ballot Box": "en",
     "Bridget's Kerusi Panas": "en",
