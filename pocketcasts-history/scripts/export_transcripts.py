@@ -5,7 +5,7 @@ Each show folder holds:
   - one .txt file per episode
   - index.html with a fixed Overall item at the top
   - overall.html plus NotebookLM-sized overall-NN.html / overall-NN.txt parts
-  - notebooklm.zip with those text parts, for one download and multi-file upload
+  - <show-slug>-notebooklm.zip with those text parts, for one download and multi-file upload
 
 The catalog at docs/transcripts/index.html lists every show folder.
 
@@ -155,7 +155,11 @@ def page(title: str, body: str, lang: str = "en") -> str:
 def episode_txt_files(folder: Path) -> list[Path]:
     files = []
     for path in folder.glob("*.txt"):
-        if path.name.startswith("overall") or path.name == "notebooklm-urls.txt":
+        if (
+            path.name.startswith("overall")
+            or path.name == "notebooklm-urls.txt"
+            or path.name.endswith("-notebooklm-urls.txt")
+        ):
             continue
         files.append(path)
     return files
@@ -219,12 +223,26 @@ def pack_overall_parts(episodes_newest_first: list[dict]) -> list[list[dict]]:
     return parts
 
 
+def pack_zip_name(slug_name: str) -> str:
+    return f"{slug_name}-notebooklm.zip"
+
+
+def pack_urls_name(slug_name: str) -> str:
+    return f"{slug_name}-notebooklm-urls.txt"
+
+
 def clear_overall_parts(folder: Path) -> None:
     for path in folder.glob("overall-*.html"):
         path.unlink()
     for path in folder.glob("overall-*.txt"):
         path.unlink()
-    for name in ("notebooklm.zip", "notebooklm-urls.txt"):
+    stale = {
+        "notebooklm.zip",
+        "notebooklm-urls.txt",
+        pack_zip_name(folder.name),
+        pack_urls_name(folder.name),
+    }
+    for name in stale:
         path = folder / name
         if path.exists():
             path.unlink()
@@ -257,7 +275,7 @@ def write_notebooklm_pack(
         for i in range(1, len(part_meta) + 1)
     ]
     url_text = "\n".join(urls) + "\n"
-    (folder / "notebooklm-urls.txt").write_text(url_text, encoding="utf-8")
+    (folder / pack_urls_name(slug_name)).write_text(url_text, encoding="utf-8")
     readme = (
         f"{show} transcripts for NotebookLM\n\n"
         "A single file with every transcript will not import: NotebookLM caps one\n"
@@ -269,7 +287,7 @@ def write_notebooklm_pack(
         "3. Select every .txt file in the folder (not urls.txt).\n\n"
         "Or paste every URL from urls.txt into Add sources → Website in one go.\n"
     )
-    zip_path = folder / "notebooklm.zip"
+    zip_path = folder / pack_zip_name(slug_name)
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         zf.writestr("README.txt", readme)
         zf.writestr("urls.txt", url_text)
@@ -359,8 +377,10 @@ def write_overall(folder: Path, show: str, episodes: list[dict], lang: str) -> d
             f"A single file with every transcript will not import into NotebookLM: "
             f"one source is capped at 500,000 words. Download the pack, unzip it, "
             f"then upload every .txt file in one go.</p>\n"
-            f'  <p class="overall"><a href="notebooklm.zip">Download NotebookLM pack</a>'
-            f' · <a href="notebooklm-urls.txt">URL list</a></p>\n'
+            f'  <p class="overall"><a href="{html.escape(pack_zip_name(folder.name))}" '
+            f'download="{html.escape(pack_zip_name(folder.name))}">'
+            f"Download {html.escape(show)} NotebookLM pack</a>"
+            f' · <a href="{html.escape(pack_urls_name(folder.name))}">URL list</a></p>\n'
             f"  <p class=\"muted\">Or paste this URL list into Add sources → Website. "
             f"NotebookLM accepts several links separated by new lines.</p>\n"
             f"  <pre class=\"transcript\">{url_block}</pre>\n"

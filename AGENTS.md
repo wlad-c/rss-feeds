@@ -108,8 +108,8 @@ docs/transcripts/<show-slug>/
   index.html                                # Overall first, then episodes
   overall.html                              # single entry URL for the whole show
   overall-NN.html                           # NotebookLM-sized combined parts
-  notebooklm.zip                            # one download: all parts as .txt files
-  notebooklm-urls.txt                       # part URLs, one per line, for bulk paste
+  <show-slug>-notebooklm.zip                # one download: all parts as .txt files
+  <show-slug>-notebooklm-urls.txt           # part URLs, one per line, for bulk paste
 ```
 
 Show slug: lowercase the Pocket Casts show name, drop apostrophes, replace
@@ -133,6 +133,9 @@ python3 pocketcasts-history/scripts/export_transcripts.py --rebuild
 ```
 
 - Keep **Overall** as the first item on the catalog and on every show page.
+- Name the NotebookLM pack after the show slug:
+  `docs/transcripts/<show-slug>/<show-slug>-notebooklm.zip`.
+  Example: `xadrez-verbal/xadrez-verbal-notebooklm.zip`.
 - Leave other shows’ folders, manifests, and episode files untouched.
 
 ### Do not
@@ -140,10 +143,12 @@ python3 pocketcasts-history/scripts/export_transcripts.py --rebuild
 - Do not write episode `.txt` files into `docs/transcripts/` itself.
 - Do not hand-edit generated `index.html`, `overall.html`, or `overall-NN.html`.
   Rebuild them with the script.
+- Do not publish a generic `notebooklm.zip` or `notebooklm-urls.txt`. Those
+  names collide in Downloads and hide which show the pack belongs to.
 - Do not publish one giant concatenated transcript file. NotebookLM / Gemini
   Notebook caps a source at 500,000 words and scrapes one HTML URL; it does
   not follow episode links. The rebuild script splits Overall into parts under
-  that cap and packs those parts into `notebooklm.zip` for one download.
+  that cap and packs those parts into `<show-slug>-notebooklm.zip`.
 - Do not delete another agent’s show folder or rewrite the catalog by hand.
 
 `pocketcasts-history/transcripts/full.sqlite` remains the internal full-text
