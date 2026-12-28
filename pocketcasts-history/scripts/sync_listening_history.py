@@ -726,7 +726,12 @@ def word_cloud_needs_rebuild(episode_count: int) -> bool:
         return True
     indexed = meta.get("indexedEpisodeDigest")
     current = meta.get("episodeDigest")
-    return bool(indexed and current and indexed != current)
+    if indexed and current and indexed != current:
+        return True
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from transcript_store import content_digest, ensure_sqlite_materialized
+
+    return ensure_sqlite_materialized() and meta.get("transcriptDigest") != content_digest()
 
 
 def run_word_cloud() -> None:
@@ -844,6 +849,9 @@ def repair_durations_offline() -> None:
     sync_docs()
     run_standalone()
     assert_index_alignment()
+    from transcript_store import save_store
+
+    save_store()
     print(
         f"duration repair complete: fixed={fixed} episodes={len(rows)} "
         f"totalDurationHours={built['meta'].get('totalDurationHours')}"
@@ -904,6 +912,11 @@ def main() -> None:
                 f"kept={repair['kept']} orphans_deleted={repair['orphansDeleted']} "
                 f"collisions={repair['collisionsResolved']}"
             )
+            from followed_shows import discover_followed_shows
+            from publish_followed_transcripts import import_folder_transcripts
+
+            imported = import_folder_transcripts(discover_followed_shows(), episodes=compact)
+            print(f"imported_from_folders={imported}")
             align = assert_aligned(conn, compact)
             print(f"transcript_align_ok exact={align['exact']}")
             prior_notes = {}
@@ -948,6 +961,17 @@ def main() -> None:
     sync_docs()
     run_standalone()
     assert_index_alignment()
+    from transcript_store import save_store
+
+    if not (os.environ.get("SKIP_THEMES") == "1" and not themes_stale) and sqlite_ok:
+        from episode_index_align import episode_digest
+        from refresh_themes_from_transcripts import fingerprint, write_stamp
+
+        write_stamp(
+            {**fingerprint(), "episodeCount": len(compact), "episodeDigest": episode_digest(compact)},
+            reason="daily-sync",
+        )
+    save_store()
     print(
         f"sync complete: episodes={len(rows)} latest={coverage.get('historyLatestListen')} "
         f"accountHours={coverage.get('timeListenedHours')}"

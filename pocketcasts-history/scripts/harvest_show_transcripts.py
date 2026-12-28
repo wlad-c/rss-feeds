@@ -18,7 +18,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-import gzip
 import json
 import re
 import shutil
@@ -44,6 +43,8 @@ from transcript_store import (
     coverage_stats,
     ensure_sqlite_materialized,
     get_full,
+    repair_episode_indices,
+    save_store,
     upsert_full,
     write_slim_notes,
 )
@@ -51,7 +52,8 @@ from transcript_store import (
 ROOT = Path(__file__).resolve().parents[1]
 EPISODES_CSV = TABLES / "episodes.csv"
 DB_PATH = TRANSCRIPTS / "full.sqlite"
-GZ_PATH = TRANSCRIPTS / "full.sqlite.gz"
+FAILED_PATH = TRANSCRIPTS / "show-harvest-failures.json"
+RETRY_AFTER_SECONDS = 7 * 24 * 3600
 UA = "rss-feeds-listening-log/1.2 (+https://github.com/wlad-c/rss-feeds)"
 CLIP_RE = re.compile(
     r"/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/audio",
@@ -70,7 +72,7 @@ SHOW_FEEDS: dict[str, str] = {
 
 SHOW_LANGUAGE: dict[str, str] = {
     "Beyond the Ballot Box": "en",
-    "Petit Journal": "fr",
+    "Petit Journal": "pt",
     "Xadrez Verbal": "pt",
 }
 
@@ -266,13 +268,7 @@ def transcribe_wav(wav: Path, model_name: str, language: str | None) -> str:
 
 
 def gzip_store() -> None:
-    if not DB_PATH.exists():
-        return
-    tmp = GZ_PATH.with_suffix(".gz.tmp")
-    with DB_PATH.open("rb") as src, gzip.open(tmp, "wb", compresslevel=9) as dst:
-        shutil.copyfileobj(src, dst, length=1024 * 1024)
-    tmp.replace(GZ_PATH)
-    print(f"  wrote {GZ_PATH.name} ({GZ_PATH.stat().st_size} bytes)", flush=True)
+    save_store(DB_PATH)
 
 
 def refresh_notes(conn, episodes: list[dict]) -> None:
@@ -294,6 +290,19 @@ def refresh_notes(conn, episodes: list[dict]) -> None:
     )
 
 
+def failure_key(ep: dict) -> str:
+    return f"{ep.get('p') or ''}|{ep.get('e') or ''}"
+
+
+def load_failures() -> dict[str, float]:
+    try:
+        data = json.loads(FAILED_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    now = time.time()
+    return {k: v for k, v in data.items() if now - float(v) < RETRY_AFTER_SECONDS}
+
+
 def pick_targets(
     episodes: list[dict],
     conn,
@@ -303,14 +312,20 @@ def pick_targets(
     min_minutes: float,
 ) -> list[int]:
     picked: list[int] = []
+    failures = load_failures()
+    seen: set[str] = set()
     for i, ep in enumerate(episodes):
         if (ep.get("p") or "") not in shows:
+            continue
+        key = failure_key(ep)
+        if key in failures or key in seen:
             continue
         if already_good(conn, i, ep):
             continue
         mins = dur_minutes(ep)
         if min_minutes and mins and mins < min_minutes:
             continue
+        seen.add(key)
         picked.append(i)
         if max_episodes and len(picked) >= max_episodes:
             break
@@ -351,6 +366,8 @@ def main() -> int:
     csv_rows = load_csv_rows()
     conn = connect()
     try:
+        if not args.dry_run:
+            repair_episode_indices(conn, episodes)
         need, total = remaining_count(episodes, conn, shows)
         print(f"need={need}/{total} shows={sorted(shows)}", flush=True)
         targets = pick_targets(
@@ -367,13 +384,20 @@ def main() -> int:
                 print(f"  {ep.get('d')} {ep.get('dur')} {ep.get('e')}", flush=True)
             return 0
 
-        feeds = {show: load_feed_index(show) for show in shows}
+        feeds = {}
+        for show in sorted({episodes[i].get("p") or "" for i in targets}):
+            try:
+                feeds[show] = load_feed_index(show)
+            except Exception as exc:  # noqa: BLE001
+                print(f"  RSS lookup failed for {show}: {exc}", flush=True)
+                feeds[show] = {"by_norm": {}, "by_clip": {}, "items": []}
         stats = {
             "publisher": 0,
             "stt": 0,
             "skipped": 0,
             "failed": 0,
         }
+        failures = load_failures()
         with tempfile.TemporaryDirectory(prefix="show-stt-") as td:
             tdir = Path(td)
             for n, idx in enumerate(targets, 1):
@@ -410,6 +434,7 @@ def main() -> int:
                     continue
                 if not audio_url:
                     stats["failed"] += 1
+                    failures[failure_key(ep)] = time.time()
                     print("  skip: no audio URL", flush=True)
                     continue
                 raw = tdir / f"{idx}.audio"
@@ -430,6 +455,8 @@ def main() -> int:
                     text = transcribe_wav(wav, args.model, lang)
                 except Exception as exc:  # noqa: BLE001
                     stats["failed"] += 1
+                    if not isinstance(exc, ImportError):
+                        failures[failure_key(ep)] = time.time()
                     print(f"  FAIL {exc}", flush=True)
                     continue
                 finally:
@@ -438,6 +465,7 @@ def main() -> int:
                             p.unlink()
                 if len(text) < 400:
                     stats["failed"] += 1
+                    failures[failure_key(ep)] = time.time()
                     print(f"  FAIL short transcript chars={len(text)}", flush=True)
                     continue
                 wrote = upsert_full(
@@ -462,6 +490,8 @@ def main() -> int:
                     except sqlite3.Error as exc:
                         print(f"  notes refresh skipped: {exc}", flush=True)
 
+        if failures or FAILED_PATH.exists():
+            FAILED_PATH.write_text(json.dumps(failures, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         try:
             refresh_notes(conn, episodes)
         except sqlite3.Error as exc:

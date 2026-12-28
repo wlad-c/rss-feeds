@@ -17,7 +17,7 @@ FOLLOWED_PATH = DOCS_TRANSCRIPTS / "followed-shows.json"
 
 SHOW_LANGUAGE = {
     "Beyond the Ballot Box": "en",
-    "Petit Journal": "fr",
+    "Petit Journal": "pt",
     "Xadrez Verbal": "pt",
 }
 

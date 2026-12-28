@@ -288,11 +288,15 @@ def write_notebooklm_pack(
         "Or paste every URL from urls.txt into Add sources → Website in one go.\n"
     )
     zip_path = folder / pack_zip_name(slug_name)
+    entries = [("README.txt", readme), ("urls.txt", url_text)]
+    entries += [(f"{slug_name}-part-{i:02d}.txt", body) for i, body in enumerate(txt_bodies, start=1)]
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        zf.writestr("README.txt", readme)
-        zf.writestr("urls.txt", url_text)
-        for i, body in enumerate(txt_bodies, start=1):
-            zf.writestr(f"{slug_name}-part-{i:02d}.txt", body)
+        for name, body in entries:
+            # Fixed timestamp so an unchanged pack keeps identical bytes.
+            info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o600 << 16
+            zf.writestr(info, body)
 
 
 def write_overall(folder: Path, show: str, episodes: list[dict], lang: str) -> dict:
@@ -553,8 +557,13 @@ def migrate_flat_xadrez_verbal() -> int:
 def connect_db() -> sqlite3.Connection:
     from transcript_store import ensure_sqlite_materialized
 
-    ensure_sqlite_materialized(DB)
+    if not ensure_sqlite_materialized(DB):
+        raise SystemExit(f"transcript store missing: {DB}")
     return sqlite3.connect(DB)
+
+
+def episode_filename(ep: dict) -> str:
+    return f"{ep.get('d')}_{slug(ep.get('e') or 'episode')}.txt"
 
 
 def export_show(name: str) -> int:
@@ -587,14 +596,19 @@ def export_show(name: str) -> int:
     conn.close()
 
     folder = ensure_show_folder(name)
+    existing = episodes_from_folder(folder, name)
     for old in episode_txt_files(folder):
         old.unlink()
 
     manifest_eps = []
+    written_files: set[str] = set()
+    written_keys: set[tuple[str, str]] = set()
     for ep, text, _src, _chars in rows:
-        filename = f"{ep.get('d')}_{slug(ep.get('e') or 'episode')}.txt"
+        filename = episode_filename(ep)
         cleaned = text.strip() + "\n"
         (folder / filename).write_text(cleaned, encoding="utf-8")
+        written_files.add(filename)
+        written_keys.add((ep.get("d") or "", ep.get("e") or ""))
         manifest_eps.append(
             {
                 "date": ep.get("d") or "",
@@ -603,6 +617,17 @@ def export_show(name: str) -> int:
                 "words": word_count(cleaned),
             }
         )
+    # Keep transcripts that only exist in the folder so an export never drops them.
+    kept = 0
+    for item in existing:
+        key = (item["date"], item["title"])
+        if item["file"] in written_files or key in written_keys:
+            continue
+        (folder / item["file"]).write_text(item["text"], encoding="utf-8")
+        manifest_eps.append({k: item[k] for k in ("date", "title", "file", "words")})
+        kept += 1
+    if kept:
+        print(f"kept {kept} folder-only {name} transcripts")
     manifest_eps.sort(key=lambda row: row["date"], reverse=True)
     write_manifest(folder, name, manifest_eps)
     print(f"exported {len(manifest_eps)} {name} transcripts to {folder}")
@@ -657,6 +682,9 @@ def main(argv: list[str] | None = None) -> None:
             shows[show_slug(name)] = {"name": name}
             export_show(name)
         save_shows(shows)
+        from transcript_store import save_store
+
+        save_store(DB)
 
     rebuild_all()
 

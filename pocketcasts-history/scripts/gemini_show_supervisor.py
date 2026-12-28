@@ -48,6 +48,9 @@ DEFAULT_MODELS = [
 def remaining(shows: list[str], min_year: int = 2022) -> tuple[int, int]:
     show_set = set(shows)
     episodes = json.loads((TABLES / "episodes.json").read_text(encoding="utf-8"))
+    from transcript_store import ensure_sqlite_materialized
+
+    ensure_sqlite_materialized(DB)
     con = sqlite3.connect(DB)
     have = {
         r[0]
@@ -204,11 +207,14 @@ def run_worker(
 def git_commit_progress(shows: list[str], min_year: int) -> None:
     """Best-effort commit of sqlite + notes if dirty."""
     try:
+        from transcript_store import save_store
+
+        save_store(DB)
         subprocess.run(
             [
                 "git",
                 "add",
-                "pocketcasts-history/transcripts/full.sqlite",
+                "pocketcasts-history/transcripts/full.sqlite.gz*",
                 "pocketcasts-history/transcripts/coverage.json",
                 "pocketcasts-history/tables/notes.json",
                 "pocketcasts-history/tables/notes-meta.json",

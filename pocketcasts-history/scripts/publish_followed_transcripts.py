@@ -2,7 +2,7 @@
 """Keep followed-show transcripts in sqlite, the public folder, and site stats.
 
 For every show that already has published transcripts:
-  1. Import any folder .txt that is missing or longer than the sqlite row.
+  1. Import any folder .txt that has no full transcript in sqlite.
   2. Harvest publisher transcripts or Whisper STT for listens still missing text.
   3. Export sqlite rows back into docs/transcripts/<show-slug>/.
   4. Rebuild themes, notes, and word-cloud tables used by the Listening Log.
@@ -21,21 +21,29 @@ from pathlib import Path
 SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS))
 
-from export_transcripts import export_show, rebuild_all, show_slug  # noqa: E402
+from export_transcripts import (  # noqa: E402
+    PUBLIC_SOURCES,
+    episode_filename,
+    episodes_from_folder,
+    export_show,
+    rebuild_all,
+    show_slug,
+)
 from followed_shows import (  # noqa: E402
     DOCS_TRANSCRIPTS,
     discover_followed_shows,
-    episode_transcripts,
     whisper_model,
     write_followed_registry,
 )
 from harvest_show_transcripts import main as harvest_main  # noqa: E402
 from refresh_themes_from_transcripts import main as refresh_main  # noqa: E402
 from transcript_store import (  # noqa: E402
+    DB_PATH,
     TABLES,
     connect,
     ensure_sqlite_materialized,
-    get_full,
+    repair_episode_indices,
+    save_store,
     upsert_full,
 )
 
@@ -52,55 +60,78 @@ def episode_index(episodes: list[dict], show: str, date: str, title: str) -> int
     return None
 
 
-def import_folder_transcripts(shows: list[str]) -> int:
+def _identity(podcast: str | None, episode: str | None) -> tuple[str, str]:
+    return (" ".join((podcast or "").casefold().split()), " ".join((episode or "").casefold().split()))
+
+
+def import_folder_transcripts(
+    shows: list[str],
+    *,
+    docs_root: Path = DOCS_TRANSCRIPTS,
+    episodes: list[dict] | None = None,
+    db_path: Path = DB_PATH,
+) -> int:
     """Copy published folder text into sqlite when the store is missing it."""
-    ensure_sqlite_materialized()
-    episodes = json.loads((TABLES / "episodes.json").read_text(encoding="utf-8"))
-    conn = connect()
+    if episodes is None:
+        ensure_sqlite_materialized(db_path)
+        episodes = json.loads((TABLES / "episodes.json").read_text(encoding="utf-8"))
+    conn = connect(db_path)
     imported = 0
     try:
+        # The store keeps one row per (show, title), on that identity's first listen.
+        canonical: dict[tuple[str, str], int] = {}
+        for i, ep in enumerate(episodes):
+            canonical.setdefault(_identity(ep.get("p"), ep.get("e")), i)
+        stored = {
+            _identity(p, e): (idx, src, int(chars or 0))
+            for idx, p, e, src, chars in conn.execute(
+                "SELECT episode_idx, podcast, episode, src, chars FROM transcripts"
+            )
+        }
         for show in shows:
-            folder = DOCS_TRANSCRIPTS / show_slug(show)
-            manifest_path = folder / "manifest.json"
-            by_file = {}
-            if manifest_path.exists():
-                manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-                by_file = {
-                    item.get("file"): item
-                    for item in manifest.get("episodes") or []
-                    if item.get("file")
-                }
-            for path in episode_transcripts(folder):
-                meta = by_file.get(path.name) or {}
-                date = meta.get("date") or path.name[:10]
-                title = meta.get("title") or ""
-                if not title:
+            folder = docs_root / show_slug(show)
+            if not folder.is_dir():
+                continue
+            by_key: dict[tuple[str, str], int] = {}
+            by_name: dict[str, int] = {}
+            for i, ep in enumerate(episodes):
+                if (ep.get("p") or "") != show:
                     continue
-                idx = episode_index(episodes, show, date, title)
+                by_key.setdefault((ep.get("d") or "", ep.get("e") or ""), i)
+                by_name.setdefault(episode_filename(ep), i)
+            unmatched = 0
+            for item in episodes_from_folder(folder, show):
+                idx = by_key.get((item["date"], item["title"]))
                 if idx is None:
+                    idx = by_name.get(item["file"])
+                if idx is None:
+                    unmatched += 1
                     continue
-                text = path.read_text(encoding="utf-8").strip()
+                text = item["text"].strip()
                 if len(text) < MIN_CHARS:
                     continue
-                current = get_full(
-                    conn,
-                    idx,
-                    expect_podcast=show,
-                    expect_episode=title,
-                    identity_fallback=True,
-                )
-                if current and int(current.get("chars") or 0) >= len(text):
-                    continue
+                ep = episodes[idx]
+                ident = _identity(ep.get("p"), ep.get("e"))
+                current = stored.get(ident)
+                if current:
+                    target, src, chars = current
+                    if src in PUBLIC_SOURCES and chars >= MIN_CHARS:
+                        continue
+                else:
+                    target = canonical[ident]
                 if upsert_full(
                     conn,
-                    idx,
+                    target,
                     text,
                     src="transcript",
-                    podcast=show,
-                    episode=title,
+                    podcast=ep.get("p"),
+                    episode=ep.get("e"),
                     url=None,
                 ):
+                    stored[ident] = (target, "transcript", len(text))
                     imported += 1
+            if unmatched:
+                print(f"{show}: {unmatched} folder transcripts match no listen", flush=True)
         conn.commit()
     finally:
         conn.close()
@@ -130,7 +161,18 @@ def main(argv: list[str] | None = None) -> int:
         print("no followed shows", flush=True)
         return 0
 
-    imported = 0 if args.dry_run else import_folder_transcripts(shows)
+    imported = 0
+    if not args.dry_run:
+        if not ensure_sqlite_materialized():
+            print("transcript store missing", flush=True)
+            return 1
+        episodes = json.loads((TABLES / "episodes.json").read_text(encoding="utf-8"))
+        conn = connect()
+        try:
+            repair_episode_indices(conn, episodes)
+        finally:
+            conn.close()
+        imported = import_folder_transcripts(shows)
     print(f"imported_from_folders={imported}", flush=True)
 
     harvest_rc = 0
@@ -145,7 +187,14 @@ def main(argv: list[str] | None = None) -> int:
         ]
         if args.dry_run:
             harvest_args.append("--dry-run")
-        harvest_rc = harvest_main_with(harvest_args)
+        else:
+            harvest_args.append("--no-gzip")
+        try:
+            harvest_rc = harvest_main_with(harvest_args)
+        except Exception as exc:  # noqa: BLE001
+            # Still publish what was imported if harvesting breaks.
+            print(f"harvest failed: {exc}", flush=True)
+            harvest_rc = 1
 
     if args.dry_run:
         return harvest_rc
@@ -153,11 +202,13 @@ def main(argv: list[str] | None = None) -> int:
     exported = export_followed(shows)
     print(json.dumps({"exported": exported}, ensure_ascii=False), flush=True)
 
-    if not args.skip_themes:
-        theme_rc = refresh_with(["--force"])
-        if theme_rc:
-            return theme_rc
-    return harvest_rc
+    theme_rc = 0 if args.skip_themes else refresh_with([])
+    save_store()
+    if theme_rc:
+        return theme_rc
+    if harvest_rc:
+        print(f"harvest exited {harvest_rc}; published imported transcripts anyway", flush=True)
+    return 0
 
 
 def harvest_main_with(harvest_args: list[str]) -> int:

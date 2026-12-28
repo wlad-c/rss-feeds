@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: listening-log-show-transcripts
+  group: listening-log-transcripts
   cancel-in-progress: false
 
 jobs:
@@ -25,11 +25,10 @@ jobs:
       github.event_name != 'workflow_run' ||
       github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
         with:
-          lfs: true
           ref: main
 
       - name: Set up Python
@@ -47,7 +46,7 @@ jobs:
       - name: Follow published shows
         run: |
           set -euo pipefail
-          python3 -c "from pathlib import Path; import sys; sys.path.insert(0, 'pocketcasts-history/scripts'); from transcript_store import ensure_sqlite_materialized; raise SystemExit(0 if ensure_sqlite_materialized() else 1)"
+          python3 pocketcasts-history/scripts/transcript_store.py load
           python3 pocketcasts-history/scripts/publish_followed_transcripts.py \
             --max-episodes 4
           python3 pocketcasts-history/scripts/audit_transcript_alignment.py
@@ -58,14 +57,4 @@ jobs:
 
       - name: Commit and push if changed
         run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add pocketcasts-history/ docs/
-          if git diff --staged --quiet; then
-            echo "No file changes after followed-show publish"
-            exit 0
-          fi
-          git commit -m "Publish followed-show transcripts ($(date -u +%Y-%m-%dT%H:%MZ))"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          bash pocketcasts-history/scripts/push_transcript_changes.sh "Publish followed-show transcripts ($(date -u +%Y-%m-%dT%H:%MZ))"
