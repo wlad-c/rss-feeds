@@ -1,15 +1,7 @@
 {
   "episodeCount": 22748,
   "episodeDigest": "ae22dfa32b5aa4a1ceb43124",
-  "realign": {
-    "oldEpisodes": 22741,
-    "newEpisodes": 22748,
-    "mapped": 22741,
-    "themesRemapped": true,
-    "weightsRemapped": true,
-    "wordCloudRemapped": true,
-    "notesRemapped": true,
-    "themesMetaUpdated": true
-  },
-  "themesNeedRebuild": true
+  "themesNeedRebuild": false,
+  "themeCount": 113,
+  "episodesWithTheme": 22107
 }
