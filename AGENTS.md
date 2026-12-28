@@ -173,6 +173,19 @@ It imports any transcript that exists only in a show folder. Exporting a show
 keeps folder-only transcripts, so removing one means deleting it from both the
 folder and `full.sqlite`.
 
+### Keep GitHub Actions free for deployment
+
+GitHub Pages deploys on the same shared pool of GitHub Actions runners as
+every other job in this repository. Do **not** start bulk transcription or
+other large job matrices on GitHub Actions. Run parallel transcription on
+cloud agent VMs and save results to git branches. An agent token cannot
+cancel an Actions run, and deleting its branch leaves the run queued, so a
+large matrix blocks every deployment for hours.
+
 ### Deploy note
 
 GitHub Pages serves **`main:/docs`** (this is what users should open). Also force-update **`gh-pages/pocketcasts-history/`** from `docs/`, bump `?v=` **and** the footer `build-stamp`, and purge jsDelivr `index.html` + CSS/JS. **Verify** `cdn.jsdelivr.net/.../index.html` actually shows the new `?v=` — branch CDN can keep serving old HTML for hours; tell users to use **github.io** if edges still clip. Never diagnose layout bugs from a stale CDN tab.
+
+To refresh the mirror and purge every changed file on jsDelivr, run
+`python3 pocketcasts-history/scripts/mirror_gh_pages.py`. If the mirror was
+already updated, add `--purge-only --since <previously deployed sha>`.
