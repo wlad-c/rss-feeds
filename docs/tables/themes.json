@@ -1,22 +1,22 @@
 {
   "meta": {
     "totalEpisodes": 22741,
-    "episodesWithTheme": 22094,
+    "episodesWithTheme": 22100,
     "parentCount": 113,
     "placeParentCount": 66,
     "topicParentCount": 47,
     "childCount": 0,
     "themeCount": 113,
     "evidenceSourceCounts": {
-      "title": 8092,
-      "show-notes": 4781,
-      "stt": 4965,
-      "youtube": 3198,
-      "transcript": 1705
+      "title": 8089,
+      "show-notes": 4780,
+      "transcript": 1707,
+      "stt": 4967,
+      "youtube": 3198
     },
-    "episodesWithTranscriptEvidence": 9868,
-    "episodesWithNotesEvidence": 4781,
-    "episodesWithTitleOnlyEvidence": 8092,
+    "episodesWithTranscriptEvidence": 9872,
+    "episodesWithNotesEvidence": 4780,
+    "episodesWithTitleOnlyEvidence": 8089,
     "method": "flat-transcript-first-time-shares",
     "note": "Flat themes. Hours are within-episode time shares. Evidence: transcript → notes → title/show. Geo + actors from title/show; show priors baseline known coverage. Scrubs production/platform boilerplate; theme min_hits apply to short and long text; hard-news entertainment needs title cue or substance body terms (not bare leftover music/soundbites)."
   },
@@ -253,7 +253,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 5105,
-      "hours": 335.85,
+      "hours": 335.8,
       "byYear": {
         "2019": 128,
         "2020": 319,
@@ -1227,8 +1227,8 @@
       "blurb": "Schools and universities.",
       "kind": "domain",
       "facet": "domain",
-      "count": 1367,
-      "hours": 146.28,
+      "count": 1368,
+      "hours": 146.32,
       "byYear": {
         "2019": 24,
         "2020": 165,
@@ -1237,14 +1237,20 @@
         "2023": 207,
         "2024": 226,
         "2025": 308,
-        "2026": 186
+        "2026": 187
       },
       "evidence": {
         "title": 61,
         "notes": 552,
-        "transcript": 754
+        "transcript": 755
       },
       "samples": [
+        {
+          "i": 7,
+          "e": "Melaka PRN 2026 Hot Seats",
+          "p": "Bridget's Kerusi Panas",
+          "d": "2026-12-27"
+        },
         {
           "i": 14,
           "e": "Congress Wraps Up, Education Department Future, Presidential Primaries Lookahead",
@@ -1284,12 +1290,6 @@
         {
           "i": 86,
           "e": "Why is Voting Important?",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-19"
-        },
-        {
-          "i": 87,
-          "e": "Gender Gap Report 2026 - Women are Highly Educated but Severely Underrepresented",
           "p": "Beyond the Ballot Box",
           "d": "2026-12-19"
         }
@@ -1377,8 +1377,8 @@
       "blurb": "Chinese state and CCP politics.",
       "kind": "local",
       "facet": "local",
-      "count": 2062,
-      "hours": 144.12,
+      "count": 2064,
+      "hours": 144.58,
       "byYear": {
         "2019": 54,
         "2020": 99,
@@ -1387,14 +1387,20 @@
         "2023": 344,
         "2024": 310,
         "2025": 521,
-        "2026": 379
+        "2026": 381
       },
       "evidence": {
         "title": 10,
         "notes": 106,
-        "transcript": 1946
+        "transcript": 1948
       },
       "samples": [
+        {
+          "i": 7,
+          "e": "Melaka PRN 2026 Hot Seats",
+          "p": "Bridget's Kerusi Panas",
+          "d": "2026-12-27"
+        },
         {
           "i": 54,
           "e": "Retrospectiva 2026",
@@ -1436,12 +1442,6 @@
           "e": "Reino Unido vai voltar pra UE? - BP 1200",
           "p": "Petit Journal",
           "d": "2026-12-17"
-        },
-        {
-          "i": 129,
-          "e": "Lula evita banquete de Trump - BP 1199",
-          "p": "Petit Journal",
-          "d": "2026-12-16"
         }
       ],
       "children": []
@@ -1752,8 +1752,8 @@
       "blurb": "Social platforms and big tech.",
       "kind": "domain",
       "facet": "domain",
-      "count": 1748,
-      "hours": 120.75,
+      "count": 1749,
+      "hours": 120.83,
       "byYear": {
         "2019": 46,
         "2020": 90,
@@ -1762,12 +1762,12 @@
         "2023": 273,
         "2024": 285,
         "2025": 355,
-        "2026": 355
+        "2026": 356
       },
       "evidence": {
         "title": 78,
         "notes": 271,
-        "transcript": 1399
+        "transcript": 1400
       },
       "samples": [
         {
@@ -1902,8 +1902,8 @@
       "blurb": "Health and medicine.",
       "kind": "domain",
       "facet": "domain",
-      "count": 1378,
-      "hours": 103.54,
+      "count": 1379,
+      "hours": 103.58,
       "byYear": {
         "2019": 20,
         "2020": 107,
@@ -1912,14 +1912,20 @@
         "2023": 260,
         "2024": 253,
         "2025": 313,
-        "2026": 228
+        "2026": 229
       },
       "evidence": {
         "title": 110,
         "notes": 160,
-        "transcript": 1108
+        "transcript": 1109
       },
       "samples": [
+        {
+          "i": 7,
+          "e": "Melaka PRN 2026 Hot Seats",
+          "p": "Bridget's Kerusi Panas",
+          "d": "2026-12-27"
+        },
         {
           "i": 56,
           "e": "What Would You Prioritise If You Were a Dictator in Malaysia?",
@@ -1961,12 +1967,6 @@
           "e": "Lula anuncia novo ministro da Defesa e mantém Padilha na Saúde",
           "p": "Boletim Folha",
           "d": "2026-12-18"
-        },
-        {
-          "i": 233,
-          "e": "Trump and Semiconductors, Medicaid Cuts in Boston, Wall Street's New Trading Hours",
-          "p": "Up First from NPR",
-          "d": "2026-12-07"
         }
       ],
       "children": []
@@ -2197,6 +2197,81 @@
       "children": []
     },
     {
+      "id": "my-government",
+      "name": "Malaysian government",
+      "blurb": "Malaysian government and politics.",
+      "kind": "local",
+      "facet": "local",
+      "count": 584,
+      "hours": 88.11,
+      "byYear": {
+        "2019": 2,
+        "2020": 2,
+        "2021": 3,
+        "2022": 1,
+        "2023": 172,
+        "2024": 130,
+        "2025": 135,
+        "2026": 139
+      },
+      "evidence": {
+        "title": 12,
+        "notes": 54,
+        "transcript": 518
+      },
+      "samples": [
+        {
+          "i": 7,
+          "e": "Melaka PRN 2026 Hot Seats",
+          "p": "Bridget's Kerusi Panas",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 27,
+          "e": "Najib's Full Pardon Next? | Muhyiddin & Saddiq's CSA | EP 110",
+          "p": "Are We OK?",
+          "d": "2026-12-25"
+        },
+        {
+          "i": 34,
+          "e": "Budget 2027: Election Play? | Is Anwar a True Reformer? | Petrol Subsidy, Minimum Wage, GST | EP 109",
+          "p": "Are We OK?",
+          "d": "2026-12-24"
+        },
+        {
+          "i": 35,
+          "e": "Crash the Car, Pay USD300K? | Leona Chin's Macau GP Story | Why Racing Is So Expensive | EP 111",
+          "p": "Are We OK?",
+          "d": "2026-12-24"
+        },
+        {
+          "i": 36,
+          "e": "\"Banana Republic\" Policymaking? | Bo Borak Moto vs MITI's EV Rules | EP 108",
+          "p": "Are We OK?",
+          "d": "2026-12-23"
+        },
+        {
+          "i": 42,
+          "e": "\"Why I Quit DAP On Merdeka Day\" | Anthony Loke's \"Madu\" Remark, Explained | EP 102",
+          "p": "Are We OK?",
+          "d": "2026-12-23"
+        },
+        {
+          "i": 43,
+          "e": "Can Bukit Kayu Hitam Become Malaysia's Tech Hub? | Delapan | EP 106",
+          "p": "Are We OK?",
+          "d": "2026-12-23"
+        },
+        {
+          "i": 44,
+          "e": "Why DAP Vote to Stay in Cabinet | PH Losing Power? | GE16: Sooner or Later? EP 105",
+          "p": "Are We OK?",
+          "d": "2026-12-23"
+        }
+      ],
+      "children": []
+    },
+    {
       "id": "br-congress",
       "name": "Brazilian Congress",
       "blurb": "Brazilian Chamber, Senate, and amendments.",
@@ -2342,81 +2417,6 @@
           "e": "Are we now in a recession? Plus Albo’s tricky balancing act in Asia",
           "p": "The Morning Edition",
           "d": "2026-11-25"
-        }
-      ],
-      "children": []
-    },
-    {
-      "id": "my-government",
-      "name": "Malaysian government",
-      "blurb": "Malaysian government and politics.",
-      "kind": "local",
-      "facet": "local",
-      "count": 572,
-      "hours": 87.09,
-      "byYear": {
-        "2019": 2,
-        "2020": 2,
-        "2021": 3,
-        "2022": 1,
-        "2023": 166,
-        "2024": 130,
-        "2025": 131,
-        "2026": 137
-      },
-      "evidence": {
-        "title": 12,
-        "notes": 54,
-        "transcript": 506
-      },
-      "samples": [
-        {
-          "i": 27,
-          "e": "Najib's Full Pardon Next? | Muhyiddin & Saddiq's CSA | EP 110",
-          "p": "Are We OK?",
-          "d": "2026-12-25"
-        },
-        {
-          "i": 34,
-          "e": "Budget 2027: Election Play? | Is Anwar a True Reformer? | Petrol Subsidy, Minimum Wage, GST | EP 109",
-          "p": "Are We OK?",
-          "d": "2026-12-24"
-        },
-        {
-          "i": 35,
-          "e": "Crash the Car, Pay USD300K? | Leona Chin's Macau GP Story | Why Racing Is So Expensive | EP 111",
-          "p": "Are We OK?",
-          "d": "2026-12-24"
-        },
-        {
-          "i": 36,
-          "e": "\"Banana Republic\" Policymaking? | Bo Borak Moto vs MITI's EV Rules | EP 108",
-          "p": "Are We OK?",
-          "d": "2026-12-23"
-        },
-        {
-          "i": 42,
-          "e": "\"Why I Quit DAP On Merdeka Day\" | Anthony Loke's \"Madu\" Remark, Explained | EP 102",
-          "p": "Are We OK?",
-          "d": "2026-12-23"
-        },
-        {
-          "i": 43,
-          "e": "Can Bukit Kayu Hitam Become Malaysia's Tech Hub? | Delapan | EP 106",
-          "p": "Are We OK?",
-          "d": "2026-12-23"
-        },
-        {
-          "i": 44,
-          "e": "Why DAP Vote to Stay in Cabinet | PH Losing Power? | GE16: Sooner or Later? EP 105",
-          "p": "Are We OK?",
-          "d": "2026-12-23"
-        },
-        {
-          "i": 52,
-          "e": "Highs and Lows of 2026",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-22"
         }
       ],
       "children": []
@@ -2878,7 +2878,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 1087,
-      "hours": 69.64,
+      "hours": 69.41,
       "byYear": {
         "2019": 48,
         "2020": 62,
@@ -4753,7 +4753,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 317,
-      "hours": 27.7,
+      "hours": 27.59,
       "byYear": {
         "2019": 8,
         "2020": 16,
@@ -5797,6 +5797,81 @@
       "children": []
     },
     {
+      "id": "my-elections",
+      "name": "Malaysian elections",
+      "blurb": "Elections and campaigns in Malaysia.",
+      "kind": "local",
+      "facet": "local",
+      "count": 166,
+      "hours": 19.32,
+      "byYear": {
+        "2019": 2,
+        "2020": 2,
+        "2021": 1,
+        "2022": 1,
+        "2023": 42,
+        "2024": 17,
+        "2025": 42,
+        "2026": 59
+      },
+      "evidence": {
+        "title": 8,
+        "notes": 23,
+        "transcript": 135
+      },
+      "samples": [
+        {
+          "i": 6,
+          "e": "Sarawak 2026 Hot Seats",
+          "p": "Bridget's Kerusi Panas",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 7,
+          "e": "Melaka PRN 2026 Hot Seats",
+          "p": "Bridget's Kerusi Panas",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 34,
+          "e": "Budget 2027: Election Play? | Is Anwar a True Reformer? | Petrol Subsidy, Minimum Wage, GST | EP 109",
+          "p": "Are We OK?",
+          "d": "2026-12-24"
+        },
+        {
+          "i": 42,
+          "e": "\"Why I Quit DAP On Merdeka Day\" | Anthony Loke's \"Madu\" Remark, Explained | EP 102",
+          "p": "Are We OK?",
+          "d": "2026-12-23"
+        },
+        {
+          "i": 44,
+          "e": "Why DAP Vote to Stay in Cabinet | PH Losing Power? | GE16: Sooner or Later? EP 105",
+          "p": "Are We OK?",
+          "d": "2026-12-23"
+        },
+        {
+          "i": 52,
+          "e": "Highs and Lows of 2026",
+          "p": "Beyond the Ballot Box",
+          "d": "2026-12-22"
+        },
+        {
+          "i": 58,
+          "e": "#KiniNews: Umno tells Anwar to name those behind 'tebuk atap' move; Sack, charge them, says DAP MP",
+          "p": "Malaysiakini",
+          "d": "2026-12-21"
+        },
+        {
+          "i": 59,
+          "e": "#KiniNews: Anwar claims attempt to topple govt; Police to probe viral Devid Udin audio",
+          "p": "Malaysiakini",
+          "d": "2026-12-21"
+        }
+      ],
+      "children": []
+    },
+    {
       "id": "weather-disasters",
       "name": "Weather & disasters",
       "blurb": "Storms, floods, fires, disasters.",
@@ -5867,81 +5942,6 @@
           "e": "Has the flood changed Nepal forever? Amanda Hodge shares her ground view.",
           "p": "Global Roaming with Geraldine Doogue and Hamish Macdonald",
           "d": "2026-09-28"
-        }
-      ],
-      "children": []
-    },
-    {
-      "id": "my-elections",
-      "name": "Malaysian elections",
-      "blurb": "Elections and campaigns in Malaysia.",
-      "kind": "local",
-      "facet": "local",
-      "count": 154,
-      "hours": 18.67,
-      "byYear": {
-        "2019": 2,
-        "2020": 2,
-        "2021": 1,
-        "2022": 1,
-        "2023": 40,
-        "2024": 17,
-        "2025": 36,
-        "2026": 55
-      },
-      "evidence": {
-        "title": 8,
-        "notes": 23,
-        "transcript": 123
-      },
-      "samples": [
-        {
-          "i": 34,
-          "e": "Budget 2027: Election Play? | Is Anwar a True Reformer? | Petrol Subsidy, Minimum Wage, GST | EP 109",
-          "p": "Are We OK?",
-          "d": "2026-12-24"
-        },
-        {
-          "i": 42,
-          "e": "\"Why I Quit DAP On Merdeka Day\" | Anthony Loke's \"Madu\" Remark, Explained | EP 102",
-          "p": "Are We OK?",
-          "d": "2026-12-23"
-        },
-        {
-          "i": 44,
-          "e": "Why DAP Vote to Stay in Cabinet | PH Losing Power? | GE16: Sooner or Later? EP 105",
-          "p": "Are We OK?",
-          "d": "2026-12-23"
-        },
-        {
-          "i": 52,
-          "e": "Highs and Lows of 2026",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-22"
-        },
-        {
-          "i": 58,
-          "e": "#KiniNews: Umno tells Anwar to name those behind 'tebuk atap' move; Sack, charge them, says DAP MP",
-          "p": "Malaysiakini",
-          "d": "2026-12-21"
-        },
-        {
-          "i": 59,
-          "e": "#KiniNews: Anwar claims attempt to topple govt; Police to probe viral Devid Udin audio",
-          "p": "Malaysiakini",
-          "d": "2026-12-21"
-        },
-        {
-          "i": 76,
-          "e": "What’s Behind Pakatan Harapan’s Losing Streak?",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-19"
-        },
-        {
-          "i": 84,
-          "e": "MADANI Government: Yay or nay?",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-19"
         }
       ],
       "children": []
@@ -6702,8 +6702,8 @@
       "blurb": "Indian government and BJP/Congress politics.",
       "kind": "local",
       "facet": "local",
-      "count": 210,
-      "hours": 12.19,
+      "count": 212,
+      "hours": 12.28,
       "byYear": {
         "2019": 1,
         "2020": 3,
@@ -6712,14 +6712,20 @@
         "2023": 37,
         "2024": 48,
         "2025": 52,
-        "2026": 39
+        "2026": 41
       },
       "evidence": {
         "title": 0,
         "notes": 23,
-        "transcript": 187
+        "transcript": 189
       },
       "samples": [
+        {
+          "i": 7,
+          "e": "Melaka PRN 2026 Hot Seats",
+          "p": "Bridget's Kerusi Panas",
+          "d": "2026-12-27"
+        },
         {
           "i": 73,
           "e": "The Fight for Women's Rights in South and Southeast Asia",
@@ -6761,12 +6767,6 @@
           "e": "Is Narendra Modi's government trying to rig India’s next election?",
           "p": "Global Roaming with Geraldine Doogue and Hamish Macdonald",
           "d": "2026-10-19"
-        },
-        {
-          "i": 877,
-          "e": "EP156: Rohingya Repatriation",
-          "p": "Straight Talk Southeast Asia",
-          "d": "2026-10-03"
         }
       ],
       "children": []
@@ -7965,8 +7965,8 @@
       "blurb": "Elections in India.",
       "kind": "local",
       "facet": "local",
-      "count": 90,
-      "hours": 4.21,
+      "count": 92,
+      "hours": 4.28,
       "byYear": {
         "2019": 1,
         "2020": 2,
@@ -7975,14 +7975,20 @@
         "2023": 11,
         "2024": 31,
         "2025": 17,
-        "2026": 15
+        "2026": 17
       },
       "evidence": {
         "title": 1,
         "notes": 6,
-        "transcript": 83
+        "transcript": 85
       },
       "samples": [
+        {
+          "i": 7,
+          "e": "Melaka PRN 2026 Hot Seats",
+          "p": "Bridget's Kerusi Panas",
+          "d": "2026-12-27"
+        },
         {
           "i": 93,
           "e": "Making Sense of the Rise of Far-Right Movements Globally",
@@ -8020,16 +8026,10 @@
           "d": "2026-07-14"
         },
         {
-          "i": 1769,
-          "e": "Albanese poses with India’s Modi in ‘striking contrast’ to One Nation",
-          "p": "The Morning Edition",
-          "d": "2026-07-09"
-        },
-        {
-          "i": 1956,
-          "e": "On the radar: Inside Iran with Karishma Vyas",
-          "p": "Global Roaming with Geraldine Doogue and Hamish Macdonald",
-          "d": "2026-06-22"
+          "i": 1759,
+          "e": "Johor Hot Races",
+          "p": "Bridget's Kerusi Panas",
+          "d": "2026-07-11"
         }
       ],
       "children": []
@@ -8700,7 +8700,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 5105,
-      "hours": 335.85,
+      "hours": 335.8,
       "byYear": {
         "2019": 128,
         "2020": 319,
@@ -9661,8 +9661,8 @@
       "blurb": "Schools and universities.",
       "kind": "domain",
       "facet": "domain",
-      "count": 1367,
-      "hours": 146.28,
+      "count": 1368,
+      "hours": 146.32,
       "byYear": {
         "2019": 24,
         "2020": 165,
@@ -9671,14 +9671,20 @@
         "2023": 207,
         "2024": 226,
         "2025": 308,
-        "2026": 186
+        "2026": 187
       },
       "evidence": {
         "title": 61,
         "notes": 552,
-        "transcript": 754
+        "transcript": 755
       },
       "samples": [
+        {
+          "i": 7,
+          "e": "Melaka PRN 2026 Hot Seats",
+          "p": "Bridget's Kerusi Panas",
+          "d": "2026-12-27"
+        },
         {
           "i": 14,
           "e": "Congress Wraps Up, Education Department Future, Presidential Primaries Lookahead",
@@ -9718,12 +9724,6 @@
         {
           "i": 86,
           "e": "Why is Voting Important?",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-19"
-        },
-        {
-          "i": 87,
-          "e": "Gender Gap Report 2026 - Women are Highly Educated but Severely Underrepresented",
           "p": "Beyond the Ballot Box",
           "d": "2026-12-19"
         }
@@ -9809,8 +9809,8 @@
       "blurb": "Chinese state and CCP politics.",
       "kind": "local",
       "facet": "local",
-      "count": 2062,
-      "hours": 144.12,
+      "count": 2064,
+      "hours": 144.58,
       "byYear": {
         "2019": 54,
         "2020": 99,
@@ -9819,14 +9819,20 @@
         "2023": 344,
         "2024": 310,
         "2025": 521,
-        "2026": 379
+        "2026": 381
       },
       "evidence": {
         "title": 10,
         "notes": 106,
-        "transcript": 1946
+        "transcript": 1948
       },
       "samples": [
+        {
+          "i": 7,
+          "e": "Melaka PRN 2026 Hot Seats",
+          "p": "Bridget's Kerusi Panas",
+          "d": "2026-12-27"
+        },
         {
           "i": 54,
           "e": "Retrospectiva 2026",
@@ -9868,12 +9874,6 @@
           "e": "Reino Unido vai voltar pra UE? - BP 1200",
           "p": "Petit Journal",
           "d": "2026-12-17"
-        },
-        {
-          "i": 129,
-          "e": "Lula evita banquete de Trump - BP 1199",
-          "p": "Petit Journal",
-          "d": "2026-12-16"
         }
       ]
     },
@@ -10179,8 +10179,8 @@
       "blurb": "Social platforms and big tech.",
       "kind": "domain",
       "facet": "domain",
-      "count": 1748,
-      "hours": 120.75,
+      "count": 1749,
+      "hours": 120.83,
       "byYear": {
         "2019": 46,
         "2020": 90,
@@ -10189,12 +10189,12 @@
         "2023": 273,
         "2024": 285,
         "2025": 355,
-        "2026": 355
+        "2026": 356
       },
       "evidence": {
         "title": 78,
         "notes": 271,
-        "transcript": 1399
+        "transcript": 1400
       },
       "samples": [
         {
@@ -10327,8 +10327,8 @@
       "blurb": "Health and medicine.",
       "kind": "domain",
       "facet": "domain",
-      "count": 1378,
-      "hours": 103.54,
+      "count": 1379,
+      "hours": 103.58,
       "byYear": {
         "2019": 20,
         "2020": 107,
@@ -10337,14 +10337,20 @@
         "2023": 260,
         "2024": 253,
         "2025": 313,
-        "2026": 228
+        "2026": 229
       },
       "evidence": {
         "title": 110,
         "notes": 160,
-        "transcript": 1108
+        "transcript": 1109
       },
       "samples": [
+        {
+          "i": 7,
+          "e": "Melaka PRN 2026 Hot Seats",
+          "p": "Bridget's Kerusi Panas",
+          "d": "2026-12-27"
+        },
         {
           "i": 56,
           "e": "What Would You Prioritise If You Were a Dictator in Malaysia?",
@@ -10386,12 +10392,6 @@
           "e": "Lula anuncia novo ministro da Defesa e mantém Padilha na Saúde",
           "p": "Boletim Folha",
           "d": "2026-12-18"
-        },
-        {
-          "i": 233,
-          "e": "Trump and Semiconductors, Medicaid Cuts in Boston, Wall Street's New Trading Hours",
-          "p": "Up First from NPR",
-          "d": "2026-12-07"
         }
       ]
     },
@@ -10618,6 +10618,80 @@
       ]
     },
     {
+      "id": "my-government",
+      "name": "Malaysian government",
+      "blurb": "Malaysian government and politics.",
+      "kind": "local",
+      "facet": "local",
+      "count": 584,
+      "hours": 88.11,
+      "byYear": {
+        "2019": 2,
+        "2020": 2,
+        "2021": 3,
+        "2022": 1,
+        "2023": 172,
+        "2024": 130,
+        "2025": 135,
+        "2026": 139
+      },
+      "evidence": {
+        "title": 12,
+        "notes": 54,
+        "transcript": 518
+      },
+      "samples": [
+        {
+          "i": 7,
+          "e": "Melaka PRN 2026 Hot Seats",
+          "p": "Bridget's Kerusi Panas",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 27,
+          "e": "Najib's Full Pardon Next? | Muhyiddin & Saddiq's CSA | EP 110",
+          "p": "Are We OK?",
+          "d": "2026-12-25"
+        },
+        {
+          "i": 34,
+          "e": "Budget 2027: Election Play? | Is Anwar a True Reformer? | Petrol Subsidy, Minimum Wage, GST | EP 109",
+          "p": "Are We OK?",
+          "d": "2026-12-24"
+        },
+        {
+          "i": 35,
+          "e": "Crash the Car, Pay USD300K? | Leona Chin's Macau GP Story | Why Racing Is So Expensive | EP 111",
+          "p": "Are We OK?",
+          "d": "2026-12-24"
+        },
+        {
+          "i": 36,
+          "e": "\"Banana Republic\" Policymaking? | Bo Borak Moto vs MITI's EV Rules | EP 108",
+          "p": "Are We OK?",
+          "d": "2026-12-23"
+        },
+        {
+          "i": 42,
+          "e": "\"Why I Quit DAP On Merdeka Day\" | Anthony Loke's \"Madu\" Remark, Explained | EP 102",
+          "p": "Are We OK?",
+          "d": "2026-12-23"
+        },
+        {
+          "i": 43,
+          "e": "Can Bukit Kayu Hitam Become Malaysia's Tech Hub? | Delapan | EP 106",
+          "p": "Are We OK?",
+          "d": "2026-12-23"
+        },
+        {
+          "i": 44,
+          "e": "Why DAP Vote to Stay in Cabinet | PH Losing Power? | GE16: Sooner or Later? EP 105",
+          "p": "Are We OK?",
+          "d": "2026-12-23"
+        }
+      ]
+    },
+    {
       "id": "br-congress",
       "name": "Brazilian Congress",
       "blurb": "Brazilian Chamber, Senate, and amendments.",
@@ -10762,80 +10836,6 @@
           "e": "Are we now in a recession? Plus Albo’s tricky balancing act in Asia",
           "p": "The Morning Edition",
           "d": "2026-11-25"
-        }
-      ]
-    },
-    {
-      "id": "my-government",
-      "name": "Malaysian government",
-      "blurb": "Malaysian government and politics.",
-      "kind": "local",
-      "facet": "local",
-      "count": 572,
-      "hours": 87.09,
-      "byYear": {
-        "2019": 2,
-        "2020": 2,
-        "2021": 3,
-        "2022": 1,
-        "2023": 166,
-        "2024": 130,
-        "2025": 131,
-        "2026": 137
-      },
-      "evidence": {
-        "title": 12,
-        "notes": 54,
-        "transcript": 506
-      },
-      "samples": [
-        {
-          "i": 27,
-          "e": "Najib's Full Pardon Next? | Muhyiddin & Saddiq's CSA | EP 110",
-          "p": "Are We OK?",
-          "d": "2026-12-25"
-        },
-        {
-          "i": 34,
-          "e": "Budget 2027: Election Play? | Is Anwar a True Reformer? | Petrol Subsidy, Minimum Wage, GST | EP 109",
-          "p": "Are We OK?",
-          "d": "2026-12-24"
-        },
-        {
-          "i": 35,
-          "e": "Crash the Car, Pay USD300K? | Leona Chin's Macau GP Story | Why Racing Is So Expensive | EP 111",
-          "p": "Are We OK?",
-          "d": "2026-12-24"
-        },
-        {
-          "i": 36,
-          "e": "\"Banana Republic\" Policymaking? | Bo Borak Moto vs MITI's EV Rules | EP 108",
-          "p": "Are We OK?",
-          "d": "2026-12-23"
-        },
-        {
-          "i": 42,
-          "e": "\"Why I Quit DAP On Merdeka Day\" | Anthony Loke's \"Madu\" Remark, Explained | EP 102",
-          "p": "Are We OK?",
-          "d": "2026-12-23"
-        },
-        {
-          "i": 43,
-          "e": "Can Bukit Kayu Hitam Become Malaysia's Tech Hub? | Delapan | EP 106",
-          "p": "Are We OK?",
-          "d": "2026-12-23"
-        },
-        {
-          "i": 44,
-          "e": "Why DAP Vote to Stay in Cabinet | PH Losing Power? | GE16: Sooner or Later? EP 105",
-          "p": "Are We OK?",
-          "d": "2026-12-23"
-        },
-        {
-          "i": 52,
-          "e": "Highs and Lows of 2026",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-22"
         }
       ]
     },
@@ -11290,7 +11290,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 1087,
-      "hours": 69.64,
+      "hours": 69.41,
       "byYear": {
         "2019": 48,
         "2020": 62,
@@ -13140,7 +13140,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 317,
-      "hours": 27.7,
+      "hours": 27.59,
       "byYear": {
         "2019": 8,
         "2020": 16,
@@ -14170,6 +14170,80 @@
       ]
     },
     {
+      "id": "my-elections",
+      "name": "Malaysian elections",
+      "blurb": "Elections and campaigns in Malaysia.",
+      "kind": "local",
+      "facet": "local",
+      "count": 166,
+      "hours": 19.32,
+      "byYear": {
+        "2019": 2,
+        "2020": 2,
+        "2021": 1,
+        "2022": 1,
+        "2023": 42,
+        "2024": 17,
+        "2025": 42,
+        "2026": 59
+      },
+      "evidence": {
+        "title": 8,
+        "notes": 23,
+        "transcript": 135
+      },
+      "samples": [
+        {
+          "i": 6,
+          "e": "Sarawak 2026 Hot Seats",
+          "p": "Bridget's Kerusi Panas",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 7,
+          "e": "Melaka PRN 2026 Hot Seats",
+          "p": "Bridget's Kerusi Panas",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 34,
+          "e": "Budget 2027: Election Play? | Is Anwar a True Reformer? | Petrol Subsidy, Minimum Wage, GST | EP 109",
+          "p": "Are We OK?",
+          "d": "2026-12-24"
+        },
+        {
+          "i": 42,
+          "e": "\"Why I Quit DAP On Merdeka Day\" | Anthony Loke's \"Madu\" Remark, Explained | EP 102",
+          "p": "Are We OK?",
+          "d": "2026-12-23"
+        },
+        {
+          "i": 44,
+          "e": "Why DAP Vote to Stay in Cabinet | PH Losing Power? | GE16: Sooner or Later? EP 105",
+          "p": "Are We OK?",
+          "d": "2026-12-23"
+        },
+        {
+          "i": 52,
+          "e": "Highs and Lows of 2026",
+          "p": "Beyond the Ballot Box",
+          "d": "2026-12-22"
+        },
+        {
+          "i": 58,
+          "e": "#KiniNews: Umno tells Anwar to name those behind 'tebuk atap' move; Sack, charge them, says DAP MP",
+          "p": "Malaysiakini",
+          "d": "2026-12-21"
+        },
+        {
+          "i": 59,
+          "e": "#KiniNews: Anwar claims attempt to topple govt; Police to probe viral Devid Udin audio",
+          "p": "Malaysiakini",
+          "d": "2026-12-21"
+        }
+      ]
+    },
+    {
       "id": "weather-disasters",
       "name": "Weather & disasters",
       "blurb": "Storms, floods, fires, disasters.",
@@ -14240,80 +14314,6 @@
           "e": "Has the flood changed Nepal forever? Amanda Hodge shares her ground view.",
           "p": "Global Roaming with Geraldine Doogue and Hamish Macdonald",
           "d": "2026-09-28"
-        }
-      ]
-    },
-    {
-      "id": "my-elections",
-      "name": "Malaysian elections",
-      "blurb": "Elections and campaigns in Malaysia.",
-      "kind": "local",
-      "facet": "local",
-      "count": 154,
-      "hours": 18.67,
-      "byYear": {
-        "2019": 2,
-        "2020": 2,
-        "2021": 1,
-        "2022": 1,
-        "2023": 40,
-        "2024": 17,
-        "2025": 36,
-        "2026": 55
-      },
-      "evidence": {
-        "title": 8,
-        "notes": 23,
-        "transcript": 123
-      },
-      "samples": [
-        {
-          "i": 34,
-          "e": "Budget 2027: Election Play? | Is Anwar a True Reformer? | Petrol Subsidy, Minimum Wage, GST | EP 109",
-          "p": "Are We OK?",
-          "d": "2026-12-24"
-        },
-        {
-          "i": 42,
-          "e": "\"Why I Quit DAP On Merdeka Day\" | Anthony Loke's \"Madu\" Remark, Explained | EP 102",
-          "p": "Are We OK?",
-          "d": "2026-12-23"
-        },
-        {
-          "i": 44,
-          "e": "Why DAP Vote to Stay in Cabinet | PH Losing Power? | GE16: Sooner or Later? EP 105",
-          "p": "Are We OK?",
-          "d": "2026-12-23"
-        },
-        {
-          "i": 52,
-          "e": "Highs and Lows of 2026",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-22"
-        },
-        {
-          "i": 58,
-          "e": "#KiniNews: Umno tells Anwar to name those behind 'tebuk atap' move; Sack, charge them, says DAP MP",
-          "p": "Malaysiakini",
-          "d": "2026-12-21"
-        },
-        {
-          "i": 59,
-          "e": "#KiniNews: Anwar claims attempt to topple govt; Police to probe viral Devid Udin audio",
-          "p": "Malaysiakini",
-          "d": "2026-12-21"
-        },
-        {
-          "i": 76,
-          "e": "What’s Behind Pakatan Harapan’s Losing Streak?",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-19"
-        },
-        {
-          "i": 84,
-          "e": "MADANI Government: Yay or nay?",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-19"
         }
       ]
     },
@@ -15063,8 +15063,8 @@
       "blurb": "Indian government and BJP/Congress politics.",
       "kind": "local",
       "facet": "local",
-      "count": 210,
-      "hours": 12.19,
+      "count": 212,
+      "hours": 12.28,
       "byYear": {
         "2019": 1,
         "2020": 3,
@@ -15073,14 +15073,20 @@
         "2023": 37,
         "2024": 48,
         "2025": 52,
-        "2026": 39
+        "2026": 41
       },
       "evidence": {
         "title": 0,
         "notes": 23,
-        "transcript": 187
+        "transcript": 189
       },
       "samples": [
+        {
+          "i": 7,
+          "e": "Melaka PRN 2026 Hot Seats",
+          "p": "Bridget's Kerusi Panas",
+          "d": "2026-12-27"
+        },
         {
           "i": 73,
           "e": "The Fight for Women's Rights in South and Southeast Asia",
@@ -15122,12 +15128,6 @@
           "e": "Is Narendra Modi's government trying to rig India’s next election?",
           "p": "Global Roaming with Geraldine Doogue and Hamish Macdonald",
           "d": "2026-10-19"
-        },
-        {
-          "i": 877,
-          "e": "EP156: Rohingya Repatriation",
-          "p": "Straight Talk Southeast Asia",
-          "d": "2026-10-03"
         }
       ]
     },
@@ -16309,8 +16309,8 @@
       "blurb": "Elections in India.",
       "kind": "local",
       "facet": "local",
-      "count": 90,
-      "hours": 4.21,
+      "count": 92,
+      "hours": 4.28,
       "byYear": {
         "2019": 1,
         "2020": 2,
@@ -16319,14 +16319,20 @@
         "2023": 11,
         "2024": 31,
         "2025": 17,
-        "2026": 15
+        "2026": 17
       },
       "evidence": {
         "title": 1,
         "notes": 6,
-        "transcript": 83
+        "transcript": 85
       },
       "samples": [
+        {
+          "i": 7,
+          "e": "Melaka PRN 2026 Hot Seats",
+          "p": "Bridget's Kerusi Panas",
+          "d": "2026-12-27"
+        },
         {
           "i": 93,
           "e": "Making Sense of the Rise of Far-Right Movements Globally",
@@ -16364,16 +16370,10 @@
           "d": "2026-07-14"
         },
         {
-          "i": 1769,
-          "e": "Albanese poses with India’s Modi in ‘striking contrast’ to One Nation",
-          "p": "The Morning Edition",
-          "d": "2026-07-09"
-        },
-        {
-          "i": 1956,
-          "e": "On the radar: Inside Iran with Karishma Vyas",
-          "p": "Global Roaming with Geraldine Doogue and Hamish Macdonald",
-          "d": "2026-06-22"
+          "i": 1759,
+          "e": "Johor Hot Races",
+          "p": "Bridget's Kerusi Panas",
+          "d": "2026-07-11"
         }
       ]
     },

@@ -465,6 +465,7 @@ TITLE_ACTORS: list[tuple[str | None, str, list[str]]] = [
 # Shows that imply a geo even when the title is witty / actor-only
 SHOW_GEO: dict[str, str] = {
     "beyond the ballot box": "my",
+    "bridget's kerusi panas": "my",
     "are we ok?": "my",
     "a hora": "br",
     "foro de teresina": "br",
@@ -510,6 +511,7 @@ SHOW_DEFAULTS: dict[str, list[str]] = {
     "aspi podcast: policy, guns & money": ["defence-war", "indo-pacific-security"],
     "asia geopolitics": ["indo-pacific-security", "diplomacy"],
     "beyond the ballot box": ["my-government"],
+    "bridget's kerusi panas": ["my-elections", "my-government"],
     "straight talk southeast asia": ["diplomacy"],
     "are we ok?": ["my-government"],
     "cna correspondent": ["diplomacy", "international-affairs"],
@@ -546,6 +548,7 @@ HARD_NEWS_SHOWS: frozenset[str] = frozenset(
         "aspi podcast: policy, guns & money",
         "asia geopolitics",
         "beyond the ballot box",
+        "bridget's kerusi panas",
         "straight talk southeast asia",
         "are we ok?",
         "cna correspondent",

@@ -46,6 +46,17 @@ def test_match_prefers_clip_id_over_title() -> None:
     assert hit is item
 
 
+def test_match_renamed_episode_by_audio_url() -> None:
+    item = {
+        "title": "Johor Hot Seats",
+        "norm": normalize("Johor Hot Seats"),
+        "audio": "https://api.spreaker.com/download/episode/72909112/johor.mp3",
+        "transcripts": [],
+    }
+    feed = {"by_norm": {item["norm"]: item}, "by_clip": {}, "items": [item]}
+    assert match_feed_item(feed, {"e": "Johor Hot Races"}, item["audio"]) is item
+
+
 def test_match_title_when_clip_missing() -> None:
     item = {
         "title": "DAP Must Embrace Its Social Democratic Roots",
@@ -104,5 +115,6 @@ if __name__ == "__main__":
     test_split_archive_round_trip()
     test_clip_id_from_omny_url()
     test_match_prefers_clip_id_over_title()
+    test_match_renamed_episode_by_audio_url()
     test_match_title_when_clip_missing()
     print("ok")
