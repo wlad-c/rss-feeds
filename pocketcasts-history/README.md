@@ -62,6 +62,8 @@ Episode **themes** are inferred from titles across the full history (news titles
 
 **Full transcripts** live in `transcripts/full.sqlite` (not shipped to GitHub Pages). `tables/notes.json` keeps searchable **snippets** plus `full` / `chars` flags.
 
+`full.sqlite` is a local working copy. Git keeps it as compressed parts named `transcripts/full.sqlite.gz.part-00`, `part-01`, and so on. Scripts restore it automatically; after editing it directly, run `python3 scripts/transcript_store.py save` before committing.
+
 Readable copies are published at https://wlad-c.github.io/rss-feeds/transcripts/ with one folder per show. Each show page starts with **Overall**, a single URL that gathers that show’s transcripts for NotebookLM. Write episode files only into `docs/transcripts/<show-slug>/`, then rebuild. Do not drop transcripts into `docs/transcripts/` itself. Full rules: [`AGENTS.md`](../AGENTS.md#transcript-folders-hard-rule).
 
 ```bash
@@ -113,7 +115,8 @@ python3 scripts/fetch_omny_transcripts.py
 ## Theme refresh (every 6 hours)
 
 When new full transcripts land in `transcripts/full.sqlite` (e.g. ongoing Gemini
-harvests), themes are rebuilt with within-episode **time shares**:
+harvests) or only in a `docs/transcripts/<show-slug>/` folder, themes are rebuilt
+with within-episode **time shares**, along with notes and the word cloud:
 
 ```bash
 # Check fingerprint; rebuild + sync docs only when the store changed
@@ -136,11 +139,6 @@ for missing listens (newest first, a few per run), writes `full.sqlite`,
 exports `docs/transcripts/<show-slug>/`, and rebuilds Listening Log themes,
 notes, and word-cloud stats. Manual: Actions → Listening Log show transcripts
 → Run workflow.
-
-The store is persisted in git as `transcripts/full.sqlite.gz.part-*` so each
-file stays under GitHub's 100 MiB limit. Write it with
-`transcript_store.persist_sqlite_archive()`; `ensure_sqlite_materialized()`
-restores it.
 
 ## Daily sync
 

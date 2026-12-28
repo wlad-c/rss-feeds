@@ -567,8 +567,13 @@ def migrate_flat_xadrez_verbal() -> int:
 def connect_db() -> sqlite3.Connection:
     from transcript_store import ensure_sqlite_materialized
 
-    ensure_sqlite_materialized(DB)
+    if not ensure_sqlite_materialized(DB):
+        raise SystemExit(f"transcript store missing: {DB}")
     return sqlite3.connect(DB)
+
+
+def episode_filename(ep: dict) -> str:
+    return f"{ep.get('d')}_{slug(ep.get('e') or 'episode')}.txt"
 
 
 def export_show(name: str) -> int:
@@ -601,14 +606,19 @@ def export_show(name: str) -> int:
     conn.close()
 
     folder = ensure_show_folder(name)
+    existing = episodes_from_folder(folder, name)
     for old in episode_txt_files(folder):
         old.unlink()
 
     manifest_eps = []
+    written_files: set[str] = set()
+    written_keys: set[tuple[str, str]] = set()
     for ep, text, _src, _chars in rows:
-        filename = f"{ep.get('d')}_{slug(ep.get('e') or 'episode')}.txt"
+        filename = episode_filename(ep)
         cleaned = text.strip() + "\n"
         (folder / filename).write_text(cleaned, encoding="utf-8")
+        written_files.add(filename)
+        written_keys.add((ep.get("d") or "", ep.get("e") or ""))
         manifest_eps.append(
             {
                 "date": ep.get("d") or "",
@@ -617,6 +627,17 @@ def export_show(name: str) -> int:
                 "words": word_count(cleaned),
             }
         )
+    # Keep transcripts that only exist in the folder so an export never drops them.
+    kept = 0
+    for item in existing:
+        key = (item["date"], item["title"])
+        if item["file"] in written_files or key in written_keys:
+            continue
+        (folder / item["file"]).write_text(item["text"], encoding="utf-8")
+        manifest_eps.append({k: item[k] for k in ("date", "title", "file", "words")})
+        kept += 1
+    if kept:
+        print(f"kept {kept} folder-only {name} transcripts")
     manifest_eps.sort(key=lambda row: row["date"], reverse=True)
     write_manifest(folder, name, manifest_eps)
     print(f"exported {len(manifest_eps)} {name} transcripts to {folder}")
@@ -671,6 +692,9 @@ def main(argv: list[str] | None = None) -> None:
             shows[show_slug(name)] = {"name": name}
             export_show(name)
         save_shows(shows)
+        from transcript_store import persist_sqlite_archive
+
+        persist_sqlite_archive(DB)
 
     # Exporting named shows must leave every other show's folder untouched.
     rebuild_all(only=args.shows if args.shows and not args.rebuild else None)

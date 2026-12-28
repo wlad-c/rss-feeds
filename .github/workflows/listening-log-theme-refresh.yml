@@ -19,20 +19,21 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 concurrency:
-  group: listening-log-theme-refresh
+  group: listening-log-transcripts
   cancel-in-progress: false
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          lfs: true
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -41,7 +42,7 @@ jobs:
           cache: pip
 
       - name: Install deps
-        run: pip install -r requirements.txt argostranslate
+        run: pip install -r requirements.txt
 
       - name: Refresh themes if transcripts changed
         id: refresh
@@ -68,15 +69,6 @@ jobs:
       - name: Commit and push if changed
         if: steps.refresh.outputs.changed == 'true'
         run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add pocketcasts-history/ docs/
-          # The gzip archive parts are the persisted store; Git LFS is over budget.
-          git reset -q HEAD -- pocketcasts-history/transcripts/full.sqlite
-          if git diff --staged --quiet; then
-            echo "No file changes after refresh"
-            exit 0
-          fi
-          git commit -m "Theme refresh from new transcripts ($(date -u +%Y-%m-%dT%H:%MZ))"
-          git push origin HEAD:main
+          bash pocketcasts-history/scripts/push_transcript_changes.sh "Theme refresh from new transcripts ($(date -u +%Y-%m-%dT%H:%MZ))"
+        env:
+          GH_TOKEN: ${{ github.token }}

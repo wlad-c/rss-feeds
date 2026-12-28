@@ -463,10 +463,13 @@ def main() -> int:
                 print(f"  {ep.get('d')} {ep.get('dur')} {ep.get('e')}", flush=True)
             return 0
 
-        feeds = {
-            show: load_feed_index(show)
-            for show in sorted({episodes[i].get("p") or "" for i in targets})
-        }
+        feeds = {}
+        for show in sorted({episodes[i].get("p") or "" for i in targets}):
+            try:
+                feeds[show] = load_feed_index(show)
+            except Exception as exc:  # noqa: BLE001
+                print(f"  RSS lookup failed for {show}: {exc}", flush=True)
+                feeds[show] = {"by_norm": {}, "by_clip": {}, "items": []}
         stats = {
             "publisher": 0,
             "stt": 0,
@@ -514,6 +517,7 @@ def main() -> int:
                     continue
                 if not audio_url:
                     stats["failed"] += 1
+                    remember_skip(ep, "no audio URL")
                     print("  skip: no audio URL", flush=True)
                     continue
                 raw = tdir / f"{idx}.audio"

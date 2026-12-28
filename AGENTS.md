@@ -158,6 +158,21 @@ python3 pocketcasts-history/scripts/export_transcripts.py --rebuild
 `pocketcasts-history/transcripts/full.sqlite` remains the internal full-text
 store. `docs/transcripts/` is the public readable copy.
 
+`full.sqlite` is a local working copy and is not committed. Git stores it as
+the compressed parts `pocketcasts-history/transcripts/full.sqlite.gz.part-00`,
+`part-01`, and so on. Do not use Git LFS for it. Scripts load the archive on
+their own. After writing to `full.sqlite` directly, save it before committing:
+
+```bash
+python3 pocketcasts-history/scripts/transcript_store.py save
+```
+
+To fold new transcripts into Listening Log themes, notes, and the word cloud
+right away, run `python3 pocketcasts-history/scripts/refresh_themes_from_transcripts.py`.
+It imports any transcript that exists only in a show folder. Exporting a show
+keeps folder-only transcripts, so removing one means deleting it from both the
+folder and `full.sqlite`.
+
 ### Deploy note
 
 GitHub Pages serves **`main:/docs`** (this is what users should open). Also force-update **`gh-pages/pocketcasts-history/`** from `docs/`, bump `?v=` **and** the footer `build-stamp`, and purge jsDelivr `index.html` + CSS/JS. **Verify** `cdn.jsdelivr.net/.../index.html` actually shows the new `?v=` — branch CDN can keep serving old HTML for hours; tell users to use **github.io** if edges still clip. Never diagnose layout bugs from a stale CDN tab.

@@ -894,12 +894,26 @@ ENTERTAINMENT_ANCHOR_RE: dict[str, list[re.Pattern]] = {
 }
 
 
+# Per-episode memo of regex hit counts; cleared at the start of each episode.
+_COUNT_MEMO: dict[tuple[int, int], tuple[str, int]] = {}
+
+
+def _pattern_count(p: re.Pattern, text: str) -> int:
+    key = (id(p), id(text))
+    hit = _COUNT_MEMO.get(key)
+    if hit is not None and hit[0] is text:
+        return hit[1]
+    n = len(p.findall(text))
+    _COUNT_MEMO[key] = (text, n)
+    return n
+
+
 def match_count(pats: list[re.Pattern], text: str) -> int:
     if not pats or not text:
         return 0
     n = 0
     for p in pats:
-        n += len(p.findall(text))
+        n += _pattern_count(p, text)
     return n
 
 
@@ -914,7 +928,14 @@ def matches(pats: list[re.Pattern], text: str, *, min_hits: int = 1, long_text: 
         need = max(floor, scaled)
     else:
         need = floor
-    return match_count(pats, text) >= need
+    if not pats or not text:
+        return False
+    n = 0
+    for p in pats:
+        n += _pattern_count(p, text)
+        if n >= need:
+            return True
+    return False
 
 
 def _norm_label(s: str | None) -> str:
@@ -1266,10 +1287,81 @@ def record_evidence(
     if not pats:
         evidence[tid][bucket] += 1
         return
-    if matches(pats, primary) or matches(pats, title_show):
-        evidence[tid][bucket] += 1
-    else:
-        evidence[tid][bucket] += 1  # show-default / actor path
+    # Hits without a pattern match come from show defaults or title actors.
+    evidence[tid][bucket] += 1
+
+
+_TAG_JOB: dict = {}
+
+
+def _tag_one(i: int) -> tuple[str, list[str], dict[str, float]]:
+    ep = _TAG_JOB["episodes"][i]
+    notes = _TAG_JOB["notes"]
+    full_texts = _TAG_JOB["full_texts"]
+    theme_by_id = _TAG_JOB["theme_by_id"]
+    _COUNT_MEMO.clear()
+    title = ep.get("e") or ""
+    show = ep.get("p") or ""
+    folder = (ep.get("f") or "").strip()
+    safe_folder = ""
+    fl = folder.lower()
+    if fl in {
+        "entertaining",
+        "history, geography & culture",
+        "good to know",
+        "health & science",
+        "rights, diversity & inclusion",
+    }:
+        safe_folder = folder
+    title_show = f"{title}\n{show}\n{safe_folder}"
+    primary, src, primary_long = primary_evidence(
+        i,
+        notes,
+        full_texts,
+        title_show,
+        ep_p=show,
+        ep_e=title,
+        title_only=title,
+    )
+    # Title/show still gate local themes, and a long transcript can also
+    # establish a place when that place is discussed at length.
+    geo_hit = {}
+    for k, rs in GEO_RE.items():
+        geo_hit[k] = matches(rs, title_show) or (
+            primary_long and matches(rs, primary, long_text=True)
+        )
+    hits = tag_episode(
+        title_show=title_show,
+        primary=primary,
+        primary_long=primary_long,
+        show=show,
+        geo_hit=geo_hit,
+    )
+
+    weights = theme_weights(
+        hits,
+        primary=primary,
+        primary_long=primary_long,
+        theme_by_id=theme_by_id,
+    )
+    return src, hits, weights
+
+
+def _tag_each(episodes: list[dict], notes: dict, full_texts: dict, theme_by_id: dict):
+    import multiprocessing
+    import os
+
+    _TAG_JOB.update(episodes=episodes, notes=notes, full_texts=full_texts, theme_by_id=theme_by_id)
+    workers = min(os.cpu_count() or 1, 8)
+    if len(episodes) < 500 or workers < 2 or "fork" not in multiprocessing.get_all_start_methods():
+        for i in range(len(episodes)):
+            yield _tag_one(i)
+        return
+    with multiprocessing.get_context("fork").Pool(workers) as pool:
+        for n, result in enumerate(pool.imap(_tag_one, range(len(episodes)), chunksize=16), 1):
+            if n % 2000 == 0:
+                print(f"  tagged {n}/{len(episodes)}", flush=True)
+            yield result
 
 
 def tag_all(
@@ -1288,52 +1380,12 @@ def tag_all(
     theme_by_id = {t["id"]: t for t in COMPILED}
     src_counts: Counter = Counter()
 
-    for i, ep in enumerate(episodes):
+    for (i, ep), (src, hits, weights) in zip(
+        enumerate(episodes), _tag_each(episodes, notes, full_texts, theme_by_id)
+    ):
         title = ep.get("e") or ""
         show = ep.get("p") or ""
-        folder = (ep.get("f") or "").strip()
-        safe_folder = ""
-        fl = folder.lower()
-        if fl in {
-            "entertaining",
-            "history, geography & culture",
-            "good to know",
-            "health & science",
-            "rights, diversity & inclusion",
-        }:
-            safe_folder = folder
-        title_show = f"{title}\n{show}\n{safe_folder}"
-        primary, src, primary_long = primary_evidence(
-            i,
-            notes,
-            full_texts,
-            title_show,
-            ep_p=show,
-            ep_e=title,
-            title_only=title,
-        )
         src_counts[src] += 1
-        # Title/show still gate local themes, and a long transcript can also
-        # establish a place when that place is discussed at length.
-        geo_hit = {}
-        for k, rs in GEO_RE.items():
-            geo_hit[k] = matches(rs, title_show) or (
-                primary_long and matches(rs, primary, long_text=True)
-            )
-        hits = tag_episode(
-            title_show=title_show,
-            primary=primary,
-            primary_long=primary_long,
-            show=show,
-            geo_hit=geo_hit,
-        )
-
-        weights = theme_weights(
-            hits,
-            primary=primary,
-            primary_long=primary_long,
-            theme_by_id=theme_by_id,
-        )
         # Episode duration → theme hours via shares
         dur = ep.get("dur") or ""
         ep_hours = 0.0
@@ -1359,8 +1411,8 @@ def tag_all(
                 evidence,
                 tid,
                 src=src,
-                primary=primary,
-                title_show=title_show,
+                primary="",
+                title_show="",
                 topic_re=t["topic_re"],
                 geo_re=t["geo_re"],
             )

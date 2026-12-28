@@ -8,10 +8,10 @@ notes.json keeps searchable snippets + coverage flags for GitHub Pages.
 from __future__ import annotations
 
 import gzip
+import hashlib
 import json
 import shutil
 import sqlite3
-import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,94 +42,189 @@ def sqlite_ready(db_path: Path = DB_PATH) -> bool:
 ARCHIVE_PART_BYTES = 90 * 1024 * 1024
 
 
+def _legacy_gz(db_path: Path) -> Path:
+    return db_path.with_name(db_path.name + ".gz")
+
+
 def _archive_parts(db_path: Path = DB_PATH) -> list[Path]:
-    return sorted(db_path.parent.glob(f"{db_path.name}.gz.part-*"))
+    """Committed archive parts: full.sqlite.gz.part-00, full.sqlite.gz.part-01, …"""
+    return sorted(p for p in db_path.parent.glob(f"{db_path.name}.gz.part-*") if not p.name.endswith(".tmp"))
 
 
-def _inflate_archive(parts: list[Path], dest: Path) -> None:
-    """Inflate one gzip stream stored as one or more consecutive byte parts."""
-    joined = dest.with_suffix(dest.suffix + ".joined")
+def _archive_sets(db_path: Path) -> list[list[Path]]:
+    sets = []
+    chunks = _archive_parts(db_path)
+    if chunks:
+        sets.append(chunks)
+    legacy = _legacy_gz(db_path)
+    if legacy.exists() and legacy.stat().st_size >= 1024:
+        sets.append([legacy])
+    return sets
+
+
+def _files_digest(paths: list[Path]) -> str:
+    h = hashlib.sha256()
+    for path in paths:
+        with path.open("rb") as fh:
+            for block in iter(lambda: fh.read(1024 * 1024), b""):
+                h.update(block)
+    return h.hexdigest()
+
+
+def _archive_digest(db_path: Path) -> str:
+    return _files_digest([p for group in _archive_sets(db_path) for p in group])
+
+
+def _sidecar(db_path: Path) -> Path:
+    return db_path.with_name(db_path.name + ".source")
+
+
+def _read_sidecar(db_path: Path) -> dict:
     try:
-        src_path = parts[0]
-        if len(parts) > 1:
-            with joined.open("wb") as out:
-                for part in parts:
-                    with part.open("rb") as src:
-                        shutil.copyfileobj(src, out, 1024 * 1024)
-            src_path = joined
-        with gzip.open(src_path, "rb") as src, dest.open("wb") as dst:
-            shutil.copyfileobj(src, dst, 1024 * 1024)
+        return json.loads(_sidecar(db_path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _write_sidecar(db_path: Path, content: str) -> None:
+    _sidecar(db_path).write_text(
+        json.dumps({"archive": _archive_digest(db_path), "content": content}) + "\n",
+        encoding="utf-8",
+    )
+
+
+def content_digest(db_path: Path = DB_PATH) -> str:
+    """Digest of the stored rows, independent of SQLite file layout."""
+    conn = sqlite3.connect(db_path)
+    h = hashlib.sha256()
+    try:
+        for row in conn.execute(
+            "SELECT episode_idx, podcast, episode, src, url, chars, updated_at "
+            "FROM transcripts ORDER BY episode_idx"
+        ):
+            h.update(repr(row).encode("utf-8"))
+    except sqlite3.Error:
+        h.update(_files_digest([db_path]).encode())
+    finally:
+        conn.close()
+    return h.hexdigest()[:24]
+
+
+def _freshness(db_path: Path) -> tuple[str, int]:
+    conn = sqlite3.connect(db_path)
+    try:
+        updated, chars = conn.execute(
+            "SELECT COALESCE(MAX(updated_at), ''), COALESCE(SUM(chars), 0) FROM transcripts"
+        ).fetchone()
+    except sqlite3.Error:
+        return ("", 0)
+    finally:
+        conn.close()
+    return (updated or "", int(chars or 0))
+
+
+def _inflate(paths: list[Path], dest: Path) -> None:
+    joined = dest.with_name(dest.name + ".joined")
+    try:
+        with joined.open("wb") as out:
+            for path in paths:
+                with path.open("rb") as src:
+                    shutil.copyfileobj(src, out, 1024 * 1024)
+        with gzip.open(joined, "rb") as src, dest.open("wb") as out:
+            shutil.copyfileobj(src, out, 1024 * 1024)
     finally:
         joined.unlink(missing_ok=True)
 
 
+def ensure_sqlite_materialized(db_path: Path = DB_PATH) -> bool:
+    """Restore the working full.sqlite from the committed compressed archive.
+
+    full.sqlite itself is a local working copy and is not committed. The
+    archive is split into pieces that stay under GitHub's 100 MiB file limit.
+    A working copy loaded from the current archive is kept as is.
+    """
+    sets = _archive_sets(db_path)
+    if not sets:
+        return sqlite_ready(db_path)
+    ready = sqlite_ready(db_path)
+    if (
+        ready
+        and _read_sidecar(db_path).get("archive") == _archive_digest(db_path)
+        and _freshness(db_path)[1] > 0
+    ):
+        return True
+
+    candidates: list[Path] = []
+    try:
+        for n, group in enumerate(sets):
+            tmp = db_path.with_name(f"{db_path.name}.tmp{n}")
+            candidates.append(tmp)
+            _inflate(group, tmp)
+        best = max(candidates, key=_freshness)
+        if ready and _freshness(db_path) > _freshness(best):
+            # Local edits are newer than the archive; keep them and mark dirty.
+            _write_sidecar(db_path, content_digest(best))
+            return True
+        for suffix in ("-wal", "-shm"):
+            db_path.with_name(db_path.name + suffix).unlink(missing_ok=True)
+        best.replace(db_path)
+        _write_sidecar(db_path, content_digest(db_path))
+    except (OSError, EOFError, sqlite3.Error) as exc:
+        print(f"sqlite archive restore failed ({exc})")
+        return sqlite_ready(db_path)
+    finally:
+        for tmp in candidates:
+            tmp.unlink(missing_ok=True)
+    return sqlite_ready(db_path)
+
+
 def persist_sqlite_archive(db_path: Path = DB_PATH) -> list[Path]:
     """Write full.sqlite as gzip parts that each stay under GitHub's file cap."""
-    conn = sqlite3.connect(db_path)
+    if not sqlite_ready(db_path):
+        return []
+    conn = sqlite3.connect(db_path, timeout=60)
     try:
         conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
     finally:
         conn.close()
-    gz_path = db_path.with_suffix(db_path.suffix + ".gz")
-    tmp = db_path.with_suffix(db_path.suffix + ".gz.tmp")
-    with db_path.open("rb") as src, gzip.open(tmp, "wb", compresslevel=6) as dst:
-        shutil.copyfileobj(src, dst, 1024 * 1024)
-    for old in _archive_parts(db_path):
-        old.unlink()
-    gz_path.unlink(missing_ok=True)
-    written: list[Path] = []
-    with tmp.open("rb") as src:
-        while True:
-            chunk = src.read(ARCHIVE_PART_BYTES)
-            if not chunk:
-                break
-            part = db_path.parent / f"{db_path.name}.gz.part-{len(written):02d}"
-            part.write_bytes(chunk)
-            written.append(part)
-    tmp.unlink()
-    return written
-
-
-def ensure_sqlite_materialized(db_path: Path = DB_PATH) -> bool:
-    """Materialize Git LFS sqlite when the working tree only has a pointer.
-
-    When Git LFS cannot publish a newer store, ``full.sqlite.gz.part-*`` is the
-    source of truth if it inflates to a larger database than the LFS object.
-    """
-    if not sqlite_ready(db_path) and (
-        sqlite_is_lfs_pointer(db_path) or not db_path.exists()
+    content = content_digest(db_path)
+    side = _read_sidecar(db_path)
+    legacy = _legacy_gz(db_path)
+    if (
+        _archive_parts(db_path)
+        and not legacy.exists()
+        and side.get("content") == content
+        and side.get("archive") == _archive_digest(db_path)
     ):
-        try:
-            subprocess.check_call(
-                [
-                    "git",
-                    "lfs",
-                    "pull",
-                    "--include=pocketcasts-history/transcripts/full.sqlite",
-                ],
-                cwd=str(REPO),
-            )
-        except (OSError, subprocess.CalledProcessError) as exc:
-            print(f"git lfs pull failed ({exc})")
-    gz_path = db_path.with_suffix(db_path.suffix + ".gz")
-    candidates = []
-    parts = _archive_parts(db_path)
-    if parts:
-        candidates.append(parts)
-    if gz_path.exists() and gz_path.stat().st_size >= 1024:
-        candidates.append([gz_path])
-    tmp_path = db_path.with_suffix(db_path.suffix + ".tmp")
-    for archive in candidates:
-        current = db_path.stat().st_size if sqlite_ready(db_path) else 0
-        try:
-            _inflate_archive(archive, tmp_path)
-            if tmp_path.stat().st_size > current:
-                tmp_path.replace(db_path)
-        except (OSError, EOFError) as exc:
-            print(f"sqlite gzip restore failed ({exc})")
-        finally:
-            tmp_path.unlink(missing_ok=True)
-    return sqlite_ready(db_path)
+        return _archive_parts(db_path)
+
+    tmp = db_path.with_name(db_path.name + ".gz.tmp")
+    pieces: list[Path] = []
+    try:
+        with db_path.open("rb") as src, tmp.open("wb") as raw:
+            with gzip.GzipFile(filename="", mode="wb", fileobj=raw, compresslevel=6, mtime=0) as dst:
+                shutil.copyfileobj(src, dst, 1024 * 1024)
+        with tmp.open("rb") as src:
+            while True:
+                block = src.read(ARCHIVE_PART_BYTES)
+                if not block:
+                    break
+                piece = db_path.with_name(f"{db_path.name}.gz.part-{len(pieces):02d}.tmp")
+                piece.write_bytes(block)
+                pieces.append(piece)
+        for old in _archive_parts(db_path):
+            old.unlink()
+        for piece in pieces:
+            piece.replace(piece.with_suffix(""))
+        legacy.unlink(missing_ok=True)
+    finally:
+        tmp.unlink(missing_ok=True)
+        for piece in pieces:
+            piece.unlink(missing_ok=True)
+    _write_sidecar(db_path, content)
+    total = sum(p.stat().st_size for p in _archive_parts(db_path))
+    print(f"saved transcript store ({len(pieces)} archive parts, {total} bytes)", flush=True)
+    return _archive_parts(db_path)
 
 
 def _norm(s: str | None) -> str:
@@ -588,3 +683,17 @@ def write_slim_notes(
         json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     return meta
+
+
+if __name__ == "__main__":
+    import sys
+
+    cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    if cmd == "load":
+        raise SystemExit(0 if ensure_sqlite_materialized() else 1)
+    if cmd == "save":
+        if not ensure_sqlite_materialized():
+            raise SystemExit(1)
+        persist_sqlite_archive()
+        raise SystemExit(0)
+    raise SystemExit("usage: transcript_store.py load|save")

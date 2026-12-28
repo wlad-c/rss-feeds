@@ -1099,7 +1099,12 @@ def main() -> None:
 
     scrub = load_scrub_patterns()
     tx_map: dict[tuple[str, str], str] = {}
-    if DB_PATH.exists() and DB_PATH.stat().st_size > 1000:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from transcript_store import content_digest, ensure_sqlite_materialized
+
+    transcript_digest = ""
+    if ensure_sqlite_materialized(DB_PATH):
+        transcript_digest = content_digest(DB_PATH)
         conn = sqlite3.connect(DB_PATH)
         try:
             tx_map = load_transcript_map(conn)
@@ -1262,6 +1267,7 @@ def main() -> None:
             "episodeDigest": digest,
             "indexedEpisodeDigest": digest,
             "needsFullRebuild": False,
+            "transcriptDigest": transcript_digest,
             "episodesWithText": with_text,
             "termCount": len(terms_out),
             "minDf": args.min_df,

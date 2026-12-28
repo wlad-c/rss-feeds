@@ -36,14 +36,6 @@ DB_PATH = TRANSCRIPTS / "full.sqlite"
 STAMP_PATH = TABLES / "theme-refresh-stamp.json"
 SCRIPTS = ROOT / "scripts"
 
-ADOPT_FILES = [
-    "pocketcasts-history/transcripts/full.sqlite",
-    "pocketcasts-history/transcripts/coverage.json",
-    "pocketcasts-history/tables/notes.json",
-    "pocketcasts-history/tables/notes-meta.json",
-]
-
-
 def fingerprint(db_path: Path = DB_PATH) -> dict:
     if not db_path.exists():
         return {"missing": True}
@@ -128,25 +120,42 @@ def remote_branch_exists(branch: str) -> bool:
 
 
 def adopt_remote_store(branch: str) -> bool:
-    """Copy transcript store (+ notes) from origin/<branch> when richer than local."""
+    """Merge transcripts from origin/<branch> into the local store."""
     if not remote_branch_exists(branch):
         print(f"adopt: origin/{branch} not found — skip", flush=True)
         return False
+    from transcript_store import (
+        connect,
+        ensure_sqlite_materialized,
+        upsert_full,
+    )
+
     ref = f"origin/{branch}"
     tmp = REPO / ".theme-refresh-tmp"
     tmp.mkdir(exist_ok=True)
+    for old in tmp.iterdir():
+        old.unlink()
+    listing = subprocess.run(
+        ["git", "ls-tree", "--name-only", ref, "pocketcasts-history/transcripts/"],
+        cwd=str(REPO), capture_output=True, text=True,
+    ).stdout.split()
+    names = [
+        rel for rel in listing
+        if Path(rel).name == "full.sqlite.gz" or Path(rel).name.startswith("full.sqlite.gz.")
+    ]
+    if not names:
+        print("adopt: remote has no transcript archive — skip", flush=True)
+        return False
+    for rel in names:
+        (tmp / Path(rel).name).write_bytes(
+            subprocess.check_output(["git", "show", f"{ref}:{rel}"], cwd=str(REPO))
+        )
     remote_db = tmp / "full.sqlite"
-    try:
-        with remote_db.open("wb") as out:
-            subprocess.check_call(
-                ["git", "show", f"{ref}:pocketcasts-history/transcripts/full.sqlite"],
-                cwd=str(REPO),
-                stdout=out,
-            )
-    except subprocess.CalledProcessError as exc:
-        print(f"adopt: cannot read remote sqlite ({exc})", flush=True)
+    if not ensure_sqlite_materialized(remote_db):
+        print("adopt: cannot read remote sqlite — skip", flush=True)
         return False
 
+    ensure_sqlite_materialized(DB_PATH)
     local_fp = fingerprint(DB_PATH)
     remote_fp = fingerprint(remote_db)
     print(
@@ -155,42 +164,71 @@ def adopt_remote_store(branch: str) -> bool:
         f"{remote_fp.get('youtubeChars')} digest={remote_fp.get('digest')}",
         flush=True,
     )
-    remote_better = (
-        remote_fp.get("transcriptishChars", 0) > local_fp.get("transcriptishChars", 0)
-        or (
-            remote_fp.get("transcriptishChars", 0)
-            == local_fp.get("transcriptishChars", 0)
-            and remote_fp.get("digest") != local_fp.get("digest")
-            and (remote_fp.get("maxUpdatedAt") or "")
-            > (local_fp.get("maxUpdatedAt") or "")
-        )
-    )
-    if not remote_better:
+    if remote_fp.get("transcriptishChars", 0) <= local_fp.get("transcriptishChars", 0):
         print("adopt: remote not richer — keep local store", flush=True)
         return False
 
-    for rel in ADOPT_FILES:
-        dest = REPO / rel
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        try:
-            data = subprocess.check_output(
-                ["git", "show", f"{ref}:{rel}"], cwd=str(REPO)
-            )
-        except subprocess.CalledProcessError:
-            print(f"adopt: skip missing {rel}", flush=True)
-            continue
-        dest.write_bytes(data)
-        print(f"adopt: wrote {rel} ({len(data)} bytes)", flush=True)
-    return True
+    episodes = json.loads((TABLES / "episodes.json").read_text(encoding="utf-8"))
+    index: dict[tuple[str, str], int] = {}
+    for i, ep in enumerate(episodes):
+        index.setdefault(((ep.get("p") or "").strip().lower(), (ep.get("e") or "").strip().lower()), i)
+    src_conn = sqlite3.connect(remote_db)
+    dst = connect(DB_PATH)
+    merged = 0
+    try:
+        have = {
+            ((p or "").strip().lower(), (e or "").strip().lower()): (i, int(c or 0))
+            for i, p, e, c in dst.execute("SELECT episode_idx, podcast, episode, chars FROM transcripts")
+        }
+        for p, e, src, url, chars, text in src_conn.execute(
+            "SELECT podcast, episode, src, url, chars, text FROM transcripts"
+        ):
+            key = ((p or "").strip().lower(), (e or "").strip().lower())
+            if key not in index:
+                continue
+            cur = have.get(key)
+            if cur and cur[1] >= int(chars or 0):
+                continue
+            idx = cur[0] if cur else index[key]
+            ep = episodes[idx]
+            merged += int(upsert_full(dst, idx, text, src=src, podcast=ep.get("p"), episode=ep.get("e"), url=url))
+        dst.commit()
+    finally:
+        src_conn.close()
+        dst.close()
+    print(f"adopt: merged {merged} transcripts", flush=True)
+    return merged > 0
 
 
-def rebuild() -> None:
-    run([sys.executable, str(SCRIPTS / "rebuild_theme_hierarchy.py")])
-    run([sys.executable, str(SCRIPTS / "build_word_cloud.py")])
+def word_cloud_stale() -> bool:
+    from transcript_store import content_digest
+
+    path = TABLES / "word-cloud.json"
+    if not path.exists():
+        return True
+    meta = json.loads(path.read_text(encoding="utf-8")).get("meta") or {}
+    from episode_index_align import episode_digest
+
+    episodes = json.loads((TABLES / "episodes.json").read_text(encoding="utf-8"))
+    return (
+        bool(meta.get("needsFullRebuild"))
+        or meta.get("indexedEpisodeDigest") != episode_digest(episodes)
+        or meta.get("transcriptDigest") != content_digest(DB_PATH)
+    )
+
+
+def publish_tables() -> None:
     run([sys.executable, str(SCRIPTS / "sync_docs_tables.py")], cwd=REPO)
     standalone = ROOT / "build-standalone.py"
     if standalone.exists():
         run([sys.executable, str(standalone)])
+
+
+def rebuild() -> None:
+    run([sys.executable, str(SCRIPTS / "rebuild_theme_hierarchy.py")])
+    if word_cloud_stale():
+        run([sys.executable, str(SCRIPTS / "build_word_cloud.py")])
+    publish_tables()
 
 
 def main() -> int:
@@ -217,33 +255,33 @@ def main() -> int:
     )
     args = ap.parse_args()
 
-    adopted = False
-    if args.adopt_remote_branch:
-        adopted = adopt_remote_store(args.adopt_remote_branch.strip())
-
     sys.path.insert(0, str(SCRIPTS))
     from episode_index_align import alignment_errors, episode_digest
-    from transcript_store import ensure_sqlite_materialized
+    from followed_shows import discover_followed_shows, write_followed_registry
+    from publish_followed_transcripts import export_followed, import_folder_transcripts
+    from transcript_store import connect, ensure_sqlite_materialized, repair_episode_indices, persist_sqlite_archive
 
-    ensure_sqlite_materialized()
+    if not ensure_sqlite_materialized():
+        print("transcript store missing", flush=True)
+        return 1
+
+    adopted = False
+    if args.adopt_remote_branch and not args.dry_run:
+        adopted = adopt_remote_store(args.adopt_remote_branch.strip())
+
     episodes = json.loads((TABLES / "episodes.json").read_text(encoding="utf-8"))
+    followed = discover_followed_shows()
+    imported = 0
     if not args.dry_run:
-        from transcript_store import connect, repair_episode_indices
-
         conn = connect()
         try:
             repair_episode_indices(conn, episodes)
         finally:
             conn.close()
-        if not args.skip_export:
-            from followed_shows import discover_followed_shows
-            from publish_followed_transcripts import import_folder_transcripts
-            from transcript_store import persist_sqlite_archive
+        # Folder-only transcripts must reach the store before stats are built.
+        imported = import_folder_transcripts(followed) if followed else 0
+        print(f"imported_from_folders={imported}", flush=True)
 
-            imported = import_folder_transcripts(discover_followed_shows())
-            if imported:
-                print(f"imported_from_folders={imported}", flush=True)
-                persist_sqlite_archive()
     fp = fingerprint()
     episode_fp = {
         "episodeCount": len(episodes),
@@ -262,6 +300,7 @@ def main() -> int:
         and int(stamp.get("episodeCount") or 0) == episode_fp["episodeCount"]
     )
     same = same_store and same_episodes and not theme_errors
+    cloud_stale = word_cloud_stale()
     print(
         json.dumps(
             {
@@ -271,6 +310,7 @@ def main() -> int:
                 "stampEpisodeDigest": (stamp or {}).get("episodeDigest"),
                 "themeAlignmentErrors": theme_errors,
                 "same": same,
+                "wordCloudStale": cloud_stale,
                 "adopted": adopted,
             },
             indent=2,
@@ -278,7 +318,16 @@ def main() -> int:
     )
 
     if same and not args.force and not adopted:
-        print("unchanged — themes already match transcript store and episodes.json", flush=True)
+        if not cloud_stale:
+            print("unchanged — themes already match transcript store and episodes.json", flush=True)
+            return 0
+        if args.dry_run:
+            print("dry-run — would rebuild word cloud", flush=True)
+            return 0
+        run([sys.executable, str(SCRIPTS / "build_word_cloud.py")])
+        publish_tables()
+        persist_sqlite_archive()
+        print("refreshed word cloud", flush=True)
         return 0
 
     if args.dry_run:
@@ -295,20 +344,14 @@ def main() -> int:
         reason = "store-changed"
     rebuild()
     # Keep public show folders aligned with the store the stats just used.
-    try:
-        from followed_shows import discover_followed_shows
-        from publish_followed_transcripts import export_followed
-
-        followed = [] if args.skip_export else discover_followed_shows()
-        if followed:
-            export_followed(followed)
-    except Exception as exc:  # noqa: BLE001
-        print(f"followed-show export skipped: {exc}", flush=True)
-    stamp_fp = fingerprint()
+    if followed and not args.skip_export:
+        export_followed(followed)
+        write_followed_registry(followed)
+    persist_sqlite_archive()
     episodes = json.loads((TABLES / "episodes.json").read_text(encoding="utf-8"))
     write_stamp(
         {
-            **stamp_fp,
+            **fingerprint(),
             "episodeCount": len(episodes),
             "episodeDigest": episode_digest(episodes),
         },
