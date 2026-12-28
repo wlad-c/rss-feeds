@@ -417,16 +417,16 @@ def repair_episode_indices(
     Orphan rows (no matching episode) are deleted so stale idx cannot poison tagging.
     """
     # O(1) lookup — nested scan was ~minutes on 8k×22k rows and invited drift bugs.
-    by_key: dict[tuple[str, str], int] = {}
+    by_key: dict[tuple[str, str], list[int]] = {}
     for i, ep in enumerate(episodes):
         key = (_norm(ep.get("p")), _norm(ep.get("e")))
-        if key[0] and key[1] and key not in by_key:
-            by_key[key] = i
+        if key[0] and key[1]:
+            by_key.setdefault(key, []).append(i)
 
     rows = list(
         conn.execute(
             "SELECT episode_idx, podcast, episode, src, url, chars, text, updated_at "
-            "FROM transcripts"
+            "FROM transcripts ORDER BY episode_idx"
         )
     )
     target: dict[int, tuple] = {}
@@ -435,7 +435,11 @@ def repair_episode_indices(
     for row in rows:
         _idx, podcast, episode, src, url, chars, text, updated_at = row
         key = (_norm(podcast), _norm(episode))
-        match_i = by_key.get(key) if key[0] and key[1] else None
+        slots = by_key.get(key) if key[0] and key[1] else None
+        match_i = None
+        if slots:
+            # Repeated listens of one title keep their own rows in order.
+            match_i = next((s for s in slots if s not in target), slots[0])
         if match_i is None:
             orphans += 1
             continue
