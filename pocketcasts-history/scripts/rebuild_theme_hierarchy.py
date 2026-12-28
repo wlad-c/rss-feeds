@@ -1296,6 +1296,15 @@ def record_evidence(
 
 _TAG_JOB: dict = {}
 
+# In Portuguese "eu" means "I", so it must not count as the European Union.
+_PT_PRONOUN_EU = re.compile(r"\beu\b", re.I)
+
+
+def drop_portuguese_pronoun(show: str, text: str) -> str:
+    if show_key(show) == "o assunto":
+        return _PT_PRONOUN_EU.sub(" ", text)
+    return text
+
 
 def _tag_one(i: int) -> tuple[str, list[str], dict[str, float]]:
     ep = _TAG_JOB["episodes"][i]
@@ -1326,6 +1335,8 @@ def _tag_one(i: int) -> tuple[str, list[str], dict[str, float]]:
         ep_e=title,
         title_only=title,
     )
+    title_show = drop_portuguese_pronoun(show, title_show)
+    primary = drop_portuguese_pronoun(show, primary)
     # Title/show still gate local themes, and a long transcript can also
     # establish a place when that place is discussed at length.
     geo_hit = {}

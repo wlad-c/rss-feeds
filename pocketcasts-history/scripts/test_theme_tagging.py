@@ -5,7 +5,13 @@ from __future__ import annotations
 
 import unittest
 
-from rebuild_theme_hierarchy import GEO_RE, matches, primary_evidence, tag_episode
+from rebuild_theme_hierarchy import (
+    GEO_RE,
+    drop_portuguese_pronoun,
+    matches,
+    primary_evidence,
+    tag_episode,
+)
 
 
 def geo_for(title: str, show: str) -> dict[str, bool]:
@@ -14,6 +20,13 @@ def geo_for(title: str, show: str) -> dict[str, bool]:
 
 
 class ThemeTaggingTests(unittest.TestCase):
+    def test_o_assunto_pronoun_is_not_europe(self) -> None:
+        text = drop_portuguese_pronoun("O Assunto", "Eu acho que eu vou. " * 300)
+        self.assertFalse(matches(GEO_RE["eu"], text, long_text=True))
+        europe = drop_portuguese_pronoun("O Assunto", "A Europa e a França. " * 300)
+        self.assertTrue(matches(GEO_RE["eu"], europe, long_text=True))
+        self.assertEqual(drop_portuguese_pronoun("The Daily", "The EU"), "The EU")
+
     def test_title_fallback_ignores_show_name_tokens(self) -> None:
         text, src, _long = primary_evidence(
             0,
