@@ -8,15 +8,15 @@
     "childCount": 0,
     "themeCount": 113,
     "evidenceSourceCounts": {
-      "title": 8095,
-      "show-notes": 4790,
-      "transcript": 1866,
-      "stt": 4791,
-      "youtube": 3199
+      "title": 8092,
+      "show-notes": 4781,
+      "stt": 4965,
+      "youtube": 3198,
+      "transcript": 1705
     },
-    "episodesWithTranscriptEvidence": 9856,
-    "episodesWithNotesEvidence": 4790,
-    "episodesWithTitleOnlyEvidence": 8095,
+    "episodesWithTranscriptEvidence": 9868,
+    "episodesWithNotesEvidence": 4781,
+    "episodesWithTitleOnlyEvidence": 8092,
     "method": "flat-transcript-first-time-shares",
     "note": "Flat themes. Hours are within-episode time shares. Evidence: transcript → notes → title/show. Geo + actors from title/show; show priors baseline known coverage. Scrubs production/platform boilerplate; theme min_hits apply to short and long text; hard-news entertainment needs title cue or substance body terms (not bare leftover music/soundbites)."
   },
@@ -28,7 +28,7 @@
       "kind": "local",
       "facet": "local",
       "count": 8341,
-      "hours": 1194.84,
+      "hours": 1194.7,
       "byYear": {
         "2019": 558,
         "2020": 778,
@@ -41,8 +41,8 @@
       },
       "evidence": {
         "title": 2826,
-        "notes": 252,
-        "transcript": 5263
+        "notes": 250,
+        "transcript": 5265
       },
       "samples": [
         {
@@ -253,7 +253,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 5105,
-      "hours": 336.24,
+      "hours": 335.85,
       "byYear": {
         "2019": 128,
         "2020": 319,
@@ -261,13 +261,13 @@
         "2022": 476,
         "2023": 809,
         "2024": 882,
-        "2025": 1053,
-        "2026": 1105
+        "2025": 1054,
+        "2026": 1104
       },
       "evidence": {
         "title": 337,
-        "notes": 906,
-        "transcript": 3862
+        "notes": 901,
+        "transcript": 3867
       },
       "samples": [
         {
@@ -327,8 +327,8 @@
       "blurb": "Military conflict and defence.",
       "kind": "domain",
       "facet": "domain",
-      "count": 4852,
-      "hours": 316.92,
+      "count": 4853,
+      "hours": 316.98,
       "byYear": {
         "2019": 90,
         "2020": 126,
@@ -336,13 +336,13 @@
         "2022": 535,
         "2023": 792,
         "2024": 830,
-        "2025": 1085,
+        "2025": 1086,
         "2026": 1184
       },
       "evidence": {
         "title": 207,
         "notes": 645,
-        "transcript": 4000
+        "transcript": 4001
       },
       "samples": [
         {
@@ -478,7 +478,7 @@
       "kind": "local",
       "facet": "local",
       "count": 3958,
-      "hours": 299.64,
+      "hours": 299.48,
       "byYear": {
         "2019": 82,
         "2020": 179,
@@ -491,8 +491,8 @@
       },
       "evidence": {
         "title": 481,
-        "notes": 232,
-        "transcript": 3245
+        "notes": 230,
+        "transcript": 3247
       },
       "samples": [
         {
@@ -627,8 +627,8 @@
       "blurb": "European governments and EU institutions.",
       "kind": "local",
       "facet": "local",
-      "count": 2389,
-      "hours": 217.74,
+      "count": 2391,
+      "hours": 217.84,
       "byYear": {
         "2019": 75,
         "2020": 118,
@@ -636,13 +636,13 @@
         "2022": 271,
         "2023": 303,
         "2024": 377,
-        "2025": 542,
+        "2025": 544,
         "2026": 554
       },
       "evidence": {
         "title": 14,
         "notes": 53,
-        "transcript": 2322
+        "transcript": 2324
       },
       "samples": [
         {
@@ -777,8 +777,8 @@
       "blurb": "US military and Pentagon.",
       "kind": "local",
       "facet": "local",
-      "count": 3462,
-      "hours": 170.13,
+      "count": 3463,
+      "hours": 170.19,
       "byYear": {
         "2019": 72,
         "2020": 53,
@@ -786,13 +786,13 @@
         "2022": 296,
         "2023": 500,
         "2024": 581,
-        "2025": 896,
+        "2025": 897,
         "2026": 970
       },
       "evidence": {
         "title": 72,
         "notes": 62,
-        "transcript": 3328
+        "transcript": 3329
       },
       "samples": [
         {
@@ -842,6 +842,81 @@
           "e": "AfD chega ao poder - BP 1195",
           "p": "Petit Journal",
           "d": "2026-12-09"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "ideas-society",
+      "name": "Ideas & society",
+      "blurb": "Ideas, society, and everyday life.",
+      "kind": "domain",
+      "facet": "domain",
+      "count": 2395,
+      "hours": 169.93,
+      "byYear": {
+        "2019": 25,
+        "2020": 66,
+        "2021": 109,
+        "2022": 192,
+        "2023": 318,
+        "2024": 342,
+        "2025": 672,
+        "2026": 671
+      },
+      "evidence": {
+        "title": 98,
+        "notes": 159,
+        "transcript": 2138
+      },
+      "samples": [
+        {
+          "i": 13,
+          "e": "Transaction or Transformation? Inside the Russia-North Korea Relationship",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-26"
+        },
+        {
+          "i": 45,
+          "e": "A Philosophy of Attention That Is Changing How I Live",
+          "p": "The Ezra Klein Show",
+          "d": "2026-12-22"
+        },
+        {
+          "i": 52,
+          "e": "Highs and Lows of 2026",
+          "p": "Beyond the Ballot Box",
+          "d": "2026-12-22"
+        },
+        {
+          "i": 56,
+          "e": "What Would You Prioritise If You Were a Dictator in Malaysia?",
+          "p": "Beyond the Ballot Box",
+          "d": "2026-12-22"
+        },
+        {
+          "i": 71,
+          "e": "Does Malaysia Need Socialism?",
+          "p": "Beyond the Ballot Box",
+          "d": "2026-12-20"
+        },
+        {
+          "i": 72,
+          "e": "Can Technology Save Us, or Do We Need Degrowth?",
+          "p": "Beyond the Ballot Box",
+          "d": "2026-12-20"
+        },
+        {
+          "i": 74,
+          "e": "Wealth Inequality: Why Should We Be Concerned?",
+          "p": "Beyond the Ballot Box",
+          "d": "2026-12-20"
+        },
+        {
+          "i": 75,
+          "e": "The Cost of Resistance: Women Fighting Indonesia's Nickel Industry",
+          "p": "Beyond the Ballot Box",
+          "d": "2026-12-20"
         }
       ],
       "children": []
@@ -997,88 +1072,13 @@
       "children": []
     },
     {
-      "id": "ideas-society",
-      "name": "Ideas & society",
-      "blurb": "Ideas, society, and everyday life.",
-      "kind": "domain",
-      "facet": "domain",
-      "count": 2388,
-      "hours": 169.44,
-      "byYear": {
-        "2019": 25,
-        "2020": 66,
-        "2021": 109,
-        "2022": 192,
-        "2023": 318,
-        "2024": 342,
-        "2025": 665,
-        "2026": 671
-      },
-      "evidence": {
-        "title": 98,
-        "notes": 159,
-        "transcript": 2131
-      },
-      "samples": [
-        {
-          "i": 13,
-          "e": "Transaction or Transformation? Inside the Russia-North Korea Relationship",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-26"
-        },
-        {
-          "i": 45,
-          "e": "A Philosophy of Attention That Is Changing How I Live",
-          "p": "The Ezra Klein Show",
-          "d": "2026-12-22"
-        },
-        {
-          "i": 52,
-          "e": "Highs and Lows of 2026",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-22"
-        },
-        {
-          "i": 56,
-          "e": "What Would You Prioritise If You Were a Dictator in Malaysia?",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-22"
-        },
-        {
-          "i": 71,
-          "e": "Does Malaysia Need Socialism?",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-20"
-        },
-        {
-          "i": 72,
-          "e": "Can Technology Save Us, or Do We Need Degrowth?",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-20"
-        },
-        {
-          "i": 74,
-          "e": "Wealth Inequality: Why Should We Be Concerned?",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-20"
-        },
-        {
-          "i": 75,
-          "e": "The Cost of Resistance: Women Fighting Indonesia's Nickel Industry",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-20"
-        }
-      ],
-      "children": []
-    },
-    {
       "id": "pandemics-vaccines",
       "name": "Pandemics & vaccines",
       "blurb": "Pandemics and vaccines.",
       "kind": "domain",
       "facet": "domain",
       "count": 1591,
-      "hours": 155.38,
+      "hours": 155.23,
       "byYear": {
         "2019": 3,
         "2020": 503,
@@ -1091,8 +1091,8 @@
       },
       "evidence": {
         "title": 417,
-        "notes": 672,
-        "transcript": 502
+        "notes": 671,
+        "transcript": 503
       },
       "samples": [
         {
@@ -1227,8 +1227,8 @@
       "blurb": "Schools and universities.",
       "kind": "domain",
       "facet": "domain",
-      "count": 1362,
-      "hours": 145.95,
+      "count": 1367,
+      "hours": 146.28,
       "byYear": {
         "2019": 24,
         "2020": 165,
@@ -1236,13 +1236,13 @@
         "2022": 127,
         "2023": 207,
         "2024": 226,
-        "2025": 303,
+        "2025": 308,
         "2026": 186
       },
       "evidence": {
         "title": 61,
         "notes": 552,
-        "transcript": 749
+        "transcript": 754
       },
       "samples": [
         {
@@ -1377,8 +1377,8 @@
       "blurb": "Chinese state and CCP politics.",
       "kind": "local",
       "facet": "local",
-      "count": 2055,
-      "hours": 143.74,
+      "count": 2062,
+      "hours": 144.12,
       "byYear": {
         "2019": 54,
         "2020": 99,
@@ -1386,13 +1386,13 @@
         "2022": 217,
         "2023": 344,
         "2024": 310,
-        "2025": 514,
+        "2025": 521,
         "2026": 379
       },
       "evidence": {
         "title": 10,
         "notes": 106,
-        "transcript": 1939
+        "transcript": 1946
       },
       "samples": [
         {
@@ -1452,8 +1452,8 @@
       "blurb": "Japan/Korea security and North Korea.",
       "kind": "local",
       "facet": "local",
-      "count": 761,
-      "hours": 139.73,
+      "count": 763,
+      "hours": 139.94,
       "byYear": {
         "2019": 31,
         "2020": 48,
@@ -1461,13 +1461,13 @@
         "2022": 90,
         "2023": 103,
         "2024": 123,
-        "2025": 158,
+        "2025": 160,
         "2026": 165
       },
       "evidence": {
         "title": 3,
         "notes": 26,
-        "transcript": 732
+        "transcript": 734
       },
       "samples": [
         {
@@ -1527,8 +1527,8 @@
       "blurb": "Crime and policing.",
       "kind": "domain",
       "facet": "domain",
-      "count": 2019,
-      "hours": 136.99,
+      "count": 2021,
+      "hours": 137.01,
       "byYear": {
         "2019": 56,
         "2020": 74,
@@ -1536,13 +1536,13 @@
         "2022": 151,
         "2023": 365,
         "2024": 431,
-        "2025": 455,
+        "2025": 457,
         "2026": 408
       },
       "evidence": {
         "title": 306,
-        "notes": 254,
-        "transcript": 1459
+        "notes": 253,
+        "transcript": 1462
       },
       "samples": [
         {
@@ -1602,8 +1602,8 @@
       "blurb": "Climate policy and energy.",
       "kind": "domain",
       "facet": "domain",
-      "count": 1912,
-      "hours": 131.06,
+      "count": 1914,
+      "hours": 131.23,
       "byYear": {
         "2019": 52,
         "2020": 93,
@@ -1611,13 +1611,13 @@
         "2022": 261,
         "2023": 295,
         "2024": 255,
-        "2025": 327,
+        "2025": 329,
         "2026": 478
       },
       "evidence": {
         "title": 128,
         "notes": 481,
-        "transcript": 1303
+        "transcript": 1305
       },
       "samples": [
         {
@@ -1677,8 +1677,8 @@
       "blurb": "US economy, Fed, markets.",
       "kind": "local",
       "facet": "local",
-      "count": 2754,
-      "hours": 129.98,
+      "count": 2753,
+      "hours": 130.01,
       "byYear": {
         "2019": 62,
         "2020": 109,
@@ -1687,12 +1687,12 @@
         "2023": 337,
         "2024": 447,
         "2025": 758,
-        "2026": 650
+        "2026": 649
       },
       "evidence": {
         "title": 49,
-        "notes": 53,
-        "transcript": 2652
+        "notes": 51,
+        "transcript": 2653
       },
       "samples": [
         {
@@ -1752,8 +1752,8 @@
       "blurb": "Social platforms and big tech.",
       "kind": "domain",
       "facet": "domain",
-      "count": 1747,
-      "hours": 120.63,
+      "count": 1748,
+      "hours": 120.75,
       "byYear": {
         "2019": 46,
         "2020": 90,
@@ -1761,13 +1761,13 @@
         "2022": 236,
         "2023": 273,
         "2024": 285,
-        "2025": 353,
-        "2026": 356
+        "2025": 355,
+        "2026": 355
       },
       "evidence": {
         "title": 78,
         "notes": 271,
-        "transcript": 1398
+        "transcript": 1399
       },
       "samples": [
         {
@@ -1827,8 +1827,8 @@
       "blurb": "Brazilian markets, inflation, fiscal policy.",
       "kind": "local",
       "facet": "local",
-      "count": 2010,
-      "hours": 114.05,
+      "count": 2009,
+      "hours": 114.03,
       "byYear": {
         "2019": 78,
         "2020": 178,
@@ -1837,12 +1837,12 @@
         "2023": 320,
         "2024": 306,
         "2025": 319,
-        "2026": 307
+        "2026": 306
       },
       "evidence": {
         "title": 180,
         "notes": 548,
-        "transcript": 1282
+        "transcript": 1281
       },
       "samples": [
         {
@@ -1902,8 +1902,8 @@
       "blurb": "Health and medicine.",
       "kind": "domain",
       "facet": "domain",
-      "count": 1377,
-      "hours": 103.37,
+      "count": 1378,
+      "hours": 103.54,
       "byYear": {
         "2019": 20,
         "2020": 107,
@@ -1911,13 +1911,13 @@
         "2022": 85,
         "2023": 260,
         "2024": 253,
-        "2025": 312,
+        "2025": 313,
         "2026": 228
       },
       "evidence": {
         "title": 110,
         "notes": 160,
-        "transcript": 1107
+        "transcript": 1108
       },
       "samples": [
         {
@@ -2197,81 +2197,6 @@
       "children": []
     },
     {
-      "id": "my-government",
-      "name": "Malaysian government",
-      "blurb": "Malaysian government and politics.",
-      "kind": "local",
-      "facet": "local",
-      "count": 572,
-      "hours": 88.83,
-      "byYear": {
-        "2019": 2,
-        "2020": 2,
-        "2021": 3,
-        "2022": 1,
-        "2023": 166,
-        "2024": 130,
-        "2025": 131,
-        "2026": 137
-      },
-      "evidence": {
-        "title": 15,
-        "notes": 63,
-        "transcript": 494
-      },
-      "samples": [
-        {
-          "i": 27,
-          "e": "Najib's Full Pardon Next? | Muhyiddin & Saddiq's CSA | EP 110",
-          "p": "Are We OK?",
-          "d": "2026-12-25"
-        },
-        {
-          "i": 34,
-          "e": "Budget 2027: Election Play? | Is Anwar a True Reformer? | Petrol Subsidy, Minimum Wage, GST | EP 109",
-          "p": "Are We OK?",
-          "d": "2026-12-24"
-        },
-        {
-          "i": 35,
-          "e": "Crash the Car, Pay USD300K? | Leona Chin's Macau GP Story | Why Racing Is So Expensive | EP 111",
-          "p": "Are We OK?",
-          "d": "2026-12-24"
-        },
-        {
-          "i": 36,
-          "e": "\"Banana Republic\" Policymaking? | Bo Borak Moto vs MITI's EV Rules | EP 108",
-          "p": "Are We OK?",
-          "d": "2026-12-23"
-        },
-        {
-          "i": 42,
-          "e": "\"Why I Quit DAP On Merdeka Day\" | Anthony Loke's \"Madu\" Remark, Explained | EP 102",
-          "p": "Are We OK?",
-          "d": "2026-12-23"
-        },
-        {
-          "i": 43,
-          "e": "Can Bukit Kayu Hitam Become Malaysia's Tech Hub? | Delapan | EP 106",
-          "p": "Are We OK?",
-          "d": "2026-12-23"
-        },
-        {
-          "i": 44,
-          "e": "Why DAP Vote to Stay in Cabinet | PH Losing Power? | GE16: Sooner or Later? EP 105",
-          "p": "Are We OK?",
-          "d": "2026-12-23"
-        },
-        {
-          "i": 52,
-          "e": "Highs and Lows of 2026",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-22"
-        }
-      ],
-      "children": []
-    },
-    {
       "id": "br-congress",
       "name": "Brazilian Congress",
       "blurb": "Brazilian Chamber, Senate, and amendments.",
@@ -2422,6 +2347,81 @@
       "children": []
     },
     {
+      "id": "my-government",
+      "name": "Malaysian government",
+      "blurb": "Malaysian government and politics.",
+      "kind": "local",
+      "facet": "local",
+      "count": 572,
+      "hours": 87.09,
+      "byYear": {
+        "2019": 2,
+        "2020": 2,
+        "2021": 3,
+        "2022": 1,
+        "2023": 166,
+        "2024": 130,
+        "2025": 131,
+        "2026": 137
+      },
+      "evidence": {
+        "title": 12,
+        "notes": 54,
+        "transcript": 506
+      },
+      "samples": [
+        {
+          "i": 27,
+          "e": "Najib's Full Pardon Next? | Muhyiddin & Saddiq's CSA | EP 110",
+          "p": "Are We OK?",
+          "d": "2026-12-25"
+        },
+        {
+          "i": 34,
+          "e": "Budget 2027: Election Play? | Is Anwar a True Reformer? | Petrol Subsidy, Minimum Wage, GST | EP 109",
+          "p": "Are We OK?",
+          "d": "2026-12-24"
+        },
+        {
+          "i": 35,
+          "e": "Crash the Car, Pay USD300K? | Leona Chin's Macau GP Story | Why Racing Is So Expensive | EP 111",
+          "p": "Are We OK?",
+          "d": "2026-12-24"
+        },
+        {
+          "i": 36,
+          "e": "\"Banana Republic\" Policymaking? | Bo Borak Moto vs MITI's EV Rules | EP 108",
+          "p": "Are We OK?",
+          "d": "2026-12-23"
+        },
+        {
+          "i": 42,
+          "e": "\"Why I Quit DAP On Merdeka Day\" | Anthony Loke's \"Madu\" Remark, Explained | EP 102",
+          "p": "Are We OK?",
+          "d": "2026-12-23"
+        },
+        {
+          "i": 43,
+          "e": "Can Bukit Kayu Hitam Become Malaysia's Tech Hub? | Delapan | EP 106",
+          "p": "Are We OK?",
+          "d": "2026-12-23"
+        },
+        {
+          "i": 44,
+          "e": "Why DAP Vote to Stay in Cabinet | PH Losing Power? | GE16: Sooner or Later? EP 105",
+          "p": "Are We OK?",
+          "d": "2026-12-23"
+        },
+        {
+          "i": 52,
+          "e": "Highs and Lows of 2026",
+          "p": "Beyond the Ballot Box",
+          "d": "2026-12-22"
+        }
+      ],
+      "children": []
+    },
+    {
       "id": "ukraine-war",
       "name": "Ukraine war",
       "blurb": "Russia’s war against Ukraine.",
@@ -2502,8 +2502,8 @@
       "blurb": "China–Taiwan cross-strait tensions.",
       "kind": "story",
       "facet": "story",
-      "count": 1530,
-      "hours": 83.92,
+      "count": 1531,
+      "hours": 83.95,
       "byYear": {
         "2019": 54,
         "2020": 50,
@@ -2511,13 +2511,13 @@
         "2022": 241,
         "2023": 243,
         "2024": 196,
-        "2025": 348,
+        "2025": 349,
         "2026": 318
       },
       "evidence": {
         "title": 35,
         "notes": 106,
-        "transcript": 1389
+        "transcript": 1390
       },
       "samples": [
         {
@@ -2877,8 +2877,8 @@
       "blurb": "History and memory.",
       "kind": "domain",
       "facet": "domain",
-      "count": 1086,
-      "hours": 69.61,
+      "count": 1087,
+      "hours": 69.64,
       "byYear": {
         "2019": 48,
         "2020": 62,
@@ -2886,13 +2886,13 @@
         "2022": 123,
         "2023": 150,
         "2024": 148,
-        "2025": 239,
+        "2025": 240,
         "2026": 241
       },
       "evidence": {
         "title": 44,
         "notes": 101,
-        "transcript": 941
+        "transcript": 942
       },
       "samples": [
         {
@@ -3177,8 +3177,8 @@
       "blurb": "Books and literature.",
       "kind": "domain",
       "facet": "domain",
-      "count": 555,
-      "hours": 62.82,
+      "count": 556,
+      "hours": 62.71,
       "byYear": {
         "2019": 19,
         "2020": 35,
@@ -3186,13 +3186,13 @@
         "2022": 46,
         "2023": 61,
         "2024": 70,
-        "2025": 144,
+        "2025": 145,
         "2026": 147
       },
       "evidence": {
         "title": 8,
-        "notes": 126,
-        "transcript": 421
+        "notes": 125,
+        "transcript": 423
       },
       "samples": [
         {
@@ -4077,8 +4077,8 @@
       "blurb": "Housing and cost of living.",
       "kind": "domain",
       "facet": "domain",
-      "count": 650,
-      "hours": 45.53,
+      "count": 651,
+      "hours": 45.66,
       "byYear": {
         "2019": 6,
         "2020": 11,
@@ -4086,13 +4086,13 @@
         "2022": 24,
         "2023": 127,
         "2024": 142,
-        "2025": 159,
+        "2025": 160,
         "2026": 162
       },
       "evidence": {
         "title": 39,
         "notes": 41,
-        "transcript": 570
+        "transcript": 571
       },
       "samples": [
         {
@@ -4152,8 +4152,8 @@
       "blurb": "Science and research.",
       "kind": "domain",
       "facet": "domain",
-      "count": 442,
-      "hours": 42.65,
+      "count": 443,
+      "hours": 42.6,
       "byYear": {
         "2019": 2,
         "2020": 56,
@@ -4161,13 +4161,13 @@
         "2022": 40,
         "2023": 63,
         "2024": 70,
-        "2025": 89,
+        "2025": 90,
         "2026": 87
       },
       "evidence": {
         "title": 7,
-        "notes": 178,
-        "transcript": 257
+        "notes": 177,
+        "transcript": 259
       },
       "samples": [
         {
@@ -4372,88 +4372,13 @@
       "children": []
     },
     {
-      "id": "us-congress",
-      "name": "US Congress",
-      "blurb": "US House, Senate, and Capitol Hill.",
-      "kind": "local",
-      "facet": "local",
-      "count": 684,
-      "hours": 34.09,
-      "byYear": {
-        "2019": 2,
-        "2020": 5,
-        "2021": 22,
-        "2022": 34,
-        "2023": 112,
-        "2024": 127,
-        "2025": 187,
-        "2026": 195
-      },
-      "evidence": {
-        "title": 49,
-        "notes": 22,
-        "transcript": 613
-      },
-      "samples": [
-        {
-          "i": 14,
-          "e": "Congress Wraps Up, Education Department Future, Presidential Primaries Lookahead",
-          "p": "Up First from NPR",
-          "d": "2026-12-26"
-        },
-        {
-          "i": 21,
-          "e": "Inside North Korea’s 9th Party Congress",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-26"
-        },
-        {
-          "i": 62,
-          "e": "Trump Lame-Duck President, Senate Wraps Up The Year, Violent Protests In Israel",
-          "p": "Up First from NPR",
-          "d": "2026-12-21"
-        },
-        {
-          "i": 94,
-          "e": "Defiance and Blame: The Commerce Secretary Goes Before Congress",
-          "p": "The Daily",
-          "d": "2026-12-18"
-        },
-        {
-          "i": 109,
-          "e": "Lutnick Testifies On Capitol Hill, Trump Vetoes Epstein Bill, SCOTUS E. Jean Carroll",
-          "p": "Up First from NPR",
-          "d": "2026-12-18"
-        },
-        {
-          "i": 149,
-          "e": "Trump's G20 At Doral, Congress' Unfinished Business, WH Hearing On Fed Governor Cook",
-          "p": "Up First from NPR",
-          "d": "2026-12-14"
-        },
-        {
-          "i": 166,
-          "e": "Congress Averts Shutdown, State Agencies Cyberattacks, Changes to Retirement Accounts",
-          "p": "Up First from NPR",
-          "d": "2026-12-12"
-        },
-        {
-          "i": 239,
-          "e": "SCOTUS AR-15 Bans, Sean Duffy On Capitol Hill, Nvidia CEO Public Hearing",
-          "p": "Up First from NPR",
-          "d": "2026-12-07"
-        }
-      ],
-      "children": []
-    },
-    {
       "id": "us-climate",
       "name": "US climate & energy",
       "blurb": "US climate and energy policy.",
       "kind": "local",
       "facet": "local",
-      "count": 938,
-      "hours": 33.99,
+      "count": 940,
+      "hours": 34.16,
       "byYear": {
         "2019": 24,
         "2020": 24,
@@ -4461,13 +4386,13 @@
         "2022": 138,
         "2023": 117,
         "2024": 98,
-        "2025": 146,
+        "2025": 148,
         "2026": 335
       },
       "evidence": {
         "title": 22,
         "notes": 32,
-        "transcript": 884
+        "transcript": 886
       },
       "samples": [
         {
@@ -4522,13 +4447,88 @@
       "children": []
     },
     {
+      "id": "us-congress",
+      "name": "US Congress",
+      "blurb": "US House, Senate, and Capitol Hill.",
+      "kind": "local",
+      "facet": "local",
+      "count": 685,
+      "hours": 34.11,
+      "byYear": {
+        "2019": 2,
+        "2020": 5,
+        "2021": 22,
+        "2022": 34,
+        "2023": 112,
+        "2024": 127,
+        "2025": 188,
+        "2026": 195
+      },
+      "evidence": {
+        "title": 49,
+        "notes": 22,
+        "transcript": 614
+      },
+      "samples": [
+        {
+          "i": 14,
+          "e": "Congress Wraps Up, Education Department Future, Presidential Primaries Lookahead",
+          "p": "Up First from NPR",
+          "d": "2026-12-26"
+        },
+        {
+          "i": 21,
+          "e": "Inside North Korea’s 9th Party Congress",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-26"
+        },
+        {
+          "i": 62,
+          "e": "Trump Lame-Duck President, Senate Wraps Up The Year, Violent Protests In Israel",
+          "p": "Up First from NPR",
+          "d": "2026-12-21"
+        },
+        {
+          "i": 94,
+          "e": "Defiance and Blame: The Commerce Secretary Goes Before Congress",
+          "p": "The Daily",
+          "d": "2026-12-18"
+        },
+        {
+          "i": 109,
+          "e": "Lutnick Testifies On Capitol Hill, Trump Vetoes Epstein Bill, SCOTUS E. Jean Carroll",
+          "p": "Up First from NPR",
+          "d": "2026-12-18"
+        },
+        {
+          "i": 149,
+          "e": "Trump's G20 At Doral, Congress' Unfinished Business, WH Hearing On Fed Governor Cook",
+          "p": "Up First from NPR",
+          "d": "2026-12-14"
+        },
+        {
+          "i": 166,
+          "e": "Congress Averts Shutdown, State Agencies Cyberattacks, Changes to Retirement Accounts",
+          "p": "Up First from NPR",
+          "d": "2026-12-12"
+        },
+        {
+          "i": 239,
+          "e": "SCOTUS AR-15 Bans, Sean Duffy On Capitol Hill, Nvidia CEO Public Hearing",
+          "p": "Up First from NPR",
+          "d": "2026-12-07"
+        }
+      ],
+      "children": []
+    },
+    {
       "id": "me-government",
       "name": "Middle East government",
       "blurb": "Middle East governments (ex Israel–Gaza).",
       "kind": "local",
       "facet": "local",
-      "count": 892,
-      "hours": 32.36,
+      "count": 893,
+      "hours": 32.37,
       "byYear": {
         "2019": 42,
         "2020": 38,
@@ -4536,13 +4536,13 @@
         "2022": 66,
         "2023": 124,
         "2024": 138,
-        "2025": 181,
+        "2025": 182,
         "2026": 258
       },
       "evidence": {
         "title": 2,
         "notes": 12,
-        "transcript": 878
+        "transcript": 879
       },
       "samples": [
         {
@@ -4752,8 +4752,8 @@
       "blurb": "Religion and belief.",
       "kind": "domain",
       "facet": "domain",
-      "count": 315,
-      "hours": 27.52,
+      "count": 317,
+      "hours": 27.7,
       "byYear": {
         "2019": 8,
         "2020": 16,
@@ -4761,13 +4761,13 @@
         "2022": 22,
         "2023": 46,
         "2024": 66,
-        "2025": 79,
+        "2025": 81,
         "2026": 65
       },
       "evidence": {
         "title": 13,
         "notes": 23,
-        "transcript": 279
+        "transcript": 281
       },
       "samples": [
         {
@@ -5277,8 +5277,8 @@
       "blurb": "Labor, wages, strikes, unions.",
       "kind": "domain",
       "facet": "domain",
-      "count": 440,
-      "hours": 24.2,
+      "count": 444,
+      "hours": 24.66,
       "byYear": {
         "2019": 14,
         "2020": 8,
@@ -5286,13 +5286,13 @@
         "2022": 28,
         "2023": 85,
         "2024": 104,
-        "2025": 75,
+        "2025": 79,
         "2026": 109
       },
       "evidence": {
         "title": 33,
         "notes": 33,
-        "transcript": 374
+        "transcript": 378
       },
       "samples": [
         {
@@ -5352,8 +5352,8 @@
       "blurb": "UK politics, Brexit, Westminster.",
       "kind": "local",
       "facet": "local",
-      "count": 364,
-      "hours": 24.1,
+      "count": 365,
+      "hours": 24.12,
       "byYear": {
         "2019": 27,
         "2020": 31,
@@ -5361,13 +5361,13 @@
         "2022": 26,
         "2023": 29,
         "2024": 48,
-        "2025": 82,
+        "2025": 83,
         "2026": 102
       },
       "evidence": {
         "title": 40,
         "notes": 35,
-        "transcript": 289
+        "transcript": 290
       },
       "samples": [
         {
@@ -5502,8 +5502,8 @@
       "blurb": "Space exploration and satellites.",
       "kind": "domain",
       "facet": "domain",
-      "count": 327,
-      "hours": 21.81,
+      "count": 328,
+      "hours": 21.85,
       "byYear": {
         "2019": 9,
         "2020": 12,
@@ -5511,13 +5511,13 @@
         "2022": 31,
         "2023": 44,
         "2024": 51,
-        "2025": 79,
+        "2025": 80,
         "2026": 87
       },
       "evidence": {
         "title": 12,
         "notes": 29,
-        "transcript": 286
+        "transcript": 287
       },
       "samples": [
         {
@@ -5577,8 +5577,8 @@
       "blurb": "Race and racism.",
       "kind": "frame",
       "facet": "frame",
-      "count": 263,
-      "hours": 21.58,
+      "count": 264,
+      "hours": 21.31,
       "byYear": {
         "2019": 9,
         "2020": 27,
@@ -5586,13 +5586,13 @@
         "2022": 32,
         "2023": 54,
         "2024": 49,
-        "2025": 39,
+        "2025": 40,
         "2026": 36
       },
       "evidence": {
         "title": 28,
-        "notes": 82,
-        "transcript": 153
+        "notes": 80,
+        "transcript": 156
       },
       "samples": [
         {
@@ -5652,8 +5652,8 @@
       "blurb": "South/North Korean politics and government.",
       "kind": "local",
       "facet": "local",
-      "count": 417,
-      "hours": 20.78,
+      "count": 418,
+      "hours": 20.81,
       "byYear": {
         "2019": 30,
         "2020": 35,
@@ -5661,13 +5661,13 @@
         "2022": 52,
         "2023": 62,
         "2024": 62,
-        "2025": 83,
+        "2025": 84,
         "2026": 69
       },
       "evidence": {
         "title": 1,
         "notes": 4,
-        "transcript": 412
+        "transcript": 413
       },
       "samples": [
         {
@@ -5727,8 +5727,8 @@
       "blurb": "Human rights and civil liberties.",
       "kind": "frame",
       "facet": "frame",
-      "count": 254,
-      "hours": 20.48,
+      "count": 255,
+      "hours": 20.53,
       "byYear": {
         "2019": 11,
         "2020": 16,
@@ -5736,13 +5736,13 @@
         "2022": 29,
         "2023": 39,
         "2024": 43,
-        "2025": 50,
+        "2025": 51,
         "2026": 36
       },
       "evidence": {
         "title": 10,
         "notes": 99,
-        "transcript": 145
+        "transcript": 146
       },
       "samples": [
         {
@@ -5878,7 +5878,7 @@
       "kind": "local",
       "facet": "local",
       "count": 154,
-      "hours": 19.03,
+      "hours": 18.67,
       "byYear": {
         "2019": 2,
         "2020": 2,
@@ -5891,8 +5891,8 @@
       },
       "evidence": {
         "title": 8,
-        "notes": 25,
-        "transcript": 121
+        "notes": 23,
+        "transcript": 123
       },
       "samples": [
         {
@@ -6327,8 +6327,8 @@
       "blurb": "Advertising, agencies, and brands.",
       "kind": "domain",
       "facet": "domain",
-      "count": 286,
-      "hours": 14.29,
+      "count": 287,
+      "hours": 14.3,
       "byYear": {
         "2019": 7,
         "2020": 20,
@@ -6337,12 +6337,12 @@
         "2023": 38,
         "2024": 52,
         "2025": 45,
-        "2026": 61
+        "2026": 62
       },
       "evidence": {
         "title": 23,
         "notes": 41,
-        "transcript": 222
+        "transcript": 223
       },
       "samples": [
         {
@@ -6402,8 +6402,8 @@
       "blurb": "Governments across Africa.",
       "kind": "local",
       "facet": "local",
-      "count": 436,
-      "hours": 14.11,
+      "count": 437,
+      "hours": 14.16,
       "byYear": {
         "2019": 26,
         "2020": 42,
@@ -6411,13 +6411,13 @@
         "2022": 42,
         "2023": 78,
         "2024": 65,
-        "2025": 82,
+        "2025": 83,
         "2026": 57
       },
       "evidence": {
         "title": 0,
         "notes": 3,
-        "transcript": 433
+        "transcript": 434
       },
       "samples": [
         {
@@ -6702,8 +6702,8 @@
       "blurb": "Indian government and BJP/Congress politics.",
       "kind": "local",
       "facet": "local",
-      "count": 209,
-      "hours": 12.18,
+      "count": 210,
+      "hours": 12.19,
       "byYear": {
         "2019": 1,
         "2020": 3,
@@ -6711,13 +6711,13 @@
         "2022": 14,
         "2023": 37,
         "2024": 48,
-        "2025": 51,
+        "2025": 52,
         "2026": 39
       },
       "evidence": {
         "title": 0,
         "notes": 23,
-        "transcript": 186
+        "transcript": 187
       },
       "samples": [
         {
@@ -6778,7 +6778,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 213,
-      "hours": 11.09,
+      "hours": 11.05,
       "byYear": {
         "2020": 5,
         "2021": 16,
@@ -6790,8 +6790,8 @@
       },
       "evidence": {
         "title": 30,
-        "notes": 22,
-        "transcript": 161
+        "notes": 21,
+        "transcript": 162
       },
       "samples": [
         {
@@ -6852,7 +6852,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 400,
-      "hours": 10.74,
+      "hours": 10.68,
       "byYear": {
         "2019": 21,
         "2020": 19,
@@ -6865,8 +6865,8 @@
       },
       "evidence": {
         "title": 21,
-        "notes": 26,
-        "transcript": 353
+        "notes": 25,
+        "transcript": 354
       },
       "samples": [
         {
@@ -7076,8 +7076,8 @@
       "blurb": "Indonesian government and politics.",
       "kind": "local",
       "facet": "local",
-      "count": 138,
-      "hours": 9.61,
+      "count": 139,
+      "hours": 9.64,
       "byYear": {
         "2019": 2,
         "2020": 2,
@@ -7085,13 +7085,13 @@
         "2022": 5,
         "2023": 15,
         "2024": 19,
-        "2025": 55,
+        "2025": 56,
         "2026": 32
       },
       "evidence": {
         "title": 3,
         "notes": 19,
-        "transcript": 116
+        "transcript": 117
       },
       "samples": [
         {
@@ -7744,20 +7744,20 @@
       "blurb": "Singapore government and politics.",
       "kind": "local",
       "facet": "local",
-      "count": 71,
-      "hours": 4.71,
+      "count": 72,
+      "hours": 4.75,
       "byYear": {
         "2021": 3,
         "2022": 2,
         "2023": 16,
         "2024": 13,
-        "2025": 16,
+        "2025": 17,
         "2026": 21
       },
       "evidence": {
         "title": 1,
         "notes": 1,
-        "transcript": 69
+        "transcript": 70
       },
       "samples": [
         {
@@ -7965,8 +7965,8 @@
       "blurb": "Elections in India.",
       "kind": "local",
       "facet": "local",
-      "count": 89,
-      "hours": 4.2,
+      "count": 90,
+      "hours": 4.21,
       "byYear": {
         "2019": 1,
         "2020": 2,
@@ -7974,13 +7974,13 @@
         "2022": 7,
         "2023": 11,
         "2024": 31,
-        "2025": 16,
+        "2025": 17,
         "2026": 15
       },
       "evidence": {
         "title": 1,
         "notes": 6,
-        "transcript": 82
+        "transcript": 83
       },
       "samples": [
         {
@@ -8478,7 +8478,7 @@
       "kind": "local",
       "facet": "local",
       "count": 8341,
-      "hours": 1194.84,
+      "hours": 1194.7,
       "byYear": {
         "2019": 558,
         "2020": 778,
@@ -8491,8 +8491,8 @@
       },
       "evidence": {
         "title": 2826,
-        "notes": 252,
-        "transcript": 5263
+        "notes": 250,
+        "transcript": 5265
       },
       "samples": [
         {
@@ -8700,7 +8700,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 5105,
-      "hours": 336.24,
+      "hours": 335.85,
       "byYear": {
         "2019": 128,
         "2020": 319,
@@ -8708,13 +8708,13 @@
         "2022": 476,
         "2023": 809,
         "2024": 882,
-        "2025": 1053,
-        "2026": 1105
+        "2025": 1054,
+        "2026": 1104
       },
       "evidence": {
         "title": 337,
-        "notes": 906,
-        "transcript": 3862
+        "notes": 901,
+        "transcript": 3867
       },
       "samples": [
         {
@@ -8773,8 +8773,8 @@
       "blurb": "Military conflict and defence.",
       "kind": "domain",
       "facet": "domain",
-      "count": 4852,
-      "hours": 316.92,
+      "count": 4853,
+      "hours": 316.98,
       "byYear": {
         "2019": 90,
         "2020": 126,
@@ -8782,13 +8782,13 @@
         "2022": 535,
         "2023": 792,
         "2024": 830,
-        "2025": 1085,
+        "2025": 1086,
         "2026": 1184
       },
       "evidence": {
         "title": 207,
         "notes": 645,
-        "transcript": 4000
+        "transcript": 4001
       },
       "samples": [
         {
@@ -8922,7 +8922,7 @@
       "kind": "local",
       "facet": "local",
       "count": 3958,
-      "hours": 299.64,
+      "hours": 299.48,
       "byYear": {
         "2019": 82,
         "2020": 179,
@@ -8935,8 +8935,8 @@
       },
       "evidence": {
         "title": 481,
-        "notes": 232,
-        "transcript": 3245
+        "notes": 230,
+        "transcript": 3247
       },
       "samples": [
         {
@@ -9069,8 +9069,8 @@
       "blurb": "European governments and EU institutions.",
       "kind": "local",
       "facet": "local",
-      "count": 2389,
-      "hours": 217.74,
+      "count": 2391,
+      "hours": 217.84,
       "byYear": {
         "2019": 75,
         "2020": 118,
@@ -9078,13 +9078,13 @@
         "2022": 271,
         "2023": 303,
         "2024": 377,
-        "2025": 542,
+        "2025": 544,
         "2026": 554
       },
       "evidence": {
         "title": 14,
         "notes": 53,
-        "transcript": 2322
+        "transcript": 2324
       },
       "samples": [
         {
@@ -9217,8 +9217,8 @@
       "blurb": "US military and Pentagon.",
       "kind": "local",
       "facet": "local",
-      "count": 3462,
-      "hours": 170.13,
+      "count": 3463,
+      "hours": 170.19,
       "byYear": {
         "2019": 72,
         "2020": 53,
@@ -9226,13 +9226,13 @@
         "2022": 296,
         "2023": 500,
         "2024": 581,
-        "2025": 896,
+        "2025": 897,
         "2026": 970
       },
       "evidence": {
         "title": 72,
         "notes": 62,
-        "transcript": 3328
+        "transcript": 3329
       },
       "samples": [
         {
@@ -9282,6 +9282,80 @@
           "e": "AfD chega ao poder - BP 1195",
           "p": "Petit Journal",
           "d": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "ideas-society",
+      "name": "Ideas & society",
+      "blurb": "Ideas, society, and everyday life.",
+      "kind": "domain",
+      "facet": "domain",
+      "count": 2395,
+      "hours": 169.93,
+      "byYear": {
+        "2019": 25,
+        "2020": 66,
+        "2021": 109,
+        "2022": 192,
+        "2023": 318,
+        "2024": 342,
+        "2025": 672,
+        "2026": 671
+      },
+      "evidence": {
+        "title": 98,
+        "notes": 159,
+        "transcript": 2138
+      },
+      "samples": [
+        {
+          "i": 13,
+          "e": "Transaction or Transformation? Inside the Russia-North Korea Relationship",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-26"
+        },
+        {
+          "i": 45,
+          "e": "A Philosophy of Attention That Is Changing How I Live",
+          "p": "The Ezra Klein Show",
+          "d": "2026-12-22"
+        },
+        {
+          "i": 52,
+          "e": "Highs and Lows of 2026",
+          "p": "Beyond the Ballot Box",
+          "d": "2026-12-22"
+        },
+        {
+          "i": 56,
+          "e": "What Would You Prioritise If You Were a Dictator in Malaysia?",
+          "p": "Beyond the Ballot Box",
+          "d": "2026-12-22"
+        },
+        {
+          "i": 71,
+          "e": "Does Malaysia Need Socialism?",
+          "p": "Beyond the Ballot Box",
+          "d": "2026-12-20"
+        },
+        {
+          "i": 72,
+          "e": "Can Technology Save Us, or Do We Need Degrowth?",
+          "p": "Beyond the Ballot Box",
+          "d": "2026-12-20"
+        },
+        {
+          "i": 74,
+          "e": "Wealth Inequality: Why Should We Be Concerned?",
+          "p": "Beyond the Ballot Box",
+          "d": "2026-12-20"
+        },
+        {
+          "i": 75,
+          "e": "The Cost of Resistance: Women Fighting Indonesia's Nickel Industry",
+          "p": "Beyond the Ballot Box",
+          "d": "2026-12-20"
         }
       ]
     },
@@ -9434,87 +9508,13 @@
       ]
     },
     {
-      "id": "ideas-society",
-      "name": "Ideas & society",
-      "blurb": "Ideas, society, and everyday life.",
-      "kind": "domain",
-      "facet": "domain",
-      "count": 2388,
-      "hours": 169.44,
-      "byYear": {
-        "2019": 25,
-        "2020": 66,
-        "2021": 109,
-        "2022": 192,
-        "2023": 318,
-        "2024": 342,
-        "2025": 665,
-        "2026": 671
-      },
-      "evidence": {
-        "title": 98,
-        "notes": 159,
-        "transcript": 2131
-      },
-      "samples": [
-        {
-          "i": 13,
-          "e": "Transaction or Transformation? Inside the Russia-North Korea Relationship",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-26"
-        },
-        {
-          "i": 45,
-          "e": "A Philosophy of Attention That Is Changing How I Live",
-          "p": "The Ezra Klein Show",
-          "d": "2026-12-22"
-        },
-        {
-          "i": 52,
-          "e": "Highs and Lows of 2026",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-22"
-        },
-        {
-          "i": 56,
-          "e": "What Would You Prioritise If You Were a Dictator in Malaysia?",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-22"
-        },
-        {
-          "i": 71,
-          "e": "Does Malaysia Need Socialism?",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-20"
-        },
-        {
-          "i": 72,
-          "e": "Can Technology Save Us, or Do We Need Degrowth?",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-20"
-        },
-        {
-          "i": 74,
-          "e": "Wealth Inequality: Why Should We Be Concerned?",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-20"
-        },
-        {
-          "i": 75,
-          "e": "The Cost of Resistance: Women Fighting Indonesia's Nickel Industry",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-20"
-        }
-      ]
-    },
-    {
       "id": "pandemics-vaccines",
       "name": "Pandemics & vaccines",
       "blurb": "Pandemics and vaccines.",
       "kind": "domain",
       "facet": "domain",
       "count": 1591,
-      "hours": 155.38,
+      "hours": 155.23,
       "byYear": {
         "2019": 3,
         "2020": 503,
@@ -9527,8 +9527,8 @@
       },
       "evidence": {
         "title": 417,
-        "notes": 672,
-        "transcript": 502
+        "notes": 671,
+        "transcript": 503
       },
       "samples": [
         {
@@ -9661,8 +9661,8 @@
       "blurb": "Schools and universities.",
       "kind": "domain",
       "facet": "domain",
-      "count": 1362,
-      "hours": 145.95,
+      "count": 1367,
+      "hours": 146.28,
       "byYear": {
         "2019": 24,
         "2020": 165,
@@ -9670,13 +9670,13 @@
         "2022": 127,
         "2023": 207,
         "2024": 226,
-        "2025": 303,
+        "2025": 308,
         "2026": 186
       },
       "evidence": {
         "title": 61,
         "notes": 552,
-        "transcript": 749
+        "transcript": 754
       },
       "samples": [
         {
@@ -9809,8 +9809,8 @@
       "blurb": "Chinese state and CCP politics.",
       "kind": "local",
       "facet": "local",
-      "count": 2055,
-      "hours": 143.74,
+      "count": 2062,
+      "hours": 144.12,
       "byYear": {
         "2019": 54,
         "2020": 99,
@@ -9818,13 +9818,13 @@
         "2022": 217,
         "2023": 344,
         "2024": 310,
-        "2025": 514,
+        "2025": 521,
         "2026": 379
       },
       "evidence": {
         "title": 10,
         "notes": 106,
-        "transcript": 1939
+        "transcript": 1946
       },
       "samples": [
         {
@@ -9883,8 +9883,8 @@
       "blurb": "Japan/Korea security and North Korea.",
       "kind": "local",
       "facet": "local",
-      "count": 761,
-      "hours": 139.73,
+      "count": 763,
+      "hours": 139.94,
       "byYear": {
         "2019": 31,
         "2020": 48,
@@ -9892,13 +9892,13 @@
         "2022": 90,
         "2023": 103,
         "2024": 123,
-        "2025": 158,
+        "2025": 160,
         "2026": 165
       },
       "evidence": {
         "title": 3,
         "notes": 26,
-        "transcript": 732
+        "transcript": 734
       },
       "samples": [
         {
@@ -9957,8 +9957,8 @@
       "blurb": "Crime and policing.",
       "kind": "domain",
       "facet": "domain",
-      "count": 2019,
-      "hours": 136.99,
+      "count": 2021,
+      "hours": 137.01,
       "byYear": {
         "2019": 56,
         "2020": 74,
@@ -9966,13 +9966,13 @@
         "2022": 151,
         "2023": 365,
         "2024": 431,
-        "2025": 455,
+        "2025": 457,
         "2026": 408
       },
       "evidence": {
         "title": 306,
-        "notes": 254,
-        "transcript": 1459
+        "notes": 253,
+        "transcript": 1462
       },
       "samples": [
         {
@@ -10031,8 +10031,8 @@
       "blurb": "Climate policy and energy.",
       "kind": "domain",
       "facet": "domain",
-      "count": 1912,
-      "hours": 131.06,
+      "count": 1914,
+      "hours": 131.23,
       "byYear": {
         "2019": 52,
         "2020": 93,
@@ -10040,13 +10040,13 @@
         "2022": 261,
         "2023": 295,
         "2024": 255,
-        "2025": 327,
+        "2025": 329,
         "2026": 478
       },
       "evidence": {
         "title": 128,
         "notes": 481,
-        "transcript": 1303
+        "transcript": 1305
       },
       "samples": [
         {
@@ -10105,8 +10105,8 @@
       "blurb": "US economy, Fed, markets.",
       "kind": "local",
       "facet": "local",
-      "count": 2754,
-      "hours": 129.98,
+      "count": 2753,
+      "hours": 130.01,
       "byYear": {
         "2019": 62,
         "2020": 109,
@@ -10115,12 +10115,12 @@
         "2023": 337,
         "2024": 447,
         "2025": 758,
-        "2026": 650
+        "2026": 649
       },
       "evidence": {
         "title": 49,
-        "notes": 53,
-        "transcript": 2652
+        "notes": 51,
+        "transcript": 2653
       },
       "samples": [
         {
@@ -10179,8 +10179,8 @@
       "blurb": "Social platforms and big tech.",
       "kind": "domain",
       "facet": "domain",
-      "count": 1747,
-      "hours": 120.63,
+      "count": 1748,
+      "hours": 120.75,
       "byYear": {
         "2019": 46,
         "2020": 90,
@@ -10188,13 +10188,13 @@
         "2022": 236,
         "2023": 273,
         "2024": 285,
-        "2025": 353,
-        "2026": 356
+        "2025": 355,
+        "2026": 355
       },
       "evidence": {
         "title": 78,
         "notes": 271,
-        "transcript": 1398
+        "transcript": 1399
       },
       "samples": [
         {
@@ -10253,8 +10253,8 @@
       "blurb": "Brazilian markets, inflation, fiscal policy.",
       "kind": "local",
       "facet": "local",
-      "count": 2010,
-      "hours": 114.05,
+      "count": 2009,
+      "hours": 114.03,
       "byYear": {
         "2019": 78,
         "2020": 178,
@@ -10263,12 +10263,12 @@
         "2023": 320,
         "2024": 306,
         "2025": 319,
-        "2026": 307
+        "2026": 306
       },
       "evidence": {
         "title": 180,
         "notes": 548,
-        "transcript": 1282
+        "transcript": 1281
       },
       "samples": [
         {
@@ -10327,8 +10327,8 @@
       "blurb": "Health and medicine.",
       "kind": "domain",
       "facet": "domain",
-      "count": 1377,
-      "hours": 103.37,
+      "count": 1378,
+      "hours": 103.54,
       "byYear": {
         "2019": 20,
         "2020": 107,
@@ -10336,13 +10336,13 @@
         "2022": 85,
         "2023": 260,
         "2024": 253,
-        "2025": 312,
+        "2025": 313,
         "2026": 228
       },
       "evidence": {
         "title": 110,
         "notes": 160,
-        "transcript": 1107
+        "transcript": 1108
       },
       "samples": [
         {
@@ -10618,80 +10618,6 @@
       ]
     },
     {
-      "id": "my-government",
-      "name": "Malaysian government",
-      "blurb": "Malaysian government and politics.",
-      "kind": "local",
-      "facet": "local",
-      "count": 572,
-      "hours": 88.83,
-      "byYear": {
-        "2019": 2,
-        "2020": 2,
-        "2021": 3,
-        "2022": 1,
-        "2023": 166,
-        "2024": 130,
-        "2025": 131,
-        "2026": 137
-      },
-      "evidence": {
-        "title": 15,
-        "notes": 63,
-        "transcript": 494
-      },
-      "samples": [
-        {
-          "i": 27,
-          "e": "Najib's Full Pardon Next? | Muhyiddin & Saddiq's CSA | EP 110",
-          "p": "Are We OK?",
-          "d": "2026-12-25"
-        },
-        {
-          "i": 34,
-          "e": "Budget 2027: Election Play? | Is Anwar a True Reformer? | Petrol Subsidy, Minimum Wage, GST | EP 109",
-          "p": "Are We OK?",
-          "d": "2026-12-24"
-        },
-        {
-          "i": 35,
-          "e": "Crash the Car, Pay USD300K? | Leona Chin's Macau GP Story | Why Racing Is So Expensive | EP 111",
-          "p": "Are We OK?",
-          "d": "2026-12-24"
-        },
-        {
-          "i": 36,
-          "e": "\"Banana Republic\" Policymaking? | Bo Borak Moto vs MITI's EV Rules | EP 108",
-          "p": "Are We OK?",
-          "d": "2026-12-23"
-        },
-        {
-          "i": 42,
-          "e": "\"Why I Quit DAP On Merdeka Day\" | Anthony Loke's \"Madu\" Remark, Explained | EP 102",
-          "p": "Are We OK?",
-          "d": "2026-12-23"
-        },
-        {
-          "i": 43,
-          "e": "Can Bukit Kayu Hitam Become Malaysia's Tech Hub? | Delapan | EP 106",
-          "p": "Are We OK?",
-          "d": "2026-12-23"
-        },
-        {
-          "i": 44,
-          "e": "Why DAP Vote to Stay in Cabinet | PH Losing Power? | GE16: Sooner or Later? EP 105",
-          "p": "Are We OK?",
-          "d": "2026-12-23"
-        },
-        {
-          "i": 52,
-          "e": "Highs and Lows of 2026",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-22"
-        }
-      ]
-    },
-    {
       "id": "br-congress",
       "name": "Brazilian Congress",
       "blurb": "Brazilian Chamber, Senate, and amendments.",
@@ -10840,6 +10766,80 @@
       ]
     },
     {
+      "id": "my-government",
+      "name": "Malaysian government",
+      "blurb": "Malaysian government and politics.",
+      "kind": "local",
+      "facet": "local",
+      "count": 572,
+      "hours": 87.09,
+      "byYear": {
+        "2019": 2,
+        "2020": 2,
+        "2021": 3,
+        "2022": 1,
+        "2023": 166,
+        "2024": 130,
+        "2025": 131,
+        "2026": 137
+      },
+      "evidence": {
+        "title": 12,
+        "notes": 54,
+        "transcript": 506
+      },
+      "samples": [
+        {
+          "i": 27,
+          "e": "Najib's Full Pardon Next? | Muhyiddin & Saddiq's CSA | EP 110",
+          "p": "Are We OK?",
+          "d": "2026-12-25"
+        },
+        {
+          "i": 34,
+          "e": "Budget 2027: Election Play? | Is Anwar a True Reformer? | Petrol Subsidy, Minimum Wage, GST | EP 109",
+          "p": "Are We OK?",
+          "d": "2026-12-24"
+        },
+        {
+          "i": 35,
+          "e": "Crash the Car, Pay USD300K? | Leona Chin's Macau GP Story | Why Racing Is So Expensive | EP 111",
+          "p": "Are We OK?",
+          "d": "2026-12-24"
+        },
+        {
+          "i": 36,
+          "e": "\"Banana Republic\" Policymaking? | Bo Borak Moto vs MITI's EV Rules | EP 108",
+          "p": "Are We OK?",
+          "d": "2026-12-23"
+        },
+        {
+          "i": 42,
+          "e": "\"Why I Quit DAP On Merdeka Day\" | Anthony Loke's \"Madu\" Remark, Explained | EP 102",
+          "p": "Are We OK?",
+          "d": "2026-12-23"
+        },
+        {
+          "i": 43,
+          "e": "Can Bukit Kayu Hitam Become Malaysia's Tech Hub? | Delapan | EP 106",
+          "p": "Are We OK?",
+          "d": "2026-12-23"
+        },
+        {
+          "i": 44,
+          "e": "Why DAP Vote to Stay in Cabinet | PH Losing Power? | GE16: Sooner or Later? EP 105",
+          "p": "Are We OK?",
+          "d": "2026-12-23"
+        },
+        {
+          "i": 52,
+          "e": "Highs and Lows of 2026",
+          "p": "Beyond the Ballot Box",
+          "d": "2026-12-22"
+        }
+      ]
+    },
+    {
       "id": "ukraine-war",
       "name": "Ukraine war",
       "blurb": "Russia’s war against Ukraine.",
@@ -10919,8 +10919,8 @@
       "blurb": "China–Taiwan cross-strait tensions.",
       "kind": "story",
       "facet": "story",
-      "count": 1530,
-      "hours": 83.92,
+      "count": 1531,
+      "hours": 83.95,
       "byYear": {
         "2019": 54,
         "2020": 50,
@@ -10928,13 +10928,13 @@
         "2022": 241,
         "2023": 243,
         "2024": 196,
-        "2025": 348,
+        "2025": 349,
         "2026": 318
       },
       "evidence": {
         "title": 35,
         "notes": 106,
-        "transcript": 1389
+        "transcript": 1390
       },
       "samples": [
         {
@@ -11289,8 +11289,8 @@
       "blurb": "History and memory.",
       "kind": "domain",
       "facet": "domain",
-      "count": 1086,
-      "hours": 69.61,
+      "count": 1087,
+      "hours": 69.64,
       "byYear": {
         "2019": 48,
         "2020": 62,
@@ -11298,13 +11298,13 @@
         "2022": 123,
         "2023": 150,
         "2024": 148,
-        "2025": 239,
+        "2025": 240,
         "2026": 241
       },
       "evidence": {
         "title": 44,
         "notes": 101,
-        "transcript": 941
+        "transcript": 942
       },
       "samples": [
         {
@@ -11585,8 +11585,8 @@
       "blurb": "Books and literature.",
       "kind": "domain",
       "facet": "domain",
-      "count": 555,
-      "hours": 62.82,
+      "count": 556,
+      "hours": 62.71,
       "byYear": {
         "2019": 19,
         "2020": 35,
@@ -11594,13 +11594,13 @@
         "2022": 46,
         "2023": 61,
         "2024": 70,
-        "2025": 144,
+        "2025": 145,
         "2026": 147
       },
       "evidence": {
         "title": 8,
-        "notes": 126,
-        "transcript": 421
+        "notes": 125,
+        "transcript": 423
       },
       "samples": [
         {
@@ -12473,8 +12473,8 @@
       "blurb": "Housing and cost of living.",
       "kind": "domain",
       "facet": "domain",
-      "count": 650,
-      "hours": 45.53,
+      "count": 651,
+      "hours": 45.66,
       "byYear": {
         "2019": 6,
         "2020": 11,
@@ -12482,13 +12482,13 @@
         "2022": 24,
         "2023": 127,
         "2024": 142,
-        "2025": 159,
+        "2025": 160,
         "2026": 162
       },
       "evidence": {
         "title": 39,
         "notes": 41,
-        "transcript": 570
+        "transcript": 571
       },
       "samples": [
         {
@@ -12547,8 +12547,8 @@
       "blurb": "Science and research.",
       "kind": "domain",
       "facet": "domain",
-      "count": 442,
-      "hours": 42.65,
+      "count": 443,
+      "hours": 42.6,
       "byYear": {
         "2019": 2,
         "2020": 56,
@@ -12556,13 +12556,13 @@
         "2022": 40,
         "2023": 63,
         "2024": 70,
-        "2025": 89,
+        "2025": 90,
         "2026": 87
       },
       "evidence": {
         "title": 7,
-        "notes": 178,
-        "transcript": 257
+        "notes": 177,
+        "transcript": 259
       },
       "samples": [
         {
@@ -12764,87 +12764,13 @@
       ]
     },
     {
-      "id": "us-congress",
-      "name": "US Congress",
-      "blurb": "US House, Senate, and Capitol Hill.",
-      "kind": "local",
-      "facet": "local",
-      "count": 684,
-      "hours": 34.09,
-      "byYear": {
-        "2019": 2,
-        "2020": 5,
-        "2021": 22,
-        "2022": 34,
-        "2023": 112,
-        "2024": 127,
-        "2025": 187,
-        "2026": 195
-      },
-      "evidence": {
-        "title": 49,
-        "notes": 22,
-        "transcript": 613
-      },
-      "samples": [
-        {
-          "i": 14,
-          "e": "Congress Wraps Up, Education Department Future, Presidential Primaries Lookahead",
-          "p": "Up First from NPR",
-          "d": "2026-12-26"
-        },
-        {
-          "i": 21,
-          "e": "Inside North Korea’s 9th Party Congress",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-26"
-        },
-        {
-          "i": 62,
-          "e": "Trump Lame-Duck President, Senate Wraps Up The Year, Violent Protests In Israel",
-          "p": "Up First from NPR",
-          "d": "2026-12-21"
-        },
-        {
-          "i": 94,
-          "e": "Defiance and Blame: The Commerce Secretary Goes Before Congress",
-          "p": "The Daily",
-          "d": "2026-12-18"
-        },
-        {
-          "i": 109,
-          "e": "Lutnick Testifies On Capitol Hill, Trump Vetoes Epstein Bill, SCOTUS E. Jean Carroll",
-          "p": "Up First from NPR",
-          "d": "2026-12-18"
-        },
-        {
-          "i": 149,
-          "e": "Trump's G20 At Doral, Congress' Unfinished Business, WH Hearing On Fed Governor Cook",
-          "p": "Up First from NPR",
-          "d": "2026-12-14"
-        },
-        {
-          "i": 166,
-          "e": "Congress Averts Shutdown, State Agencies Cyberattacks, Changes to Retirement Accounts",
-          "p": "Up First from NPR",
-          "d": "2026-12-12"
-        },
-        {
-          "i": 239,
-          "e": "SCOTUS AR-15 Bans, Sean Duffy On Capitol Hill, Nvidia CEO Public Hearing",
-          "p": "Up First from NPR",
-          "d": "2026-12-07"
-        }
-      ]
-    },
-    {
       "id": "us-climate",
       "name": "US climate & energy",
       "blurb": "US climate and energy policy.",
       "kind": "local",
       "facet": "local",
-      "count": 938,
-      "hours": 33.99,
+      "count": 940,
+      "hours": 34.16,
       "byYear": {
         "2019": 24,
         "2020": 24,
@@ -12852,13 +12778,13 @@
         "2022": 138,
         "2023": 117,
         "2024": 98,
-        "2025": 146,
+        "2025": 148,
         "2026": 335
       },
       "evidence": {
         "title": 22,
         "notes": 32,
-        "transcript": 884
+        "transcript": 886
       },
       "samples": [
         {
@@ -12912,13 +12838,87 @@
       ]
     },
     {
+      "id": "us-congress",
+      "name": "US Congress",
+      "blurb": "US House, Senate, and Capitol Hill.",
+      "kind": "local",
+      "facet": "local",
+      "count": 685,
+      "hours": 34.11,
+      "byYear": {
+        "2019": 2,
+        "2020": 5,
+        "2021": 22,
+        "2022": 34,
+        "2023": 112,
+        "2024": 127,
+        "2025": 188,
+        "2026": 195
+      },
+      "evidence": {
+        "title": 49,
+        "notes": 22,
+        "transcript": 614
+      },
+      "samples": [
+        {
+          "i": 14,
+          "e": "Congress Wraps Up, Education Department Future, Presidential Primaries Lookahead",
+          "p": "Up First from NPR",
+          "d": "2026-12-26"
+        },
+        {
+          "i": 21,
+          "e": "Inside North Korea’s 9th Party Congress",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-26"
+        },
+        {
+          "i": 62,
+          "e": "Trump Lame-Duck President, Senate Wraps Up The Year, Violent Protests In Israel",
+          "p": "Up First from NPR",
+          "d": "2026-12-21"
+        },
+        {
+          "i": 94,
+          "e": "Defiance and Blame: The Commerce Secretary Goes Before Congress",
+          "p": "The Daily",
+          "d": "2026-12-18"
+        },
+        {
+          "i": 109,
+          "e": "Lutnick Testifies On Capitol Hill, Trump Vetoes Epstein Bill, SCOTUS E. Jean Carroll",
+          "p": "Up First from NPR",
+          "d": "2026-12-18"
+        },
+        {
+          "i": 149,
+          "e": "Trump's G20 At Doral, Congress' Unfinished Business, WH Hearing On Fed Governor Cook",
+          "p": "Up First from NPR",
+          "d": "2026-12-14"
+        },
+        {
+          "i": 166,
+          "e": "Congress Averts Shutdown, State Agencies Cyberattacks, Changes to Retirement Accounts",
+          "p": "Up First from NPR",
+          "d": "2026-12-12"
+        },
+        {
+          "i": 239,
+          "e": "SCOTUS AR-15 Bans, Sean Duffy On Capitol Hill, Nvidia CEO Public Hearing",
+          "p": "Up First from NPR",
+          "d": "2026-12-07"
+        }
+      ]
+    },
+    {
       "id": "me-government",
       "name": "Middle East government",
       "blurb": "Middle East governments (ex Israel–Gaza).",
       "kind": "local",
       "facet": "local",
-      "count": 892,
-      "hours": 32.36,
+      "count": 893,
+      "hours": 32.37,
       "byYear": {
         "2019": 42,
         "2020": 38,
@@ -12926,13 +12926,13 @@
         "2022": 66,
         "2023": 124,
         "2024": 138,
-        "2025": 181,
+        "2025": 182,
         "2026": 258
       },
       "evidence": {
         "title": 2,
         "notes": 12,
-        "transcript": 878
+        "transcript": 879
       },
       "samples": [
         {
@@ -13139,8 +13139,8 @@
       "blurb": "Religion and belief.",
       "kind": "domain",
       "facet": "domain",
-      "count": 315,
-      "hours": 27.52,
+      "count": 317,
+      "hours": 27.7,
       "byYear": {
         "2019": 8,
         "2020": 16,
@@ -13148,13 +13148,13 @@
         "2022": 22,
         "2023": 46,
         "2024": 66,
-        "2025": 79,
+        "2025": 81,
         "2026": 65
       },
       "evidence": {
         "title": 13,
         "notes": 23,
-        "transcript": 279
+        "transcript": 281
       },
       "samples": [
         {
@@ -13657,8 +13657,8 @@
       "blurb": "Labor, wages, strikes, unions.",
       "kind": "domain",
       "facet": "domain",
-      "count": 440,
-      "hours": 24.2,
+      "count": 444,
+      "hours": 24.66,
       "byYear": {
         "2019": 14,
         "2020": 8,
@@ -13666,13 +13666,13 @@
         "2022": 28,
         "2023": 85,
         "2024": 104,
-        "2025": 75,
+        "2025": 79,
         "2026": 109
       },
       "evidence": {
         "title": 33,
         "notes": 33,
-        "transcript": 374
+        "transcript": 378
       },
       "samples": [
         {
@@ -13731,8 +13731,8 @@
       "blurb": "UK politics, Brexit, Westminster.",
       "kind": "local",
       "facet": "local",
-      "count": 364,
-      "hours": 24.1,
+      "count": 365,
+      "hours": 24.12,
       "byYear": {
         "2019": 27,
         "2020": 31,
@@ -13740,13 +13740,13 @@
         "2022": 26,
         "2023": 29,
         "2024": 48,
-        "2025": 82,
+        "2025": 83,
         "2026": 102
       },
       "evidence": {
         "title": 40,
         "notes": 35,
-        "transcript": 289
+        "transcript": 290
       },
       "samples": [
         {
@@ -13879,8 +13879,8 @@
       "blurb": "Space exploration and satellites.",
       "kind": "domain",
       "facet": "domain",
-      "count": 327,
-      "hours": 21.81,
+      "count": 328,
+      "hours": 21.85,
       "byYear": {
         "2019": 9,
         "2020": 12,
@@ -13888,13 +13888,13 @@
         "2022": 31,
         "2023": 44,
         "2024": 51,
-        "2025": 79,
+        "2025": 80,
         "2026": 87
       },
       "evidence": {
         "title": 12,
         "notes": 29,
-        "transcript": 286
+        "transcript": 287
       },
       "samples": [
         {
@@ -13953,8 +13953,8 @@
       "blurb": "Race and racism.",
       "kind": "frame",
       "facet": "frame",
-      "count": 263,
-      "hours": 21.58,
+      "count": 264,
+      "hours": 21.31,
       "byYear": {
         "2019": 9,
         "2020": 27,
@@ -13962,13 +13962,13 @@
         "2022": 32,
         "2023": 54,
         "2024": 49,
-        "2025": 39,
+        "2025": 40,
         "2026": 36
       },
       "evidence": {
         "title": 28,
-        "notes": 82,
-        "transcript": 153
+        "notes": 80,
+        "transcript": 156
       },
       "samples": [
         {
@@ -14027,8 +14027,8 @@
       "blurb": "South/North Korean politics and government.",
       "kind": "local",
       "facet": "local",
-      "count": 417,
-      "hours": 20.78,
+      "count": 418,
+      "hours": 20.81,
       "byYear": {
         "2019": 30,
         "2020": 35,
@@ -14036,13 +14036,13 @@
         "2022": 52,
         "2023": 62,
         "2024": 62,
-        "2025": 83,
+        "2025": 84,
         "2026": 69
       },
       "evidence": {
         "title": 1,
         "notes": 4,
-        "transcript": 412
+        "transcript": 413
       },
       "samples": [
         {
@@ -14101,8 +14101,8 @@
       "blurb": "Human rights and civil liberties.",
       "kind": "frame",
       "facet": "frame",
-      "count": 254,
-      "hours": 20.48,
+      "count": 255,
+      "hours": 20.53,
       "byYear": {
         "2019": 11,
         "2020": 16,
@@ -14110,13 +14110,13 @@
         "2022": 29,
         "2023": 39,
         "2024": 43,
-        "2025": 50,
+        "2025": 51,
         "2026": 36
       },
       "evidence": {
         "title": 10,
         "notes": 99,
-        "transcript": 145
+        "transcript": 146
       },
       "samples": [
         {
@@ -14250,7 +14250,7 @@
       "kind": "local",
       "facet": "local",
       "count": 154,
-      "hours": 19.03,
+      "hours": 18.67,
       "byYear": {
         "2019": 2,
         "2020": 2,
@@ -14263,8 +14263,8 @@
       },
       "evidence": {
         "title": 8,
-        "notes": 25,
-        "transcript": 121
+        "notes": 23,
+        "transcript": 123
       },
       "samples": [
         {
@@ -14693,8 +14693,8 @@
       "blurb": "Advertising, agencies, and brands.",
       "kind": "domain",
       "facet": "domain",
-      "count": 286,
-      "hours": 14.29,
+      "count": 287,
+      "hours": 14.3,
       "byYear": {
         "2019": 7,
         "2020": 20,
@@ -14703,12 +14703,12 @@
         "2023": 38,
         "2024": 52,
         "2025": 45,
-        "2026": 61
+        "2026": 62
       },
       "evidence": {
         "title": 23,
         "notes": 41,
-        "transcript": 222
+        "transcript": 223
       },
       "samples": [
         {
@@ -14767,8 +14767,8 @@
       "blurb": "Governments across Africa.",
       "kind": "local",
       "facet": "local",
-      "count": 436,
-      "hours": 14.11,
+      "count": 437,
+      "hours": 14.16,
       "byYear": {
         "2019": 26,
         "2020": 42,
@@ -14776,13 +14776,13 @@
         "2022": 42,
         "2023": 78,
         "2024": 65,
-        "2025": 82,
+        "2025": 83,
         "2026": 57
       },
       "evidence": {
         "title": 0,
         "notes": 3,
-        "transcript": 433
+        "transcript": 434
       },
       "samples": [
         {
@@ -15063,8 +15063,8 @@
       "blurb": "Indian government and BJP/Congress politics.",
       "kind": "local",
       "facet": "local",
-      "count": 209,
-      "hours": 12.18,
+      "count": 210,
+      "hours": 12.19,
       "byYear": {
         "2019": 1,
         "2020": 3,
@@ -15072,13 +15072,13 @@
         "2022": 14,
         "2023": 37,
         "2024": 48,
-        "2025": 51,
+        "2025": 52,
         "2026": 39
       },
       "evidence": {
         "title": 0,
         "notes": 23,
-        "transcript": 186
+        "transcript": 187
       },
       "samples": [
         {
@@ -15138,7 +15138,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 213,
-      "hours": 11.09,
+      "hours": 11.05,
       "byYear": {
         "2020": 5,
         "2021": 16,
@@ -15150,8 +15150,8 @@
       },
       "evidence": {
         "title": 30,
-        "notes": 22,
-        "transcript": 161
+        "notes": 21,
+        "transcript": 162
       },
       "samples": [
         {
@@ -15211,7 +15211,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 400,
-      "hours": 10.74,
+      "hours": 10.68,
       "byYear": {
         "2019": 21,
         "2020": 19,
@@ -15224,8 +15224,8 @@
       },
       "evidence": {
         "title": 21,
-        "notes": 26,
-        "transcript": 353
+        "notes": 25,
+        "transcript": 354
       },
       "samples": [
         {
@@ -15432,8 +15432,8 @@
       "blurb": "Indonesian government and politics.",
       "kind": "local",
       "facet": "local",
-      "count": 138,
-      "hours": 9.61,
+      "count": 139,
+      "hours": 9.64,
       "byYear": {
         "2019": 2,
         "2020": 2,
@@ -15441,13 +15441,13 @@
         "2022": 5,
         "2023": 15,
         "2024": 19,
-        "2025": 55,
+        "2025": 56,
         "2026": 32
       },
       "evidence": {
         "title": 3,
         "notes": 19,
-        "transcript": 116
+        "transcript": 117
       },
       "samples": [
         {
@@ -16091,20 +16091,20 @@
       "blurb": "Singapore government and politics.",
       "kind": "local",
       "facet": "local",
-      "count": 71,
-      "hours": 4.71,
+      "count": 72,
+      "hours": 4.75,
       "byYear": {
         "2021": 3,
         "2022": 2,
         "2023": 16,
         "2024": 13,
-        "2025": 16,
+        "2025": 17,
         "2026": 21
       },
       "evidence": {
         "title": 1,
         "notes": 1,
-        "transcript": 69
+        "transcript": 70
       },
       "samples": [
         {
@@ -16309,8 +16309,8 @@
       "blurb": "Elections in India.",
       "kind": "local",
       "facet": "local",
-      "count": 89,
-      "hours": 4.2,
+      "count": 90,
+      "hours": 4.21,
       "byYear": {
         "2019": 1,
         "2020": 2,
@@ -16318,13 +16318,13 @@
         "2022": 7,
         "2023": 11,
         "2024": 31,
-        "2025": 16,
+        "2025": 17,
         "2026": 15
       },
       "evidence": {
         "title": 1,
         "notes": 6,
-        "transcript": 82
+        "transcript": 83
       },
       "samples": [
         {

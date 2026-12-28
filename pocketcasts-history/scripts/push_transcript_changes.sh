@@ -11,6 +11,13 @@ store=pocketcasts-history/transcripts
 git config user.name "github-actions[bot]"
 git config user.email "github-actions[bot]@users.noreply.github.com"
 
+deploy_pages() {
+  # Pushes made with GITHUB_TOKEN may not start a Pages build on their own.
+  if [ -n "${GITHUB_REPOSITORY:-}" ]; then
+    gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" >/dev/null || true
+  fi
+}
+
 stage() {
   python3 "$scripts/transcript_store.py" save
   git add pocketcasts-history/ docs/
@@ -23,14 +30,15 @@ if git diff --staged --quiet; then
 fi
 git commit -q -m "$message"
 if git push origin HEAD:main; then
+  deploy_pages
   exit 0
 fi
 
 echo "main moved; merging this run's transcripts into the latest main"
 keep="$(mktemp -d)"
 cp "$store/full.sqlite" "$keep/full.sqlite"
-if [ -f "$store/show-harvest-failures.json" ]; then
-  cp "$store/show-harvest-failures.json" "$keep/"
+if [ -f "$store/show-harvest-skip.json" ]; then
+  cp "$store/show-harvest-skip.json" "$keep/"
 fi
 git fetch origin main
 git reset -q --hard origin/main
@@ -69,8 +77,8 @@ dst.commit()
 dst.close()
 print(f"merged {merged} transcripts from this run")
 EOF
-if [ -f "$keep/show-harvest-failures.json" ]; then
-  cp "$keep/show-harvest-failures.json" "$store/"
+if [ -f "$keep/show-harvest-skip.json" ]; then
+  cp "$keep/show-harvest-skip.json" "$store/"
 fi
 python3 "$scripts/refresh_themes_from_transcripts.py"
 python3 "$scripts/audit_transcript_alignment.py"
@@ -81,3 +89,4 @@ if git diff --staged --quiet; then
 fi
 git commit -q -m "$message"
 git push origin HEAD:main
+deploy_pages

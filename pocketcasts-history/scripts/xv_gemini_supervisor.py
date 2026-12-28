@@ -165,9 +165,9 @@ def run_worker(model: str, max_eps: int, parallel: int, min_year: int) -> subpro
 def git_commit_progress() -> None:
     """Best-effort commit of sqlite + notes if dirty."""
     try:
-        from transcript_store import save_store
+        from transcript_store import persist_sqlite_archive
 
-        save_store(DB)
+        persist_sqlite_archive(DB)
         subprocess.run(
             ["git", "add",
              "pocketcasts-history/transcripts/full.sqlite.gz*",

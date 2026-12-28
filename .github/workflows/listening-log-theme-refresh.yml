@@ -19,6 +19,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 concurrency:
   group: listening-log-transcripts
@@ -69,3 +70,5 @@ jobs:
         if: steps.refresh.outputs.changed == 'true'
         run: |
           bash pocketcasts-history/scripts/push_transcript_changes.sh "Theme refresh from new transcripts ($(date -u +%Y-%m-%dT%H:%MZ))"
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -26,8 +26,11 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.error
 import urllib.request
 import wave
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 from harvest_full_transcripts import (
@@ -40,11 +43,10 @@ from transcript_store import (
     TABLES,
     TRANSCRIPTS,
     connect,
-    coverage_stats,
     ensure_sqlite_materialized,
     get_full,
+    persist_sqlite_archive,
     repair_episode_indices,
-    save_store,
     upsert_full,
     write_slim_notes,
 )
@@ -52,8 +54,7 @@ from transcript_store import (
 ROOT = Path(__file__).resolve().parents[1]
 EPISODES_CSV = TABLES / "episodes.csv"
 DB_PATH = TRANSCRIPTS / "full.sqlite"
-FAILED_PATH = TRANSCRIPTS / "show-harvest-failures.json"
-RETRY_AFTER_SECONDS = 7 * 24 * 3600
+SKIP_PATH = TRANSCRIPTS / "show-harvest-skip.json"
 UA = "rss-feeds-listening-log/1.2 (+https://github.com/wlad-c/rss-feeds)"
 CLIP_RE = re.compile(
     r"/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/audio",
@@ -116,7 +117,9 @@ def already_good(conn, idx: int, ep: dict, min_chars: int = 2000) -> bool:
     chars = int(row.get("chars") or 0)
     if src in ("transcript", "youtube") and chars >= 1200:
         return True
-    if src == "stt" and chars >= min_chars:
+    # Short clips legitimately produce fewer than min_chars characters.
+    floor = min(min_chars, max(400, int(dur_minutes(ep) * 300))) if dur_minutes(ep) else min_chars
+    if src == "stt" and chars >= floor:
         return True
     return False
 
@@ -153,15 +156,61 @@ def csv_audio_for(episodes: list[dict], idx: int, csv_rows: list[dict]) -> str:
     return ""
 
 
+def rss_publish_meta(xml_text: str) -> dict[str, dict]:
+    try:
+        root = ET.fromstring(xml_text)
+    except ET.ParseError:
+        return {}
+    out: dict[str, dict] = {}
+    for elem in root.iter("item"):
+        enc = elem.find("enclosure")
+        audio = enc.get("url") if enc is not None else ""
+        if not audio:
+            continue
+        info: dict = {}
+        try:
+            info["pub"] = parsedate_to_datetime(elem.findtext("pubDate") or "").date().isoformat()
+        except (TypeError, ValueError):
+            pass
+        for child in elem:
+            if child.tag.endswith("duration") and child.text:
+                raw = child.text.strip()
+                if raw.isdigit():
+                    info["secs"] = int(raw)
+                elif ":" in raw:
+                    info["secs"] = int(dur_minutes({"dur": raw}) * 60)
+        out[audio] = info
+    return out
+
+
+def republished_item(feed: dict, ep: dict) -> dict | None:
+    """Find the live RSS copy of an episode whose old enclosure was removed."""
+    secs = dur_minutes(ep) * 60
+    if not ep.get("pub") or not secs:
+        return None
+    hits = [
+        it for it in feed.get("items") or []
+        if it.get("pub") == ep.get("pub") and abs((it.get("secs") or -999) - secs) <= 5
+    ]
+    return hits[0] if len(hits) == 1 else None
+
+
 def load_feed_index(show: str) -> dict:
-    feed = SHOW_FEEDS.get(show) or itunes_feed_url(show)
-    if not feed:
-        print(f"  no RSS feed for {show}", flush=True)
+    try:
+        feed = SHOW_FEEDS.get(show) or itunes_feed_url(show)
+        if not feed:
+            print(f"  no RSS feed for {show}", flush=True)
+            return {"by_norm": {}, "by_clip": {}, "items": []}
+        xml_text = http_get_text(
+            feed, accept="application/rss+xml, application/xml, text/xml, */*"
+        )
+        items = parse_rss_items(xml_text)
+        meta = rss_publish_meta(xml_text)
+        for item in items:
+            item.update(meta.get(item.get("audio") or "", {}))
+    except Exception as exc:  # noqa: BLE001
+        print(f"  RSS unavailable for {show}: {exc}", flush=True)
         return {"by_norm": {}, "by_clip": {}, "items": []}
-    xml_text = http_get_text(
-        feed, accept="application/rss+xml, application/xml, text/xml, */*"
-    )
-    items = parse_rss_items(xml_text)
     by_norm: dict[str, dict] = {}
     by_clip: dict[str, dict] = {}
     for item in items:
@@ -268,7 +317,57 @@ def transcribe_wav(wav: Path, model_name: str, language: str | None) -> str:
 
 
 def gzip_store() -> None:
-    save_store(DB_PATH)
+    if not DB_PATH.exists():
+        return
+    for part in persist_sqlite_archive(DB_PATH):
+        print(f"  wrote {part.name} ({part.stat().st_size} bytes)", flush=True)
+
+
+def skip_key(ep: dict) -> str:
+    return f"{normalize(ep.get('p') or '')}|{normalize(ep.get('e') or '')}"
+
+
+def load_skips() -> dict[str, str]:
+    if not SKIP_PATH.exists():
+        return {}
+    return json.loads(SKIP_PATH.read_text(encoding="utf-8"))
+
+
+def remember_skip(ep: dict, reason: str) -> None:
+    skips = load_skips()
+    skips[skip_key(ep)] = reason
+    SKIP_PATH.write_text(json.dumps(skips, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def reuse_existing(conn, episodes: list[dict], idx: int, audio_url: str, title: str = "") -> bool:
+    """Copy a transcript already stored for the same audio under another title."""
+    ep = episodes[idx]
+    show = ep.get("p") or ""
+    clip = clip_id_from_url(audio_url)
+    want = normalize(title)
+    rows = conn.execute(
+        "SELECT episode, src, url, text FROM transcripts "
+        "WHERE podcast=? AND src IN ('transcript','stt','youtube') AND chars>=1200",
+        (show,),
+    ).fetchall()
+    for episode, src, url, text in rows:
+        same_clip = bool(clip) and clip_id_from_url(url) == clip
+        # Title reuse is only safe for the same recording. A short clip must
+        # not satisfy a full episode just because an RSS fallback title drifted.
+        same_title = bool(want) and normalize(episode or "") == want
+        if same_title and not same_clip:
+            src_mins = None
+            for other in episodes:
+                if (other.get("p") or "") == show and (other.get("e") or "") == episode:
+                    src_mins = dur_minutes(other)
+                    break
+            if src_mins is None or abs(src_mins - dur_minutes(ep)) > 1.0:
+                same_title = False
+        if same_clip or same_title:
+            wrote = upsert_full(conn, idx, text, src=src, podcast=show, episode=ep.get("e"), url=url)
+            conn.commit()
+            return bool(wrote)
+    return False
 
 
 def refresh_notes(conn, episodes: list[dict]) -> None:
@@ -284,23 +383,6 @@ def refresh_notes(conn, episodes: list[dict]) -> None:
         preserve_notes=prior,
         episodes=episodes,
     )
-    stats = coverage_stats(conn, len(episodes))
-    (TRANSCRIPTS / "coverage.json").write_text(
-        json.dumps(stats, indent=2) + "\n", encoding="utf-8"
-    )
-
-
-def failure_key(ep: dict) -> str:
-    return f"{ep.get('p') or ''}|{ep.get('e') or ''}"
-
-
-def load_failures() -> dict[str, float]:
-    try:
-        data = json.loads(FAILED_PATH.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {}
-    now = time.time()
-    return {k: v for k, v in data.items() if now - float(v) < RETRY_AFTER_SECONDS}
 
 
 def pick_targets(
@@ -312,20 +394,17 @@ def pick_targets(
     min_minutes: float,
 ) -> list[int]:
     picked: list[int] = []
-    failures = load_failures()
-    seen: set[str] = set()
+    skips = load_skips()
     for i, ep in enumerate(episodes):
         if (ep.get("p") or "") not in shows:
             continue
-        key = failure_key(ep)
-        if key in failures or key in seen:
+        if skip_key(ep) in skips:
             continue
         if already_good(conn, i, ep):
             continue
         mins = dur_minutes(ep)
         if min_minutes and mins and mins < min_minutes:
             continue
-        seen.add(key)
         picked.append(i)
         if max_episodes and len(picked) >= max_episodes:
             break
@@ -394,10 +473,10 @@ def main() -> int:
         stats = {
             "publisher": 0,
             "stt": 0,
+            "reused": 0,
             "skipped": 0,
             "failed": 0,
         }
-        failures = load_failures()
         with tempfile.TemporaryDirectory(prefix="show-stt-") as td:
             tdir = Path(td)
             for n, idx in enumerate(targets, 1):
@@ -412,6 +491,10 @@ def main() -> int:
                     f"[{n}/{len(targets)}] {show} · {title[:70]}",
                     flush=True,
                 )
+                if reuse_existing(conn, episodes, idx, audio_url):
+                    stats["reused"] += 1
+                    print("  reused transcript for the same audio", flush=True)
+                    continue
                 pub = fetch_publisher_transcript(item)
                 if pub:
                     text, turl = pub
@@ -434,7 +517,7 @@ def main() -> int:
                     continue
                 if not audio_url:
                     stats["failed"] += 1
-                    failures[failure_key(ep)] = time.time()
+                    remember_skip(ep, "no audio URL")
                     print("  skip: no audio URL", flush=True)
                     continue
                 raw = tdir / f"{idx}.audio"
@@ -444,10 +527,15 @@ def main() -> int:
                     try:
                         download_audio(audio_url, raw)
                     except Exception:
+                        item = item or republished_item(feeds.get(show) or {}, ep)
                         alt = (item or {}).get("audio") or ""
                         if not alt or alt == audio_url:
                             raise
-                        print(f"  audio URL failed; retrying RSS enclosure", flush=True)
+                        if reuse_existing(conn, episodes, idx, alt, item.get("title") or ""):
+                            stats["reused"] += 1
+                            print("  reused transcript for the RSS enclosure", flush=True)
+                            continue
+                        print("  audio URL failed; retrying RSS enclosure", flush=True)
                         audio_url = alt
                         download_audio(audio_url, raw)
                     to_wav_16k(raw, wav)
@@ -455,9 +543,9 @@ def main() -> int:
                     text = transcribe_wav(wav, args.model, lang)
                 except Exception as exc:  # noqa: BLE001
                     stats["failed"] += 1
-                    if not isinstance(exc, ImportError):
-                        failures[failure_key(ep)] = time.time()
                     print(f"  FAIL {exc}", flush=True)
+                    if isinstance(exc, urllib.error.HTTPError) and exc.code in (404, 410):
+                        remember_skip(ep, f"HTTP {exc.code}")
                     continue
                 finally:
                     for p in (raw, wav):
@@ -465,8 +553,8 @@ def main() -> int:
                             p.unlink()
                 if len(text) < 400:
                     stats["failed"] += 1
-                    failures[failure_key(ep)] = time.time()
                     print(f"  FAIL short transcript chars={len(text)}", flush=True)
+                    remember_skip(ep, f"short transcript ({len(text)} chars)")
                     continue
                 wrote = upsert_full(
                     conn,
@@ -490,8 +578,6 @@ def main() -> int:
                     except sqlite3.Error as exc:
                         print(f"  notes refresh skipped: {exc}", flush=True)
 
-        if failures or FAILED_PATH.exists():
-            FAILED_PATH.write_text(json.dumps(failures, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         try:
             refresh_notes(conn, episodes)
         except sqlite3.Error as exc:
@@ -507,15 +593,7 @@ def main() -> int:
     finally:
         conn.close()
 
-    try:
-        import sqlite3
-
-        chk = sqlite3.connect(DB_PATH)
-        chk.execute("PRAGMA wal_checkpoint(TRUNCATE)")
-        chk.close()
-    except Exception:  # noqa: BLE001
-        pass
-    if not args.no_gzip:
+    if not args.no_gzip and (stats["publisher"] or stats["stt"] or stats["reused"]):
         gzip_store()
     return 0
 

@@ -43,7 +43,7 @@ from transcript_store import (  # noqa: E402
     connect,
     ensure_sqlite_materialized,
     repair_episode_indices,
-    save_store,
+    persist_sqlite_archive,
     upsert_full,
 )
 
@@ -78,15 +78,15 @@ def import_folder_transcripts(
     conn = connect(db_path)
     imported = 0
     try:
-        # The store keeps one row per (show, title), on that identity's first listen.
-        canonical: dict[tuple[str, str], int] = {}
-        for i, ep in enumerate(episodes):
-            canonical.setdefault(_identity(ep.get("p"), ep.get("e")), i)
         stored = {
-            _identity(p, e): (idx, src, int(chars or 0))
+            idx: (_identity(p, e), src, int(chars or 0))
             for idx, p, e, src, chars in conn.execute(
                 "SELECT episode_idx, podcast, episode, src, chars FROM transcripts"
             )
+        }
+        good = {
+            ident for ident, src, chars in stored.values()
+            if src in PUBLIC_SOURCES and chars >= MIN_CHARS
         }
         for show in shows:
             folder = docs_root / show_slug(show)
@@ -112,23 +112,22 @@ def import_folder_transcripts(
                     continue
                 ep = episodes[idx]
                 ident = _identity(ep.get("p"), ep.get("e"))
-                current = stored.get(ident)
-                if current:
-                    target, src, chars = current
-                    if src in PUBLIC_SOURCES and chars >= MIN_CHARS:
-                        continue
-                else:
-                    target = canonical[ident]
+                current = stored.get(idx)
+                if current and current[0] == ident and current[1] in PUBLIC_SOURCES and current[2] >= MIN_CHARS:
+                    continue
+                if not current and ident in good:
+                    continue
                 if upsert_full(
                     conn,
-                    target,
+                    idx,
                     text,
                     src="transcript",
                     podcast=ep.get("p"),
                     episode=ep.get("e"),
                     url=None,
                 ):
-                    stored[ident] = (target, "transcript", len(text))
+                    stored[idx] = (ident, "transcript", len(text))
+                    good.add(ident)
                     imported += 1
             if unmatched:
                 print(f"{show}: {unmatched} folder transcripts match no listen", flush=True)
@@ -139,10 +138,12 @@ def import_folder_transcripts(
 
 
 def export_followed(shows: list[str]) -> dict[str, int]:
+    # Never let an older store wipe transcripts that only exist in a folder.
+    import_folder_transcripts(shows)
     counts = {}
     for show in shows:
         counts[show] = export_show(show)
-    rebuild_all()
+    rebuild_all(only=shows)
     return counts
 
 
@@ -202,8 +203,8 @@ def main(argv: list[str] | None = None) -> int:
     exported = export_followed(shows)
     print(json.dumps({"exported": exported}, ensure_ascii=False), flush=True)
 
-    theme_rc = 0 if args.skip_themes else refresh_with([])
-    save_store()
+    theme_rc = 0 if args.skip_themes else refresh_with(["--skip-export"])
+    persist_sqlite_archive()
     if theme_rc:
         return theme_rc
     if harvest_rc:

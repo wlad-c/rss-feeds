@@ -849,9 +849,9 @@ def repair_durations_offline() -> None:
     sync_docs()
     run_standalone()
     assert_index_alignment()
-    from transcript_store import save_store
+    from transcript_store import persist_sqlite_archive
 
-    save_store()
+    persist_sqlite_archive()
     print(
         f"duration repair complete: fixed={fixed} episodes={len(rows)} "
         f"totalDurationHours={built['meta'].get('totalDurationHours')}"
@@ -961,7 +961,7 @@ def main() -> None:
     sync_docs()
     run_standalone()
     assert_index_alignment()
-    from transcript_store import save_store
+    from transcript_store import persist_sqlite_archive
 
     if not (os.environ.get("SKIP_THEMES") == "1" and not themes_stale) and sqlite_ok:
         from episode_index_align import episode_digest
@@ -971,7 +971,7 @@ def main() -> None:
             {**fingerprint(), "episodeCount": len(compact), "episodeDigest": episode_digest(compact)},
             reason="daily-sync",
         )
-    save_store()
+    persist_sqlite_archive()
     print(
         f"sync complete: episodes={len(rows)} latest={coverage.get('historyLatestListen')} "
         f"accountHours={coverage.get('timeListenedHours')}"

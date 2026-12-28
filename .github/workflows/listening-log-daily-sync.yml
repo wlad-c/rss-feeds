@@ -95,6 +95,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add pocketcasts-history/ docs/
+          # The gzip archive parts are the persisted store; Git LFS is over budget.
+          git reset -q HEAD -- pocketcasts-history/transcripts/full.sqlite
           if git diff --staged --quiet; then
             echo "No listening-history changes"
             exit 0

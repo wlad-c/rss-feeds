@@ -244,6 +244,11 @@ def main() -> int:
         help="Rebuild even when the fingerprint matches the stamp.",
     )
     ap.add_argument(
+        "--skip-export",
+        action="store_true",
+        help="Do not re-export followed-show transcript folders.",
+    )
+    ap.add_argument(
         "--dry-run",
         action="store_true",
         help="Print fingerprint / decide only; do not rebuild or write stamp.",
@@ -254,7 +259,7 @@ def main() -> int:
     from episode_index_align import alignment_errors, episode_digest
     from followed_shows import discover_followed_shows, write_followed_registry
     from publish_followed_transcripts import export_followed, import_folder_transcripts
-    from transcript_store import connect, ensure_sqlite_materialized, repair_episode_indices, save_store
+    from transcript_store import connect, ensure_sqlite_materialized, repair_episode_indices, persist_sqlite_archive
 
     if not ensure_sqlite_materialized():
         print("transcript store missing", flush=True)
@@ -321,7 +326,7 @@ def main() -> int:
             return 0
         run([sys.executable, str(SCRIPTS / "build_word_cloud.py")])
         publish_tables()
-        save_store()
+        persist_sqlite_archive()
         print("refreshed word cloud", flush=True)
         return 0
 
@@ -339,10 +344,10 @@ def main() -> int:
         reason = "store-changed"
     rebuild()
     # Keep public show folders aligned with the store the stats just used.
-    if followed:
+    if followed and not args.skip_export:
         export_followed(followed)
         write_followed_registry(followed)
-    save_store()
+    persist_sqlite_archive()
     episodes = json.loads((TABLES / "episodes.json").read_text(encoding="utf-8"))
     write_stamp(
         {

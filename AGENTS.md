@@ -159,8 +159,8 @@ python3 pocketcasts-history/scripts/export_transcripts.py --rebuild
 store. `docs/transcripts/` is the public readable copy.
 
 `full.sqlite` is a local working copy and is not committed. Git stores it as
-the compressed pieces `pocketcasts-history/transcripts/full.sqlite.gz.000`,
-`.001`, and so on. Do not use Git LFS for it. Scripts load the archive on
+the compressed parts `pocketcasts-history/transcripts/full.sqlite.gz.part-00`,
+`part-01`, and so on. Do not use Git LFS for it. Scripts load the archive on
 their own. After writing to `full.sqlite` directly, save it before committing:
 
 ```bash

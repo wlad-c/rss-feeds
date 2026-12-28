@@ -290,12 +290,19 @@ def write_notebooklm_pack(
     zip_path = folder / pack_zip_name(slug_name)
     entries = [("README.txt", readme), ("urls.txt", url_text)]
     entries += [(f"{slug_name}-part-{i:02d}.txt", body) for i, body in enumerate(txt_bodies, start=1)]
+    if zip_path.exists():
+        try:
+            with zipfile.ZipFile(zip_path) as zf:
+                if zf.namelist() == [n for n, _ in entries] and all(
+                    zf.read(n) == body.encode("utf-8") for n, body in entries
+                ):
+                    return
+        except zipfile.BadZipFile:
+            pass
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        for name, body in entries:
-            # Fixed timestamp so an unchanged pack keeps identical bytes.
-            info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+        for entry_name, body in entries:
+            info = zipfile.ZipInfo(entry_name, date_time=(2026, 1, 1, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
-            info.external_attr = 0o600 << 16
             zf.writestr(info, body)
 
 
@@ -503,14 +510,17 @@ def rebuild_show(name: str) -> dict:
     return {"show": name, "slug": folder.name, "episodes": len(episodes), **overall}
 
 
-def rebuild_all() -> None:
+def rebuild_all(only: list[str] | None = None) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     shows = load_shows()
     # Keep any extra folder an agent already created.
     for folder in sorted(p for p in OUT.iterdir() if p.is_dir()):
         shows.setdefault(folder.name, {"name": folder.name})
     save_shows(shows)
+    scope = {show_slug(name) for name in only} if only else None
     for slug_name, meta in shows.items():
+        if scope is not None and slug_name not in scope:
+            continue
         rebuild_show(meta.get("name") or slug_name)
     write_catalog(shows)
     published = sum(
@@ -682,11 +692,12 @@ def main(argv: list[str] | None = None) -> None:
             shows[show_slug(name)] = {"name": name}
             export_show(name)
         save_shows(shows)
-        from transcript_store import save_store
+        from transcript_store import persist_sqlite_archive
 
-        save_store(DB)
+        persist_sqlite_archive(DB)
 
-    rebuild_all()
+    # Exporting named shows must leave every other show's folder untouched.
+    rebuild_all(only=args.shows if args.shows and not args.rebuild else None)
 
 
 if __name__ == "__main__":

@@ -104,9 +104,16 @@ def test_store_archive_round_trip() -> None:
         conn.commit()
         conn.close()
         before = transcript_store.content_digest(db)
-        assert transcript_store.save_store(db, chunk_bytes=128)
-        assert len(transcript_store.store_chunks(db)) > 1
-        assert not transcript_store.save_store(db, chunk_bytes=128)
+        old = transcript_store.ARCHIVE_PART_BYTES
+        transcript_store.ARCHIVE_PART_BYTES = 128
+        try:
+            parts = transcript_store.persist_sqlite_archive(db)
+            assert len(parts) > 1
+            stamp = parts[0].stat().st_mtime_ns
+            transcript_store.persist_sqlite_archive(db)
+            assert parts[0].stat().st_mtime_ns == stamp
+        finally:
+            transcript_store.ARCHIVE_PART_BYTES = old
         db.unlink()
         assert transcript_store.ensure_sqlite_materialized(db)
         assert transcript_store.content_digest(db) == before

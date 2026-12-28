@@ -21,8 +21,6 @@ TRANSCRIPTS = ROOT / "transcripts"
 DB_PATH = TRANSCRIPTS / "full.sqlite"
 SNIPPET_CHARS = 900
 _LFS_PREFIX = b"version https://git-lfs"
-# Stay well under GitHub's 100 MiB per-file limit.
-STORE_CHUNK_BYTES = 45 * 1024 * 1024
 
 
 def sqlite_is_lfs_pointer(db_path: Path = DB_PATH) -> bool:
@@ -40,23 +38,22 @@ def sqlite_ready(db_path: Path = DB_PATH) -> bool:
     )
 
 
+# GitHub rejects blobs over 100 MiB, so the gzip store is split into parts.
+ARCHIVE_PART_BYTES = 90 * 1024 * 1024
+
+
 def _legacy_gz(db_path: Path) -> Path:
     return db_path.with_name(db_path.name + ".gz")
 
 
-def store_chunks(db_path: Path = DB_PATH) -> list[Path]:
-    """Committed archive pieces: full.sqlite.gz.000, full.sqlite.gz.001, …"""
-    prefix = db_path.name + ".gz."
-    return sorted(
-        p
-        for p in db_path.parent.glob(prefix + "*")
-        if p.name[len(prefix):].isdigit()
-    )
+def _archive_parts(db_path: Path = DB_PATH) -> list[Path]:
+    """Committed archive parts: full.sqlite.gz.part-00, full.sqlite.gz.part-01, …"""
+    return sorted(p for p in db_path.parent.glob(f"{db_path.name}.gz.part-*") if not p.name.endswith(".tmp"))
 
 
 def _archive_sets(db_path: Path) -> list[list[Path]]:
     sets = []
-    chunks = store_chunks(db_path)
+    chunks = _archive_parts(db_path)
     if chunks:
         sets.append(chunks)
     legacy = _legacy_gz(db_path)
@@ -106,6 +103,8 @@ def content_digest(db_path: Path = DB_PATH) -> str:
             "FROM transcripts ORDER BY episode_idx"
         ):
             h.update(repr(row).encode("utf-8"))
+    except sqlite3.Error:
+        h.update(_files_digest([db_path]).encode())
     finally:
         conn.close()
     return h.hexdigest()[:24]
@@ -148,7 +147,11 @@ def ensure_sqlite_materialized(db_path: Path = DB_PATH) -> bool:
     if not sets:
         return sqlite_ready(db_path)
     ready = sqlite_ready(db_path)
-    if ready and _read_sidecar(db_path).get("archive") == _archive_digest(db_path):
+    if (
+        ready
+        and _read_sidecar(db_path).get("archive") == _archive_digest(db_path)
+        and _freshness(db_path)[1] > 0
+    ):
         return True
 
     candidates: list[Path] = []
@@ -175,10 +178,10 @@ def ensure_sqlite_materialized(db_path: Path = DB_PATH) -> bool:
     return sqlite_ready(db_path)
 
 
-def save_store(db_path: Path = DB_PATH, chunk_bytes: int = STORE_CHUNK_BYTES) -> bool:
-    """Write full.sqlite to the committed archive. Returns True when rewritten."""
+def persist_sqlite_archive(db_path: Path = DB_PATH) -> list[Path]:
+    """Write full.sqlite as gzip parts that each stay under GitHub's file cap."""
     if not sqlite_ready(db_path):
-        return False
+        return []
     conn = sqlite3.connect(db_path, timeout=60)
     try:
         conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
@@ -188,28 +191,28 @@ def save_store(db_path: Path = DB_PATH, chunk_bytes: int = STORE_CHUNK_BYTES) ->
     side = _read_sidecar(db_path)
     legacy = _legacy_gz(db_path)
     if (
-        store_chunks(db_path)
+        _archive_parts(db_path)
         and not legacy.exists()
         and side.get("content") == content
         and side.get("archive") == _archive_digest(db_path)
     ):
-        return False
+        return _archive_parts(db_path)
 
     tmp = db_path.with_name(db_path.name + ".gz.tmp")
     pieces: list[Path] = []
     try:
         with db_path.open("rb") as src, tmp.open("wb") as raw:
-            with gzip.GzipFile(filename="", mode="wb", fileobj=raw, compresslevel=9, mtime=0) as dst:
+            with gzip.GzipFile(filename="", mode="wb", fileobj=raw, compresslevel=6, mtime=0) as dst:
                 shutil.copyfileobj(src, dst, 1024 * 1024)
         with tmp.open("rb") as src:
             while True:
-                block = src.read(chunk_bytes)
+                block = src.read(ARCHIVE_PART_BYTES)
                 if not block:
                     break
-                piece = db_path.with_name(f"{db_path.name}.gz.{len(pieces):03d}.tmp")
+                piece = db_path.with_name(f"{db_path.name}.gz.part-{len(pieces):02d}.tmp")
                 piece.write_bytes(block)
                 pieces.append(piece)
-        for old in store_chunks(db_path):
+        for old in _archive_parts(db_path):
             old.unlink()
         for piece in pieces:
             piece.replace(piece.with_suffix(""))
@@ -219,9 +222,9 @@ def save_store(db_path: Path = DB_PATH, chunk_bytes: int = STORE_CHUNK_BYTES) ->
         for piece in pieces:
             piece.unlink(missing_ok=True)
     _write_sidecar(db_path, content)
-    total = sum(p.stat().st_size for p in store_chunks(db_path))
-    print(f"saved transcript store ({len(pieces)} archive pieces, {total} bytes)", flush=True)
-    return True
+    total = sum(p.stat().st_size for p in _archive_parts(db_path))
+    print(f"saved transcript store ({len(pieces)} archive parts, {total} bytes)", flush=True)
+    return _archive_parts(db_path)
 
 
 def _norm(s: str | None) -> str:
@@ -509,16 +512,16 @@ def repair_episode_indices(
     Orphan rows (no matching episode) are deleted so stale idx cannot poison tagging.
     """
     # O(1) lookup — nested scan was ~minutes on 8k×22k rows and invited drift bugs.
-    by_key: dict[tuple[str, str], int] = {}
+    by_key: dict[tuple[str, str], list[int]] = {}
     for i, ep in enumerate(episodes):
         key = (_norm(ep.get("p")), _norm(ep.get("e")))
-        if key[0] and key[1] and key not in by_key:
-            by_key[key] = i
+        if key[0] and key[1]:
+            by_key.setdefault(key, []).append(i)
 
     rows = list(
         conn.execute(
             "SELECT episode_idx, podcast, episode, src, url, chars, text, updated_at "
-            "FROM transcripts"
+            "FROM transcripts ORDER BY episode_idx"
         )
     )
     target: dict[int, tuple] = {}
@@ -527,7 +530,11 @@ def repair_episode_indices(
     for row in rows:
         _idx, podcast, episode, src, url, chars, text, updated_at = row
         key = (_norm(podcast), _norm(episode))
-        match_i = by_key.get(key) if key[0] and key[1] else None
+        slots = by_key.get(key) if key[0] and key[1] else None
+        match_i = None
+        if slots:
+            # Repeated listens of one title keep their own rows in order.
+            match_i = next((s for s in slots if s not in target), slots[0])
         if match_i is None:
             orphans += 1
             continue
@@ -687,6 +694,6 @@ if __name__ == "__main__":
     if cmd == "save":
         if not ensure_sqlite_materialized():
             raise SystemExit(1)
-        save_store()
+        persist_sqlite_archive()
         raise SystemExit(0)
     raise SystemExit("usage: transcript_store.py load|save")
