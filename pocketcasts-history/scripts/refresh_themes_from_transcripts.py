@@ -271,6 +271,16 @@ def main() -> int:
     else:
         reason = "store-changed"
     rebuild()
+    # Keep public show folders aligned with the store the stats just used.
+    try:
+        from followed_shows import discover_followed_shows
+        from publish_followed_transcripts import export_followed
+
+        followed = discover_followed_shows()
+        if followed:
+            export_followed(followed)
+    except Exception as exc:  # noqa: BLE001
+        print(f"followed-show export skipped: {exc}", flush=True)
     stamp_fp = fp if not adopted else fingerprint()
     episodes = json.loads((TABLES / "episodes.json").read_text(encoding="utf-8"))
     write_stamp(

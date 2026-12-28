@@ -1,9 +1,9 @@
 name: Listening Log show transcripts
 
-# After the midnight listening-history sync (and every 6 hours), fill any
-# newly listened Beyond the Ballot Box episodes with publisher transcripts
-# or local Whisper STT, publish readable copies under
-# docs/transcripts/beyond-the-ballot-box/, then rebuild themes / word cloud.
+# After the midnight listening-history sync (and every 6 hours), keep every
+# show that already has published transcripts up to date. New listens are
+# written to full.sqlite, exported into docs/transcripts/<show-slug>/, and
+# folded into Listening Log themes, notes, and word-cloud stats.
 on:
   schedule:
     - cron: "35 */6 * * *"
@@ -25,7 +25,7 @@ jobs:
       github.event_name != 'workflow_run' ||
       github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
         with:
@@ -44,45 +44,28 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
 
-      - name: Harvest new Beyond the Ballot Box transcripts
-        id: harvest
+      - name: Follow published shows
         run: |
           set -euo pipefail
           python3 -c "from pathlib import Path; import sys; sys.path.insert(0, 'pocketcasts-history/scripts'); from transcript_store import ensure_sqlite_materialized; raise SystemExit(0 if ensure_sqlite_materialized() else 1)"
-          python3 pocketcasts-history/scripts/harvest_show_transcripts.py \
-            --shows "Beyond the Ballot Box" \
-            --model small.en \
-            --max-episodes 12 \
-            | tee /tmp/btbb-harvest.log
-          python3 pocketcasts-history/scripts/audit_transcript_alignment.py
-          if grep -q '"stt": 0' /tmp/btbb-harvest.log && grep -q '"publisher": 0' /tmp/btbb-harvest.log; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Publish readable transcripts and rebuild themes
-        if: steps.harvest.outputs.changed == 'true'
-        run: |
-          set -euo pipefail
-          python3 pocketcasts-history/scripts/export_transcripts.py \
-            --shows "Beyond the Ballot Box"
-          python3 pocketcasts-history/scripts/refresh_themes_from_transcripts.py --force
+          python3 pocketcasts-history/scripts/publish_followed_transcripts.py \
+            --max-episodes 4
           python3 pocketcasts-history/scripts/audit_transcript_alignment.py
           python3 pocketcasts-history/scripts/test_episode_index_align.py
           python3 pocketcasts-history/scripts/test_export_transcripts.py
+          python3 pocketcasts-history/scripts/test_followed_shows.py
+          python3 pocketcasts-history/scripts/test_harvest_show_transcripts.py
 
       - name: Commit and push if changed
-        if: steps.harvest.outputs.changed == 'true'
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add pocketcasts-history/ docs/
           if git diff --staged --quiet; then
-            echo "No file changes after harvest"
+            echo "No file changes after followed-show publish"
             exit 0
           fi
-          git commit -m "Harvest Beyond the Ballot Box transcripts ($(date -u +%Y-%m-%dT%H:%MZ))"
+          git commit -m "Publish followed-show transcripts ($(date -u +%Y-%m-%dT%H:%MZ))"
           git pull --rebase origin main
           git push origin HEAD:main

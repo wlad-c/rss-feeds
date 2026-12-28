@@ -129,12 +129,13 @@ python3 scripts/refresh_themes_from_transcripts.py \
 `cursor/xv-gemini-transcripts-8084` when that branch has more transcript chars
 than `main`. Manual: Actions → Listening Log theme refresh → Run workflow.
 
-**Beyond the Ballot Box:** GitHub Action **Listening Log show transcripts**
-runs after each successful daily sync and every 6 hours. It harvests publisher
-transcripts when Omny publishes them, otherwise local Whisper (`small.en`) for
-newly listened episodes (up to 6 per run), exports readable copies to
-`docs/transcripts/beyond-the-ballot-box/`, then rebuilds themes if the store
-grew. Manual: Actions → Listening Log show transcripts → Run workflow.
+**Followed shows:** GitHub Action **Listening Log show transcripts** runs after
+each successful daily sync and every 6 hours. Any show whose folder already has
+published transcripts is followed. The job harvests publisher text or Whisper
+for missing listens (newest first, a few per run), writes `full.sqlite`,
+exports `docs/transcripts/<show-slug>/`, and rebuilds Listening Log themes,
+notes, and word-cloud stats. Manual: Actions → Listening Log show transcripts
+→ Run workflow.
 
 ## Daily sync
 

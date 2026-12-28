@@ -22,4 +22,6 @@ import: NotebookLM caps one source at 500,000 words. Download
 Do not publish a generic `notebooklm.zip`; the filename must include the show
 slug so Downloads stays identifiable. Do not hand-edit generated HTML.
 
-Full agent rules: [`AGENTS.md`](../../AGENTS.md#transcript-folders-hard-rule).
+Once a show folder has published transcripts, later episodes of that show are
+harvested automatically into the transcript database, this folder, and the
+Listening Log stats. Full agent rules: [`AGENTS.md`](../../AGENTS.md#transcript-folders-hard-rule).
