@@ -186,6 +186,7 @@ def adopt_remote_store(branch: str) -> bool:
 
 def rebuild() -> None:
     run([sys.executable, str(SCRIPTS / "rebuild_theme_hierarchy.py")])
+    run([sys.executable, str(SCRIPTS / "build_word_cloud.py")])
     run([sys.executable, str(SCRIPTS / "sync_docs_tables.py")], cwd=REPO)
     standalone = ROOT / "build-standalone.py"
     if standalone.exists():
@@ -205,6 +206,11 @@ def main() -> int:
         help="Rebuild even when the fingerprint matches the stamp.",
     )
     ap.add_argument(
+        "--skip-export",
+        action="store_true",
+        help="Do not re-export followed-show transcript folders.",
+    )
+    ap.add_argument(
         "--dry-run",
         action="store_true",
         help="Print fingerprint / decide only; do not rebuild or write stamp.",
@@ -220,8 +226,25 @@ def main() -> int:
     from transcript_store import ensure_sqlite_materialized
 
     ensure_sqlite_materialized()
-    fp = fingerprint()
     episodes = json.loads((TABLES / "episodes.json").read_text(encoding="utf-8"))
+    if not args.dry_run:
+        from transcript_store import connect, repair_episode_indices
+
+        conn = connect()
+        try:
+            repair_episode_indices(conn, episodes)
+        finally:
+            conn.close()
+        if not args.skip_export:
+            from followed_shows import discover_followed_shows
+            from publish_followed_transcripts import import_folder_transcripts
+            from transcript_store import persist_sqlite_archive
+
+            imported = import_folder_transcripts(discover_followed_shows())
+            if imported:
+                print(f"imported_from_folders={imported}", flush=True)
+                persist_sqlite_archive()
+    fp = fingerprint()
     episode_fp = {
         "episodeCount": len(episodes),
         "episodeDigest": episode_digest(episodes),
@@ -276,12 +299,12 @@ def main() -> int:
         from followed_shows import discover_followed_shows
         from publish_followed_transcripts import export_followed
 
-        followed = discover_followed_shows()
+        followed = [] if args.skip_export else discover_followed_shows()
         if followed:
             export_followed(followed)
     except Exception as exc:  # noqa: BLE001
         print(f"followed-show export skipped: {exc}", flush=True)
-    stamp_fp = fp if not adopted else fingerprint()
+    stamp_fp = fingerprint()
     episodes = json.loads((TABLES / "episodes.json").read_text(encoding="utf-8"))
     write_stamp(
         {

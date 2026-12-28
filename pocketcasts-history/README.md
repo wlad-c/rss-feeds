@@ -137,6 +137,11 @@ exports `docs/transcripts/<show-slug>/`, and rebuilds Listening Log themes,
 notes, and word-cloud stats. Manual: Actions → Listening Log show transcripts
 → Run workflow.
 
+The store is persisted in git as `transcripts/full.sqlite.gz.part-*` so each
+file stays under GitHub's 100 MiB limit. Write it with
+`transcript_store.persist_sqlite_archive()`; `ensure_sqlite_materialized()`
+restores it.
+
 ## Daily sync
 
 Refresh listening history from Pocket Casts (needs `POCKETCAST_EMAIL` / `POCKETCAST_PASSWORD`):

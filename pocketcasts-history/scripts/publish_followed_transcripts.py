@@ -30,12 +30,15 @@ from followed_shows import (  # noqa: E402
     write_followed_registry,
 )
 from harvest_show_transcripts import main as harvest_main  # noqa: E402
+from refresh_themes_from_transcripts import fingerprint  # noqa: E402
 from refresh_themes_from_transcripts import main as refresh_main  # noqa: E402
 from transcript_store import (  # noqa: E402
     TABLES,
     connect,
     ensure_sqlite_materialized,
     get_full,
+    persist_sqlite_archive,
+    repair_episode_indices,
     upsert_full,
 )
 
@@ -59,6 +62,7 @@ def import_folder_transcripts(shows: list[str]) -> int:
     conn = connect()
     imported = 0
     try:
+        repair_episode_indices(conn, episodes)
         for show in shows:
             folder = DOCS_TRANSCRIPTS / show_slug(show)
             manifest_path = folder / "manifest.json"
@@ -89,7 +93,13 @@ def import_folder_transcripts(shows: list[str]) -> int:
                     expect_episode=title,
                     identity_fallback=True,
                 )
-                if current and int(current.get("chars") or 0) >= len(text):
+                if current and (
+                    int(current.get("chars") or 0) >= len(text)
+                    or (
+                        current.get("src") in ("transcript", "stt", "youtube")
+                        and int(current.get("chars") or 0) >= MIN_CHARS
+                    )
+                ):
                     continue
                 if upsert_full(
                     conn,
@@ -108,10 +118,12 @@ def import_folder_transcripts(shows: list[str]) -> int:
 
 
 def export_followed(shows: list[str]) -> dict[str, int]:
+    # Never let an older store wipe transcripts that only exist in a folder.
+    import_folder_transcripts(shows)
     counts = {}
     for show in shows:
         counts[show] = export_show(show)
-    rebuild_all()
+    rebuild_all(only=shows)
     return counts
 
 
@@ -132,6 +144,7 @@ def main(argv: list[str] | None = None) -> int:
 
     imported = 0 if args.dry_run else import_folder_transcripts(shows)
     print(f"imported_from_folders={imported}", flush=True)
+    before = {} if args.dry_run else fingerprint()
 
     harvest_rc = 0
     if not args.skip_harvest:
@@ -142,6 +155,7 @@ def main(argv: list[str] | None = None) -> int:
             str(args.max_episodes),
             "--model",
             whisper_model(shows),
+            "--no-gzip",
         ]
         if args.dry_run:
             harvest_args.append("--dry-run")
@@ -150,11 +164,17 @@ def main(argv: list[str] | None = None) -> int:
     if args.dry_run:
         return harvest_rc
 
+    changed = bool(imported) or fingerprint().get("digest") != before.get("digest")
+    if not changed:
+        print("no new transcripts", flush=True)
+        return harvest_rc
+
     exported = export_followed(shows)
     print(json.dumps({"exported": exported}, ensure_ascii=False), flush=True)
+    persist_sqlite_archive()
 
     if not args.skip_themes:
-        theme_rc = refresh_with(["--force"])
+        theme_rc = refresh_with(["--force", "--skip-export"])
         if theme_rc:
             return theme_rc
     return harvest_rc

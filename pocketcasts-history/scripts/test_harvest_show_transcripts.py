@@ -62,7 +62,35 @@ def test_match_title_when_clip_missing() -> None:
     assert match_feed_item(feed, ep_ok, "") is item
 
 
+def test_split_archive_round_trip() -> None:
+    import sqlite3
+    import tempfile
+
+    import transcript_store
+
+    with tempfile.TemporaryDirectory() as td:
+        db = Path(td) / "full.sqlite"
+        conn = sqlite3.connect(db)
+        conn.execute("CREATE TABLE t(x TEXT)")
+        conn.executemany("INSERT INTO t VALUES (?)", [(f"row {i}" * 20,) for i in range(2000)])
+        conn.commit()
+        conn.close()
+        original = db.read_bytes()
+        old = transcript_store.ARCHIVE_PART_BYTES
+        transcript_store.ARCHIVE_PART_BYTES = 4096
+        try:
+            parts = transcript_store.persist_sqlite_archive(db)
+        finally:
+            transcript_store.ARCHIVE_PART_BYTES = old
+        assert len(parts) > 1
+        db.unlink()
+        sqlite3.connect(db).execute("CREATE TABLE empty(x)").connection.close()
+        assert transcript_store.ensure_sqlite_materialized(db)
+        assert db.read_bytes() == original
+
+
 if __name__ == "__main__":
+    test_split_archive_round_trip()
     test_clip_id_from_omny_url()
     test_match_prefers_clip_id_over_title()
     test_match_title_when_clip_missing()

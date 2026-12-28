@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import shutil
 import sqlite3
 import subprocess
 from pathlib import Path
@@ -37,32 +38,62 @@ def sqlite_ready(db_path: Path = DB_PATH) -> bool:
     )
 
 
-def _inflate_sqlite_gz(db_path: Path = DB_PATH) -> bool:
-    """Restore full.sqlite from the repo gzip when Git LFS cannot serve it."""
-    gz_path = db_path.with_suffix(db_path.suffix + ".gz")
-    if not gz_path.exists() or gz_path.stat().st_size < 1024:
-        return False
-    tmp_path = db_path.with_suffix(db_path.suffix + ".tmp")
+# GitHub rejects blobs over 100 MiB, so the gzip store is split into parts.
+ARCHIVE_PART_BYTES = 90 * 1024 * 1024
+
+
+def _archive_parts(db_path: Path = DB_PATH) -> list[Path]:
+    return sorted(db_path.parent.glob(f"{db_path.name}.gz.part-*"))
+
+
+def _inflate_archive(parts: list[Path], dest: Path) -> None:
+    """Inflate one gzip stream stored as one or more consecutive byte parts."""
+    joined = dest.with_suffix(dest.suffix + ".joined")
     try:
-        with gzip.open(gz_path, "rb") as src, tmp_path.open("wb") as dst:
-            while True:
-                chunk = src.read(1024 * 1024)
-                if not chunk:
-                    break
-                dst.write(chunk)
-        tmp_path.replace(db_path)
-    except OSError as exc:
-        print(f"sqlite gzip restore failed ({exc})")
-        if tmp_path.exists():
-            tmp_path.unlink()
-        return False
-    return sqlite_ready(db_path)
+        src_path = parts[0]
+        if len(parts) > 1:
+            with joined.open("wb") as out:
+                for part in parts:
+                    with part.open("rb") as src:
+                        shutil.copyfileobj(src, out, 1024 * 1024)
+            src_path = joined
+        with gzip.open(src_path, "rb") as src, dest.open("wb") as dst:
+            shutil.copyfileobj(src, dst, 1024 * 1024)
+    finally:
+        joined.unlink(missing_ok=True)
+
+
+def persist_sqlite_archive(db_path: Path = DB_PATH) -> list[Path]:
+    """Write full.sqlite as gzip parts that each stay under GitHub's file cap."""
+    conn = sqlite3.connect(db_path)
+    try:
+        conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+    finally:
+        conn.close()
+    gz_path = db_path.with_suffix(db_path.suffix + ".gz")
+    tmp = db_path.with_suffix(db_path.suffix + ".gz.tmp")
+    with db_path.open("rb") as src, gzip.open(tmp, "wb", compresslevel=6) as dst:
+        shutil.copyfileobj(src, dst, 1024 * 1024)
+    for old in _archive_parts(db_path):
+        old.unlink()
+    gz_path.unlink(missing_ok=True)
+    written: list[Path] = []
+    with tmp.open("rb") as src:
+        while True:
+            chunk = src.read(ARCHIVE_PART_BYTES)
+            if not chunk:
+                break
+            part = db_path.parent / f"{db_path.name}.gz.part-{len(written):02d}"
+            part.write_bytes(chunk)
+            written.append(part)
+    tmp.unlink()
+    return written
 
 
 def ensure_sqlite_materialized(db_path: Path = DB_PATH) -> bool:
     """Materialize Git LFS sqlite when the working tree only has a pointer.
 
-    When Git LFS cannot publish a newer store, ``full.sqlite.gz`` is the
+    When Git LFS cannot publish a newer store, ``full.sqlite.gz.part-*`` is the
     source of truth if it inflates to a larger database than the LFS object.
     """
     if not sqlite_ready(db_path) and (
@@ -81,24 +112,23 @@ def ensure_sqlite_materialized(db_path: Path = DB_PATH) -> bool:
         except (OSError, subprocess.CalledProcessError) as exc:
             print(f"git lfs pull failed ({exc})")
     gz_path = db_path.with_suffix(db_path.suffix + ".gz")
+    candidates = []
+    parts = _archive_parts(db_path)
+    if parts:
+        candidates.append(parts)
     if gz_path.exists() and gz_path.stat().st_size >= 1024:
+        candidates.append([gz_path])
+    tmp_path = db_path.with_suffix(db_path.suffix + ".tmp")
+    for archive in candidates:
         current = db_path.stat().st_size if sqlite_ready(db_path) else 0
-        tmp_path = db_path.with_suffix(db_path.suffix + ".tmp")
         try:
-            with gzip.open(gz_path, "rb") as src, tmp_path.open("wb") as dst:
-                while True:
-                    chunk = src.read(1024 * 1024)
-                    if not chunk:
-                        break
-                    dst.write(chunk)
+            _inflate_archive(archive, tmp_path)
             if tmp_path.stat().st_size > current:
                 tmp_path.replace(db_path)
-            elif tmp_path.exists():
-                tmp_path.unlink()
-        except OSError as exc:
+        except (OSError, EOFError) as exc:
             print(f"sqlite gzip restore failed ({exc})")
-            if tmp_path.exists():
-                tmp_path.unlink()
+        finally:
+            tmp_path.unlink(missing_ok=True)
     return sqlite_ready(db_path)
 
 
