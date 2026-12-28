@@ -79,6 +79,7 @@ SHOW_LANGUAGE: dict[str, str] = {
     "Asia Geopolitics": "en",
     "Beyond the Ballot Box": "en",
     "Bridget's Kerusi Panas": "en",
+    "Lowy Institute": "en",
     "Petit Journal": "pt",
     "Xadrez Verbal": "pt",
 }
