@@ -173,6 +173,13 @@ YT_CHANNELS: dict[str, dict] = {
         # so a weekly upload cannot steal a one-off.
         "min_score": 0.80,
     },
+    "Petit Journal": {
+        "handle": "@PetitJournalPodcast",
+        "title_must": None,
+        "reject_title": [],
+        "min_score": 0.72,
+        "channel_limit": 2000,
+    },
     "Lowy Institute": {
         "handle": "@LowyInstitute",
         "title_must": None,
