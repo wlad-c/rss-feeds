@@ -136,6 +136,10 @@ python3 pocketcasts-history/scripts/export_transcripts.py --rebuild
 - Name the NotebookLM pack after the show slug:
   `docs/transcripts/<show-slug>/<show-slug>-notebooklm.zip`.
   Example: `xadrez-verbal/xadrez-verbal-notebooklm.zip`.
+- Once a show folder has published transcripts, that show is followed.
+  New listens are harvested automatically into `full.sqlite`, exported back
+  into the show folder, and rebuilt into Listening Log themes, notes, and
+  word-cloud stats. Do not wait for a manual export or stats refresh.
 - Leave other shows’ folders, manifests, and episode files untouched.
 
 ### Do not

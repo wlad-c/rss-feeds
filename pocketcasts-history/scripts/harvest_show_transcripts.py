@@ -70,6 +70,8 @@ SHOW_FEEDS: dict[str, str] = {
 
 SHOW_LANGUAGE: dict[str, str] = {
     "Beyond the Ballot Box": "en",
+    "Petit Journal": "fr",
+    "Xadrez Verbal": "pt",
 }
 
 
