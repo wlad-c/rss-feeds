@@ -63,6 +63,8 @@ CLIP_RE = re.compile(
 
 # Known Omny playlist feeds (skip iTunes lookup).
 SHOW_FEEDS: dict[str, str] = {
+    # iTunes search returns an unrelated show with the same name.
+    "Are We OK?": "https://anchor.fm/s/ef6a6cd4/podcast/rss",
     "Beyond the Ballot Box": (
         "https://www.omnycontent.com/d/playlist/"
         "de62ff84-6498-49d0-a266-a9d50120c712/"
@@ -72,6 +74,7 @@ SHOW_FEEDS: dict[str, str] = {
 }
 
 SHOW_LANGUAGE: dict[str, str] = {
+    "Are We OK?": "en",
     "Australia in the World": "en",
     "Asia Geopolitics": "en",
     "Beyond the Ballot Box": "en",
