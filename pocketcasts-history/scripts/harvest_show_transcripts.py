@@ -72,6 +72,7 @@ SHOW_FEEDS: dict[str, str] = {
 }
 
 SHOW_LANGUAGE: dict[str, str] = {
+    "Asia Geopolitics": "en",
     "Beyond the Ballot Box": "en",
     "Bridget's Kerusi Panas": "en",
     "Petit Journal": "pt",
