@@ -28,7 +28,7 @@
       "kind": "local",
       "facet": "local",
       "count": 8831,
-      "hours": 1212.76,
+      "hours": 1214.41,
       "byYear": {
         "2019": 590,
         "2020": 837,
@@ -178,7 +178,7 @@
       "kind": "local",
       "facet": "local",
       "count": 6832,
-      "hours": 597.61,
+      "hours": 609.58,
       "byYear": {
         "2019": 331,
         "2020": 634,
@@ -253,7 +253,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 5466,
-      "hours": 334.31,
+      "hours": 337.63,
       "byYear": {
         "2019": 154,
         "2020": 360,
@@ -328,7 +328,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 5365,
-      "hours": 330.32,
+      "hours": 331.56,
       "byYear": {
         "2019": 129,
         "2020": 177,
@@ -403,7 +403,7 @@
       "kind": "local",
       "facet": "local",
       "count": 4213,
-      "hours": 307.03,
+      "hours": 308.51,
       "byYear": {
         "2019": 103,
         "2020": 208,
@@ -472,88 +472,13 @@
       "children": []
     },
     {
-      "id": "eu-government",
-      "name": "European government",
-      "blurb": "European governments and EU institutions.",
-      "kind": "local",
-      "facet": "local",
-      "count": 3339,
-      "hours": 266.56,
-      "byYear": {
-        "2019": 100,
-        "2020": 159,
-        "2021": 178,
-        "2022": 293,
-        "2023": 485,
-        "2024": 597,
-        "2025": 780,
-        "2026": 747
-      },
-      "evidence": {
-        "title": 12,
-        "notes": 34,
-        "transcript": 3293
-      },
-      "samples": [
-        {
-          "i": 0,
-          "e": "Ely Ratner: The China challenge — Has America lost its way?",
-          "p": "Lowy Institute",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 1,
-          "e": "2026: The year of rupture",
-          "p": "Lowy Institute",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 3,
-          "e": "Senator Tim Ayres on the Australian Government’s National AI Plan",
-          "p": "Lowy Institute",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 4,
-          "e": "Troy Bramston: How Gough Whitlam reshaped Australia's place in the world",
-          "p": "Lowy Institute",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 27,
-          "e": "Najib's Full Pardon Next? | Muhyiddin & Saddiq's CSA | EP 110",
-          "p": "Are We OK?",
-          "d": "2026-12-25"
-        },
-        {
-          "i": 54,
-          "e": "Retrospectiva 2026",
-          "p": "Petit Journal",
-          "d": "2026-12-22"
-        },
-        {
-          "i": 78,
-          "e": "What to Do About the Refugee Crisis",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-19"
-        },
-        {
-          "i": 82,
-          "e": "Xadrez Verbal #488 G-20 no último do ano",
-          "p": "Xadrez Verbal",
-          "d": "2026-12-19"
-        }
-      ],
-      "children": []
-    },
-    {
       "id": "israel-gaza-war",
       "name": "Israel–Gaza war",
       "blurb": "Israel–Gaza war coverage.",
       "kind": "story",
       "facet": "story",
       "count": 2509,
-      "hours": 249.96,
+      "hours": 250.96,
       "byYear": {
         "2019": 57,
         "2020": 66,
@@ -622,13 +547,88 @@
       "children": []
     },
     {
+      "id": "eu-government",
+      "name": "European government",
+      "blurb": "European governments and EU institutions.",
+      "kind": "local",
+      "facet": "local",
+      "count": 2670,
+      "hours": 224.33,
+      "byYear": {
+        "2019": 100,
+        "2020": 159,
+        "2021": 178,
+        "2022": 293,
+        "2023": 333,
+        "2024": 419,
+        "2025": 614,
+        "2026": 574
+      },
+      "evidence": {
+        "title": 12,
+        "notes": 34,
+        "transcript": 2624
+      },
+      "samples": [
+        {
+          "i": 0,
+          "e": "Ely Ratner: The China challenge — Has America lost its way?",
+          "p": "Lowy Institute",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 1,
+          "e": "2026: The year of rupture",
+          "p": "Lowy Institute",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 3,
+          "e": "Senator Tim Ayres on the Australian Government’s National AI Plan",
+          "p": "Lowy Institute",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 4,
+          "e": "Troy Bramston: How Gough Whitlam reshaped Australia's place in the world",
+          "p": "Lowy Institute",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 27,
+          "e": "Najib's Full Pardon Next? | Muhyiddin & Saddiq's CSA | EP 110",
+          "p": "Are We OK?",
+          "d": "2026-12-25"
+        },
+        {
+          "i": 54,
+          "e": "Retrospectiva 2026",
+          "p": "Petit Journal",
+          "d": "2026-12-22"
+        },
+        {
+          "i": 78,
+          "e": "What to Do About the Refugee Crisis",
+          "p": "Beyond the Ballot Box",
+          "d": "2026-12-19"
+        },
+        {
+          "i": 82,
+          "e": "Xadrez Verbal #488 G-20 no último do ano",
+          "p": "Xadrez Verbal",
+          "d": "2026-12-19"
+        }
+      ],
+      "children": []
+    },
+    {
       "id": "diplomacy",
       "name": "Diplomacy",
       "blurb": "Diplomacy and foreign policy.",
       "kind": "domain",
       "facet": "domain",
       "count": 4302,
-      "hours": 196.78,
+      "hours": 197.09,
       "byYear": {
         "2019": 262,
         "2020": 442,
@@ -703,7 +703,7 @@
       "kind": "local",
       "facet": "local",
       "count": 2479,
-      "hours": 193.59,
+      "hours": 193.91,
       "byYear": {
         "2019": 89,
         "2020": 163,
@@ -772,88 +772,13 @@
       "children": []
     },
     {
-      "id": "us-defence",
-      "name": "US defence",
-      "blurb": "US military and Pentagon.",
-      "kind": "local",
-      "facet": "local",
-      "count": 3911,
-      "hours": 188.47,
-      "byYear": {
-        "2019": 103,
-        "2020": 103,
-        "2021": 147,
-        "2022": 344,
-        "2023": 537,
-        "2024": 642,
-        "2025": 985,
-        "2026": 1050
-      },
-      "evidence": {
-        "title": 71,
-        "notes": 34,
-        "transcript": 3806
-      },
-      "samples": [
-        {
-          "i": 0,
-          "e": "Ely Ratner: The China challenge — Has America lost its way?",
-          "p": "Lowy Institute",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 1,
-          "e": "2026: The year of rupture",
-          "p": "Lowy Institute",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 3,
-          "e": "Senator Tim Ayres on the Australian Government’s National AI Plan",
-          "p": "Lowy Institute",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 4,
-          "e": "Troy Bramston: How Gough Whitlam reshaped Australia's place in the world",
-          "p": "Lowy Institute",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 8,
-          "e": "The Asia Geopolitics of 2026",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 9,
-          "e": "Confident Kim’s State Visit to China",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 11,
-          "e": "US-ROK Alliance Management via Social Media",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 15,
-          "e": "Why Did China Test a Submarine-launched Ballistic Missile?",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-26"
-        }
-      ],
-      "children": []
-    },
-    {
       "id": "ideas-society",
       "name": "Ideas & society",
       "blurb": "Ideas, society, and everyday life.",
       "kind": "domain",
       "facet": "domain",
       "count": 2994,
-      "hours": 187.99,
+      "hours": 189.41,
       "byYear": {
         "2019": 68,
         "2020": 136,
@@ -915,6 +840,81 @@
         {
           "i": 13,
           "e": "Transaction or Transformation? Inside the Russia-North Korea Relationship",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-26"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "us-defence",
+      "name": "US defence",
+      "blurb": "US military and Pentagon.",
+      "kind": "local",
+      "facet": "local",
+      "count": 3911,
+      "hours": 188.9,
+      "byYear": {
+        "2019": 103,
+        "2020": 103,
+        "2021": 147,
+        "2022": 344,
+        "2023": 537,
+        "2024": 642,
+        "2025": 985,
+        "2026": 1050
+      },
+      "evidence": {
+        "title": 71,
+        "notes": 34,
+        "transcript": 3806
+      },
+      "samples": [
+        {
+          "i": 0,
+          "e": "Ely Ratner: The China challenge — Has America lost its way?",
+          "p": "Lowy Institute",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 1,
+          "e": "2026: The year of rupture",
+          "p": "Lowy Institute",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 3,
+          "e": "Senator Tim Ayres on the Australian Government’s National AI Plan",
+          "p": "Lowy Institute",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 4,
+          "e": "Troy Bramston: How Gough Whitlam reshaped Australia's place in the world",
+          "p": "Lowy Institute",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 8,
+          "e": "The Asia Geopolitics of 2026",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 9,
+          "e": "Confident Kim’s State Visit to China",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 11,
+          "e": "US-ROK Alliance Management via Social Media",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 15,
+          "e": "Why Did China Test a Submarine-launched Ballistic Missile?",
           "p": "Asia Geopolitics",
           "d": "2026-12-26"
         }
@@ -997,163 +997,13 @@
       "children": []
     },
     {
-      "id": "eu-elections",
-      "name": "European elections",
-      "blurb": "Elections across Europe.",
-      "kind": "local",
-      "facet": "local",
-      "count": 2029,
-      "hours": 175.68,
-      "byYear": {
-        "2019": 74,
-        "2020": 106,
-        "2021": 111,
-        "2022": 145,
-        "2023": 260,
-        "2024": 425,
-        "2025": 423,
-        "2026": 485
-      },
-      "evidence": {
-        "title": 8,
-        "notes": 8,
-        "transcript": 2013
-      },
-      "samples": [
-        {
-          "i": 1,
-          "e": "2026: The year of rupture",
-          "p": "Lowy Institute",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 27,
-          "e": "Najib's Full Pardon Next? | Muhyiddin & Saddiq's CSA | EP 110",
-          "p": "Are We OK?",
-          "d": "2026-12-25"
-        },
-        {
-          "i": 54,
-          "e": "Retrospectiva 2026",
-          "p": "Petit Journal",
-          "d": "2026-12-22"
-        },
-        {
-          "i": 82,
-          "e": "Xadrez Verbal #488 G-20 no último do ano",
-          "p": "Xadrez Verbal",
-          "d": "2026-12-19"
-        },
-        {
-          "i": 93,
-          "e": "Making Sense of the Rise of Far-Right Movements Globally",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-18"
-        },
-        {
-          "i": 106,
-          "e": "A volta das empresas ao financiamento de campanhas eleitorais",
-          "p": "O Assunto",
-          "d": "2026-12-18"
-        },
-        {
-          "i": 111,
-          "e": "O maior dos patos mancos - BP 1201",
-          "p": "Petit Journal",
-          "d": "2026-12-18"
-        },
-        {
-          "i": 118,
-          "e": "Reino Unido vai voltar pra UE? - BP 1200",
-          "p": "Petit Journal",
-          "d": "2026-12-17"
-        }
-      ],
-      "children": []
-    },
-    {
-      "id": "japan-korea-security",
-      "name": "Japan & Korea security",
-      "blurb": "Japan/Korea security and North Korea.",
-      "kind": "local",
-      "facet": "local",
-      "count": 960,
-      "hours": 158.7,
-      "byYear": {
-        "2019": 50,
-        "2020": 76,
-        "2021": 65,
-        "2022": 113,
-        "2023": 108,
-        "2024": 149,
-        "2025": 201,
-        "2026": 198
-      },
-      "evidence": {
-        "title": 1,
-        "notes": 23,
-        "transcript": 936
-      },
-      "samples": [
-        {
-          "i": 0,
-          "e": "Ely Ratner: The China challenge — Has America lost its way?",
-          "p": "Lowy Institute",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 1,
-          "e": "2026: The year of rupture",
-          "p": "Lowy Institute",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 8,
-          "e": "The Asia Geopolitics of 2026",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 9,
-          "e": "Confident Kim’s State Visit to China",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 11,
-          "e": "US-ROK Alliance Management via Social Media",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 13,
-          "e": "Transaction or Transformation? Inside the Russia-North Korea Relationship",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-26"
-        },
-        {
-          "i": 16,
-          "e": "A Mid-Year Check on US Asia Policy",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-26"
-        },
-        {
-          "i": 17,
-          "e": "A Fragile Framework Deal for Iran, What’s Next?",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-26"
-        }
-      ],
-      "children": []
-    },
-    {
       "id": "br-elections",
       "name": "Brazilian elections",
       "blurb": "Elections and campaigns in Brazil.",
       "kind": "local",
       "facet": "local",
       "count": 2179,
-      "hours": 158.05,
+      "hours": 165.23,
       "byYear": {
         "2019": 64,
         "2020": 161,
@@ -1222,13 +1072,88 @@
       "children": []
     },
     {
+      "id": "japan-korea-security",
+      "name": "Japan & Korea security",
+      "blurb": "Japan/Korea security and North Korea.",
+      "kind": "local",
+      "facet": "local",
+      "count": 960,
+      "hours": 158.75,
+      "byYear": {
+        "2019": 50,
+        "2020": 76,
+        "2021": 65,
+        "2022": 113,
+        "2023": 108,
+        "2024": 149,
+        "2025": 201,
+        "2026": 198
+      },
+      "evidence": {
+        "title": 1,
+        "notes": 23,
+        "transcript": 936
+      },
+      "samples": [
+        {
+          "i": 0,
+          "e": "Ely Ratner: The China challenge — Has America lost its way?",
+          "p": "Lowy Institute",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 1,
+          "e": "2026: The year of rupture",
+          "p": "Lowy Institute",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 8,
+          "e": "The Asia Geopolitics of 2026",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 9,
+          "e": "Confident Kim’s State Visit to China",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 11,
+          "e": "US-ROK Alliance Management via Social Media",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 13,
+          "e": "Transaction or Transformation? Inside the Russia-North Korea Relationship",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-26"
+        },
+        {
+          "i": 16,
+          "e": "A Mid-Year Check on US Asia Policy",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-26"
+        },
+        {
+          "i": 17,
+          "e": "A Fragile Framework Deal for Iran, What’s Next?",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-26"
+        }
+      ],
+      "children": []
+    },
+    {
       "id": "crime-policing",
       "name": "Crime & policing",
       "blurb": "Crime and policing.",
       "kind": "domain",
       "facet": "domain",
       "count": 2329,
-      "hours": 151.59,
+      "hours": 156.32,
       "byYear": {
         "2019": 68,
         "2020": 81,
@@ -1303,7 +1228,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 1518,
-      "hours": 149.78,
+      "hours": 151.42,
       "byYear": {
         "2019": 43,
         "2020": 185,
@@ -1453,7 +1378,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 1663,
-      "hours": 148.0,
+      "hours": 148.34,
       "byYear": {
         "2019": 3,
         "2020": 526,
@@ -1522,13 +1447,88 @@
       "children": []
     },
     {
+      "id": "eu-elections",
+      "name": "European elections",
+      "blurb": "Elections across Europe.",
+      "kind": "local",
+      "facet": "local",
+      "count": 1569,
+      "hours": 147.57,
+      "byYear": {
+        "2019": 74,
+        "2020": 106,
+        "2021": 111,
+        "2022": 145,
+        "2023": 176,
+        "2024": 299,
+        "2025": 316,
+        "2026": 342
+      },
+      "evidence": {
+        "title": 8,
+        "notes": 8,
+        "transcript": 1553
+      },
+      "samples": [
+        {
+          "i": 1,
+          "e": "2026: The year of rupture",
+          "p": "Lowy Institute",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 27,
+          "e": "Najib's Full Pardon Next? | Muhyiddin & Saddiq's CSA | EP 110",
+          "p": "Are We OK?",
+          "d": "2026-12-25"
+        },
+        {
+          "i": 54,
+          "e": "Retrospectiva 2026",
+          "p": "Petit Journal",
+          "d": "2026-12-22"
+        },
+        {
+          "i": 82,
+          "e": "Xadrez Verbal #488 G-20 no último do ano",
+          "p": "Xadrez Verbal",
+          "d": "2026-12-19"
+        },
+        {
+          "i": 93,
+          "e": "Making Sense of the Rise of Far-Right Movements Globally",
+          "p": "Beyond the Ballot Box",
+          "d": "2026-12-18"
+        },
+        {
+          "i": 111,
+          "e": "O maior dos patos mancos - BP 1201",
+          "p": "Petit Journal",
+          "d": "2026-12-18"
+        },
+        {
+          "i": 118,
+          "e": "Reino Unido vai voltar pra UE? - BP 1200",
+          "p": "Petit Journal",
+          "d": "2026-12-17"
+        },
+        {
+          "i": 142,
+          "e": "O encontro do G20 sob a agenda de Trump – e os interesses do Brasil",
+          "p": "O Assunto",
+          "d": "2026-12-15"
+        }
+      ],
+      "children": []
+    },
+    {
       "id": "us-economy",
       "name": "US economy",
       "blurb": "US economy, Fed, markets.",
       "kind": "local",
       "facet": "local",
       "count": 3110,
-      "hours": 143.26,
+      "hours": 143.95,
       "byYear": {
         "2019": 91,
         "2020": 157,
@@ -1603,7 +1603,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 1981,
-      "hours": 126.15,
+      "hours": 126.75,
       "byYear": {
         "2019": 61,
         "2020": 109,
@@ -1678,7 +1678,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 1940,
-      "hours": 123.37,
+      "hours": 124.47,
       "byYear": {
         "2019": 54,
         "2020": 104,
@@ -1753,7 +1753,7 @@
       "kind": "local",
       "facet": "local",
       "count": 2173,
-      "hours": 112.92,
+      "hours": 116.24,
       "byYear": {
         "2019": 78,
         "2020": 178,
@@ -1822,88 +1822,13 @@
       "children": []
     },
     {
-      "id": "ru-government",
-      "name": "Russian government",
-      "blurb": "Russian government and Kremlin.",
-      "kind": "local",
-      "facet": "local",
-      "count": 1879,
-      "hours": 111.11,
-      "byYear": {
-        "2019": 59,
-        "2020": 81,
-        "2021": 87,
-        "2022": 302,
-        "2023": 294,
-        "2024": 280,
-        "2025": 445,
-        "2026": 331
-      },
-      "evidence": {
-        "title": 2,
-        "notes": 14,
-        "transcript": 1863
-      },
-      "samples": [
-        {
-          "i": 1,
-          "e": "2026: The year of rupture",
-          "p": "Lowy Institute",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 54,
-          "e": "Retrospectiva 2026",
-          "p": "Petit Journal",
-          "d": "2026-12-22"
-        },
-        {
-          "i": 82,
-          "e": "Xadrez Verbal #488 G-20 no último do ano",
-          "p": "Xadrez Verbal",
-          "d": "2026-12-19"
-        },
-        {
-          "i": 142,
-          "e": "O encontro do G20 sob a agenda de Trump – e os interesses do Brasil",
-          "p": "O Assunto",
-          "d": "2026-12-15"
-        },
-        {
-          "i": 143,
-          "e": "Fofocas do G20 - BP 1198",
-          "p": "Petit Journal",
-          "d": "2026-12-15"
-        },
-        {
-          "i": 144,
-          "e": "\"Acabou o globalismo\"- BP 1197",
-          "p": "Petit Journal",
-          "d": "2026-12-15"
-        },
-        {
-          "i": 170,
-          "e": "Xadrez Verbal #487 Queda de Netanyahu e Mercosul",
-          "p": "Xadrez Verbal",
-          "d": "2026-12-12"
-        },
-        {
-          "i": 190,
-          "e": "O avião misterioso - BP 1196",
-          "p": "Petit Journal",
-          "d": "2026-12-10"
-        }
-      ],
-      "children": []
-    },
-    {
       "id": "health-medicine",
       "name": "Health & medicine",
       "blurb": "Health and medicine.",
       "kind": "domain",
       "facet": "domain",
       "count": 1526,
-      "hours": 111.08,
+      "hours": 112.82,
       "byYear": {
         "2019": 25,
         "2020": 136,
@@ -1967,6 +1892,81 @@
           "e": "Gender Gap Report 2026 - Women are Highly Educated but Severely Underrepresented",
           "p": "Beyond the Ballot Box",
           "d": "2026-12-19"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "ru-government",
+      "name": "Russian government",
+      "blurb": "Russian government and Kremlin.",
+      "kind": "local",
+      "facet": "local",
+      "count": 1879,
+      "hours": 111.37,
+      "byYear": {
+        "2019": 59,
+        "2020": 81,
+        "2021": 87,
+        "2022": 302,
+        "2023": 294,
+        "2024": 280,
+        "2025": 445,
+        "2026": 331
+      },
+      "evidence": {
+        "title": 2,
+        "notes": 14,
+        "transcript": 1863
+      },
+      "samples": [
+        {
+          "i": 1,
+          "e": "2026: The year of rupture",
+          "p": "Lowy Institute",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 54,
+          "e": "Retrospectiva 2026",
+          "p": "Petit Journal",
+          "d": "2026-12-22"
+        },
+        {
+          "i": 82,
+          "e": "Xadrez Verbal #488 G-20 no último do ano",
+          "p": "Xadrez Verbal",
+          "d": "2026-12-19"
+        },
+        {
+          "i": 142,
+          "e": "O encontro do G20 sob a agenda de Trump – e os interesses do Brasil",
+          "p": "O Assunto",
+          "d": "2026-12-15"
+        },
+        {
+          "i": 143,
+          "e": "Fofocas do G20 - BP 1198",
+          "p": "Petit Journal",
+          "d": "2026-12-15"
+        },
+        {
+          "i": 144,
+          "e": "\"Acabou o globalismo\"- BP 1197",
+          "p": "Petit Journal",
+          "d": "2026-12-15"
+        },
+        {
+          "i": 170,
+          "e": "Xadrez Verbal #487 Queda de Netanyahu e Mercosul",
+          "p": "Xadrez Verbal",
+          "d": "2026-12-12"
+        },
+        {
+          "i": 190,
+          "e": "O avião misterioso - BP 1196",
+          "p": "Petit Journal",
+          "d": "2026-12-10"
         }
       ],
       "children": []
@@ -2053,7 +2053,7 @@
       "kind": "story",
       "facet": "story",
       "count": 1834,
-      "hours": 92.28,
+      "hours": 92.35,
       "byYear": {
         "2019": 84,
         "2020": 82,
@@ -2203,7 +2203,7 @@
       "kind": "local",
       "facet": "local",
       "count": 1369,
-      "hours": 88.65,
+      "hours": 91.44,
       "byYear": {
         "2019": 41,
         "2020": 90,
@@ -2353,7 +2353,7 @@
       "kind": "story",
       "facet": "story",
       "count": 1629,
-      "hours": 86.86,
+      "hours": 86.97,
       "byYear": {
         "2019": 23,
         "2020": 5,
@@ -2422,88 +2422,13 @@
       "children": []
     },
     {
-      "id": "iran-conflict",
-      "name": "Iran conflict",
-      "blurb": "Iran conflict, nuclear, and regional proxy wars.",
-      "kind": "story",
-      "facet": "story",
-      "count": 1425,
-      "hours": 83.92,
-      "byYear": {
-        "2019": 49,
-        "2020": 54,
-        "2021": 28,
-        "2022": 64,
-        "2023": 91,
-        "2024": 175,
-        "2025": 188,
-        "2026": 776
-      },
-      "evidence": {
-        "title": 84,
-        "notes": 21,
-        "transcript": 1320
-      },
-      "samples": [
-        {
-          "i": 10,
-          "e": "Will There Be a Putin-Trump-Xi Summit?",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 11,
-          "e": "US-ROK Alliance Management via Social Media",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 17,
-          "e": "A Fragile Framework Deal for Iran, What’s Next?",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-26"
-        },
-        {
-          "i": 20,
-          "e": "The Geopolitics of the Trump-Xi Meeting",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-26"
-        },
-        {
-          "i": 21,
-          "e": "Inside North Korea’s 9th Party Congress",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-26"
-        },
-        {
-          "i": 27,
-          "e": "Najib's Full Pardon Next? | Muhyiddin & Saddiq's CSA | EP 110",
-          "p": "Are We OK?",
-          "d": "2026-12-25"
-        },
-        {
-          "i": 30,
-          "e": "Reeleição de Lula. Guerra no Irã. Como foi o ano de 2026",
-          "p": "Durma com essa",
-          "d": "2026-12-25"
-        },
-        {
-          "i": 54,
-          "e": "Retrospectiva 2026",
-          "p": "Petit Journal",
-          "d": "2026-12-22"
-        }
-      ],
-      "children": []
-    },
-    {
       "id": "br-congress",
       "name": "Brazilian Congress",
       "blurb": "Brazilian Chamber, Senate, and amendments.",
       "kind": "local",
       "facet": "local",
       "count": 1272,
-      "hours": 83.1,
+      "hours": 86.61,
       "byYear": {
         "2019": 59,
         "2020": 72,
@@ -2578,7 +2503,7 @@
       "kind": "local",
       "facet": "local",
       "count": 1354,
-      "hours": 81.84,
+      "hours": 86.56,
       "byYear": {
         "2019": 48,
         "2020": 69,
@@ -2647,13 +2572,88 @@
       "children": []
     },
     {
+      "id": "iran-conflict",
+      "name": "Iran conflict",
+      "blurb": "Iran conflict, nuclear, and regional proxy wars.",
+      "kind": "story",
+      "facet": "story",
+      "count": 1425,
+      "hours": 84.11,
+      "byYear": {
+        "2019": 49,
+        "2020": 54,
+        "2021": 28,
+        "2022": 64,
+        "2023": 91,
+        "2024": 175,
+        "2025": 188,
+        "2026": 776
+      },
+      "evidence": {
+        "title": 84,
+        "notes": 21,
+        "transcript": 1320
+      },
+      "samples": [
+        {
+          "i": 10,
+          "e": "Will There Be a Putin-Trump-Xi Summit?",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 11,
+          "e": "US-ROK Alliance Management via Social Media",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 17,
+          "e": "A Fragile Framework Deal for Iran, What’s Next?",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-26"
+        },
+        {
+          "i": 20,
+          "e": "The Geopolitics of the Trump-Xi Meeting",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-26"
+        },
+        {
+          "i": 21,
+          "e": "Inside North Korea’s 9th Party Congress",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-26"
+        },
+        {
+          "i": 27,
+          "e": "Najib's Full Pardon Next? | Muhyiddin & Saddiq's CSA | EP 110",
+          "p": "Are We OK?",
+          "d": "2026-12-25"
+        },
+        {
+          "i": 30,
+          "e": "Reeleição de Lula. Guerra no Irã. Como foi o ano de 2026",
+          "p": "Durma com essa",
+          "d": "2026-12-25"
+        },
+        {
+          "i": 54,
+          "e": "Retrospectiva 2026",
+          "p": "Petit Journal",
+          "d": "2026-12-22"
+        }
+      ],
+      "children": []
+    },
+    {
       "id": "latam-government",
       "name": "Latin American government",
       "blurb": "Governments in Latin America (ex-Brazil).",
       "kind": "local",
       "facet": "local",
       "count": 1475,
-      "hours": 77.05,
+      "hours": 77.65,
       "byYear": {
         "2019": 91,
         "2020": 80,
@@ -2728,7 +2728,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 1338,
-      "hours": 72.08,
+      "hours": 73.26,
       "byYear": {
         "2019": 67,
         "2020": 80,
@@ -2803,7 +2803,7 @@
       "kind": "local",
       "facet": "local",
       "count": 1714,
-      "hours": 70.83,
+      "hours": 70.99,
       "byYear": {
         "2019": 60,
         "2020": 88,
@@ -2878,7 +2878,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 1495,
-      "hours": 69.53,
+      "hours": 69.91,
       "byYear": {
         "2019": 55,
         "2020": 76,
@@ -2953,7 +2953,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 672,
-      "hours": 68.91,
+      "hours": 69.18,
       "byYear": {
         "2019": 8,
         "2020": 8,
@@ -3028,7 +3028,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 668,
-      "hours": 64.74,
+      "hours": 65.09,
       "byYear": {
         "2019": 30,
         "2020": 53,
@@ -3178,7 +3178,7 @@
       "kind": "local",
       "facet": "local",
       "count": 1064,
-      "hours": 62.54,
+      "hours": 62.87,
       "byYear": {
         "2019": 54,
         "2020": 34,
@@ -3253,7 +3253,7 @@
       "kind": "local",
       "facet": "local",
       "count": 953,
-      "hours": 59.56,
+      "hours": 60.86,
       "byYear": {
         "2019": 16,
         "2020": 210,
@@ -3328,7 +3328,7 @@
       "kind": "local",
       "facet": "local",
       "count": 1103,
-      "hours": 57.37,
+      "hours": 57.89,
       "byYear": {
         "2019": 49,
         "2020": 43,
@@ -3403,7 +3403,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 897,
-      "hours": 52.23,
+      "hours": 52.87,
       "byYear": {
         "2019": 36,
         "2020": 39,
@@ -3478,7 +3478,7 @@
       "kind": "frame",
       "facet": "frame",
       "count": 479,
-      "hours": 49.93,
+      "hours": 50.09,
       "byYear": {
         "2019": 8,
         "2020": 36,
@@ -3628,7 +3628,7 @@
       "kind": "local",
       "facet": "local",
       "count": 956,
-      "hours": 48.78,
+      "hours": 49.14,
       "byYear": {
         "2019": 54,
         "2020": 62,
@@ -3703,7 +3703,7 @@
       "kind": "local",
       "facet": "local",
       "count": 1131,
-      "hours": 48.28,
+      "hours": 48.55,
       "byYear": {
         "2019": 47,
         "2020": 63,
@@ -3778,7 +3778,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 704,
-      "hours": 47.65,
+      "hours": 48.08,
       "byYear": {
         "2019": 6,
         "2020": 11,
@@ -3842,6 +3842,156 @@
           "e": "Economic blues and housing headaches",
           "p": "Politics Now",
           "d": "2026-12-02"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "authoritarianism",
+      "name": "Authoritarianism",
+      "blurb": "Authoritarian and illiberal politics.",
+      "kind": "frame",
+      "facet": "frame",
+      "count": 608,
+      "hours": 46.93,
+      "byYear": {
+        "2019": 33,
+        "2020": 22,
+        "2021": 51,
+        "2022": 48,
+        "2023": 97,
+        "2024": 110,
+        "2025": 177,
+        "2026": 70
+      },
+      "evidence": {
+        "title": 35,
+        "notes": 144,
+        "transcript": 429
+      },
+      "samples": [
+        {
+          "i": 56,
+          "e": "What Would You Prioritise If You Were a Dictator in Malaysia?",
+          "p": "Beyond the Ballot Box",
+          "d": "2026-12-22"
+        },
+        {
+          "i": 97,
+          "e": "Will Ideology Help Us Navigate the Problems of the 21st Century?",
+          "p": "Beyond the Ballot Box",
+          "d": "2026-12-18"
+        },
+        {
+          "i": 394,
+          "e": "Xadrez Verbal #484 Xi recebe Trump e Putin",
+          "p": "Xadrez Verbal",
+          "d": "2026-11-23"
+        },
+        {
+          "i": 820,
+          "e": "As vitórias da extrema-direita e a disputa do segundo turno",
+          "p": "Foro de Teresina",
+          "d": "2026-10-10"
+        },
+        {
+          "i": 822,
+          "e": "A Hora #116 - O primeiro golpe de Flávio e as chances de Lula",
+          "p": "A Hora",
+          "d": "2026-10-10"
+        },
+        {
+          "i": 962,
+          "e": "Lula na ONU, a turma do KN e o Peixe de Flávio Bolsonaro",
+          "p": "Foro de Teresina",
+          "d": "2026-09-26"
+        },
+        {
+          "i": 1025,
+          "e": "Xadrez Verbal #475 BRICS e entrevista com Sanna Marin",
+          "p": "Xadrez Verbal",
+          "d": "2026-09-20"
+        },
+        {
+          "i": 1177,
+          "e": "O Master, a eleição e a guerra no STF",
+          "p": "Foro de Teresina",
+          "d": "2026-09-05"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "us-foreign-policy",
+      "name": "US foreign policy",
+      "blurb": "US foreign policy and diplomacy.",
+      "kind": "local",
+      "facet": "local",
+      "count": 1308,
+      "hours": 46.67,
+      "byYear": {
+        "2019": 71,
+        "2020": 83,
+        "2021": 111,
+        "2022": 181,
+        "2023": 151,
+        "2024": 172,
+        "2025": 272,
+        "2026": 267
+      },
+      "evidence": {
+        "title": 18,
+        "notes": 21,
+        "transcript": 1269
+      },
+      "samples": [
+        {
+          "i": 0,
+          "e": "Ely Ratner: The China challenge — Has America lost its way?",
+          "p": "Lowy Institute",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 4,
+          "e": "Troy Bramston: How Gough Whitlam reshaped Australia's place in the world",
+          "p": "Lowy Institute",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 8,
+          "e": "The Asia Geopolitics of 2026",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 20,
+          "e": "The Geopolitics of the Trump-Xi Meeting",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-26"
+        },
+        {
+          "i": 82,
+          "e": "Xadrez Verbal #488 G-20 no último do ano",
+          "p": "Xadrez Verbal",
+          "d": "2026-12-19"
+        },
+        {
+          "i": 88,
+          "e": "O G20 de Trump, as escolhas de Lula e os negócios do Master",
+          "p": "Foro de Teresina",
+          "d": "2026-12-19"
+        },
+        {
+          "i": 118,
+          "e": "Reino Unido vai voltar pra UE? - BP 1200",
+          "p": "Petit Journal",
+          "d": "2026-12-17"
+        },
+        {
+          "i": 122,
+          "e": "Alex Pretti Murder Charges, G20 Summit Wraps, Ukraine And Russia Swap Prisoners",
+          "p": "Up First from NPR",
+          "d": "2026-12-16"
         }
       ],
       "children": []
@@ -3922,163 +4072,13 @@
       "children": []
     },
     {
-      "id": "us-foreign-policy",
-      "name": "US foreign policy",
-      "blurb": "US foreign policy and diplomacy.",
-      "kind": "local",
-      "facet": "local",
-      "count": 1308,
-      "hours": 46.5,
-      "byYear": {
-        "2019": 71,
-        "2020": 83,
-        "2021": 111,
-        "2022": 181,
-        "2023": 151,
-        "2024": 172,
-        "2025": 272,
-        "2026": 267
-      },
-      "evidence": {
-        "title": 18,
-        "notes": 21,
-        "transcript": 1269
-      },
-      "samples": [
-        {
-          "i": 0,
-          "e": "Ely Ratner: The China challenge — Has America lost its way?",
-          "p": "Lowy Institute",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 4,
-          "e": "Troy Bramston: How Gough Whitlam reshaped Australia's place in the world",
-          "p": "Lowy Institute",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 8,
-          "e": "The Asia Geopolitics of 2026",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 20,
-          "e": "The Geopolitics of the Trump-Xi Meeting",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-26"
-        },
-        {
-          "i": 82,
-          "e": "Xadrez Verbal #488 G-20 no último do ano",
-          "p": "Xadrez Verbal",
-          "d": "2026-12-19"
-        },
-        {
-          "i": 88,
-          "e": "O G20 de Trump, as escolhas de Lula e os negócios do Master",
-          "p": "Foro de Teresina",
-          "d": "2026-12-19"
-        },
-        {
-          "i": 118,
-          "e": "Reino Unido vai voltar pra UE? - BP 1200",
-          "p": "Petit Journal",
-          "d": "2026-12-17"
-        },
-        {
-          "i": 122,
-          "e": "Alex Pretti Murder Charges, G20 Summit Wraps, Ukraine And Russia Swap Prisoners",
-          "p": "Up First from NPR",
-          "d": "2026-12-16"
-        }
-      ],
-      "children": []
-    },
-    {
-      "id": "authoritarianism",
-      "name": "Authoritarianism",
-      "blurb": "Authoritarian and illiberal politics.",
-      "kind": "frame",
-      "facet": "frame",
-      "count": 608,
-      "hours": 46.45,
-      "byYear": {
-        "2019": 33,
-        "2020": 22,
-        "2021": 51,
-        "2022": 48,
-        "2023": 97,
-        "2024": 110,
-        "2025": 177,
-        "2026": 70
-      },
-      "evidence": {
-        "title": 35,
-        "notes": 144,
-        "transcript": 429
-      },
-      "samples": [
-        {
-          "i": 56,
-          "e": "What Would You Prioritise If You Were a Dictator in Malaysia?",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-22"
-        },
-        {
-          "i": 97,
-          "e": "Will Ideology Help Us Navigate the Problems of the 21st Century?",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-18"
-        },
-        {
-          "i": 394,
-          "e": "Xadrez Verbal #484 Xi recebe Trump e Putin",
-          "p": "Xadrez Verbal",
-          "d": "2026-11-23"
-        },
-        {
-          "i": 820,
-          "e": "As vitórias da extrema-direita e a disputa do segundo turno",
-          "p": "Foro de Teresina",
-          "d": "2026-10-10"
-        },
-        {
-          "i": 822,
-          "e": "A Hora #116 - O primeiro golpe de Flávio e as chances de Lula",
-          "p": "A Hora",
-          "d": "2026-10-10"
-        },
-        {
-          "i": 962,
-          "e": "Lula na ONU, a turma do KN e o Peixe de Flávio Bolsonaro",
-          "p": "Foro de Teresina",
-          "d": "2026-09-26"
-        },
-        {
-          "i": 1025,
-          "e": "Xadrez Verbal #475 BRICS e entrevista com Sanna Marin",
-          "p": "Xadrez Verbal",
-          "d": "2026-09-20"
-        },
-        {
-          "i": 1177,
-          "e": "O Master, a eleição e a guerra no STF",
-          "p": "Foro de Teresina",
-          "d": "2026-09-05"
-        }
-      ],
-      "children": []
-    },
-    {
       "id": "press-journalism",
       "name": "Press & journalism",
       "blurb": "Press and journalism.",
       "kind": "domain",
       "facet": "domain",
       "count": 786,
-      "hours": 44.1,
+      "hours": 44.23,
       "byYear": {
         "2019": 17,
         "2020": 67,
@@ -4153,7 +4153,7 @@
       "kind": "local",
       "facet": "local",
       "count": 917,
-      "hours": 41.33,
+      "hours": 41.95,
       "byYear": {
         "2019": 53,
         "2020": 81,
@@ -4228,7 +4228,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 453,
-      "hours": 39.23,
+      "hours": 39.31,
       "byYear": {
         "2019": 7,
         "2020": 56,
@@ -4297,88 +4297,13 @@
       "children": []
     },
     {
-      "id": "us-climate",
-      "name": "US climate & energy",
-      "blurb": "US climate and energy policy.",
-      "kind": "local",
-      "facet": "local",
-      "count": 1052,
-      "hours": 37.47,
-      "byYear": {
-        "2019": 33,
-        "2020": 44,
-        "2021": 73,
-        "2022": 151,
-        "2023": 121,
-        "2024": 109,
-        "2025": 165,
-        "2026": 356
-      },
-      "evidence": {
-        "title": 22,
-        "notes": 12,
-        "transcript": 1018
-      },
-      "samples": [
-        {
-          "i": 8,
-          "e": "The Asia Geopolitics of 2026",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 27,
-          "e": "Najib's Full Pardon Next? | Muhyiddin & Saddiq's CSA | EP 110",
-          "p": "Are We OK?",
-          "d": "2026-12-25"
-        },
-        {
-          "i": 54,
-          "e": "Retrospectiva 2026",
-          "p": "Petit Journal",
-          "d": "2026-12-22"
-        },
-        {
-          "i": 63,
-          "e": "O tamanho do Brasil na geopolítica do agro",
-          "p": "O Assunto",
-          "d": "2026-12-21"
-        },
-        {
-          "i": 82,
-          "e": "Xadrez Verbal #488 G-20 no último do ano",
-          "p": "Xadrez Verbal",
-          "d": "2026-12-19"
-        },
-        {
-          "i": 98,
-          "e": "World War III, Climate Crisis, AI: Is the World on the Brink of Collapse?",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-18"
-        },
-        {
-          "i": 143,
-          "e": "Fofocas do G20 - BP 1198",
-          "p": "Petit Journal",
-          "d": "2026-12-15"
-        },
-        {
-          "i": 190,
-          "e": "O avião misterioso - BP 1196",
-          "p": "Petit Journal",
-          "d": "2026-12-10"
-        }
-      ],
-      "children": []
-    },
-    {
       "id": "film-tv",
       "name": "Film & TV",
       "blurb": "Film, TV, and streaming.",
       "kind": "domain",
       "facet": "domain",
       "count": 453,
-      "hours": 37.28,
+      "hours": 38.07,
       "byYear": {
         "2019": 31,
         "2020": 29,
@@ -4447,13 +4372,88 @@
       "children": []
     },
     {
+      "id": "us-climate",
+      "name": "US climate & energy",
+      "blurb": "US climate and energy policy.",
+      "kind": "local",
+      "facet": "local",
+      "count": 1052,
+      "hours": 37.56,
+      "byYear": {
+        "2019": 33,
+        "2020": 44,
+        "2021": 73,
+        "2022": 151,
+        "2023": 121,
+        "2024": 109,
+        "2025": 165,
+        "2026": 356
+      },
+      "evidence": {
+        "title": 22,
+        "notes": 12,
+        "transcript": 1018
+      },
+      "samples": [
+        {
+          "i": 8,
+          "e": "The Asia Geopolitics of 2026",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 27,
+          "e": "Najib's Full Pardon Next? | Muhyiddin & Saddiq's CSA | EP 110",
+          "p": "Are We OK?",
+          "d": "2026-12-25"
+        },
+        {
+          "i": 54,
+          "e": "Retrospectiva 2026",
+          "p": "Petit Journal",
+          "d": "2026-12-22"
+        },
+        {
+          "i": 63,
+          "e": "O tamanho do Brasil na geopolítica do agro",
+          "p": "O Assunto",
+          "d": "2026-12-21"
+        },
+        {
+          "i": 82,
+          "e": "Xadrez Verbal #488 G-20 no último do ano",
+          "p": "Xadrez Verbal",
+          "d": "2026-12-19"
+        },
+        {
+          "i": 98,
+          "e": "World War III, Climate Crisis, AI: Is the World on the Brink of Collapse?",
+          "p": "Beyond the Ballot Box",
+          "d": "2026-12-18"
+        },
+        {
+          "i": 143,
+          "e": "Fofocas do G20 - BP 1198",
+          "p": "Petit Journal",
+          "d": "2026-12-15"
+        },
+        {
+          "i": 190,
+          "e": "O avião misterioso - BP 1196",
+          "p": "Petit Journal",
+          "d": "2026-12-10"
+        }
+      ],
+      "children": []
+    },
+    {
       "id": "me-government",
       "name": "Middle East government",
       "blurb": "Middle East governments (ex Israel–Gaza).",
       "kind": "local",
       "facet": "local",
       "count": 972,
-      "hours": 34.63,
+      "hours": 34.98,
       "byYear": {
         "2019": 53,
         "2020": 52,
@@ -4528,7 +4528,7 @@
       "kind": "local",
       "facet": "local",
       "count": 704,
-      "hours": 33.62,
+      "hours": 33.63,
       "byYear": {
         "2019": 6,
         "2020": 9,
@@ -4603,7 +4603,7 @@
       "kind": "local",
       "facet": "local",
       "count": 532,
-      "hours": 30.12,
+      "hours": 30.13,
       "byYear": {
         "2019": 2,
         "2020": 75,
@@ -4678,7 +4678,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 334,
-      "hours": 28.73,
+      "hours": 29.08,
       "byYear": {
         "2019": 13,
         "2020": 19,
@@ -4753,7 +4753,7 @@
       "kind": "local",
       "facet": "local",
       "count": 666,
-      "hours": 28.14,
+      "hours": 28.74,
       "byYear": {
         "2019": 34,
         "2020": 34,
@@ -4828,7 +4828,7 @@
       "kind": "local",
       "facet": "local",
       "count": 595,
-      "hours": 27.72,
+      "hours": 27.86,
       "byYear": {
         "2019": 36,
         "2020": 33,
@@ -4903,7 +4903,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 639,
-      "hours": 27.27,
+      "hours": 27.29,
       "byYear": {
         "2019": 16,
         "2020": 15,
@@ -4978,7 +4978,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 412,
-      "hours": 26.41,
+      "hours": 26.5,
       "byYear": {
         "2019": 22,
         "2020": 18,
@@ -5053,7 +5053,7 @@
       "kind": "local",
       "facet": "local",
       "count": 659,
-      "hours": 26.1,
+      "hours": 26.16,
       "byYear": {
         "2019": 35,
         "2020": 48,
@@ -5128,7 +5128,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 522,
-      "hours": 25.87,
+      "hours": 26.13,
       "byYear": {
         "2019": 24,
         "2020": 16,
@@ -5203,7 +5203,7 @@
       "kind": "frame",
       "facet": "frame",
       "count": 366,
-      "hours": 25.53,
+      "hours": 25.94,
       "byYear": {
         "2019": 4,
         "2020": 10,
@@ -5278,7 +5278,7 @@
       "kind": "frame",
       "facet": "frame",
       "count": 261,
-      "hours": 25.25,
+      "hours": 25.45,
       "byYear": {
         "2019": 2,
         "2020": 15,
@@ -5428,7 +5428,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 415,
-      "hours": 24.61,
+      "hours": 24.78,
       "byYear": {
         "2019": 15,
         "2020": 18,
@@ -5503,7 +5503,7 @@
       "kind": "local",
       "facet": "local",
       "count": 499,
-      "hours": 23.29,
+      "hours": 23.31,
       "byYear": {
         "2019": 41,
         "2020": 48,
@@ -5578,7 +5578,7 @@
       "kind": "local",
       "facet": "local",
       "count": 538,
-      "hours": 22.92,
+      "hours": 23.13,
       "byYear": {
         "2019": 32,
         "2020": 29,
@@ -5653,7 +5653,7 @@
       "kind": "frame",
       "facet": "frame",
       "count": 279,
-      "hours": 20.65,
+      "hours": 20.96,
       "byYear": {
         "2019": 12,
         "2020": 26,
@@ -5728,7 +5728,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 264,
-      "hours": 19.87,
+      "hours": 20.23,
       "byYear": {
         "2019": 5,
         "2020": 4,
@@ -5803,7 +5803,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 661,
-      "hours": 19.05,
+      "hours": 19.4,
       "byYear": {
         "2019": 17,
         "2020": 20,
@@ -5878,7 +5878,7 @@
       "kind": "local",
       "facet": "local",
       "count": 526,
-      "hours": 18.92,
+      "hours": 18.94,
       "byYear": {
         "2019": 29,
         "2020": 46,
@@ -6028,7 +6028,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 123,
-      "hours": 17.6,
+      "hours": 17.61,
       "byYear": {
         "2019": 7,
         "2020": 18,
@@ -6177,7 +6177,7 @@
       "kind": "local",
       "facet": "local",
       "count": 482,
-      "hours": 16.32,
+      "hours": 16.35,
       "byYear": {
         "2019": 25,
         "2020": 45,
@@ -6252,7 +6252,7 @@
       "kind": "frame",
       "facet": "frame",
       "count": 263,
-      "hours": 16.16,
+      "hours": 16.27,
       "byYear": {
         "2019": 16,
         "2020": 23,
@@ -6396,88 +6396,13 @@
       "children": []
     },
     {
-      "id": "af-government",
-      "name": "African government",
-      "blurb": "Governments across Africa.",
-      "kind": "local",
-      "facet": "local",
-      "count": 470,
-      "hours": 14.82,
-      "byYear": {
-        "2019": 31,
-        "2020": 46,
-        "2021": 45,
-        "2022": 48,
-        "2023": 82,
-        "2024": 66,
-        "2025": 91,
-        "2026": 61
-      },
-      "evidence": {
-        "title": 0,
-        "notes": 2,
-        "transcript": 468
-      },
-      "samples": [
-        {
-          "i": 82,
-          "e": "Xadrez Verbal #488 G-20 no último do ano",
-          "p": "Xadrez Verbal",
-          "d": "2026-12-19"
-        },
-        {
-          "i": 142,
-          "e": "O encontro do G20 sob a agenda de Trump – e os interesses do Brasil",
-          "p": "O Assunto",
-          "d": "2026-12-15"
-        },
-        {
-          "i": 143,
-          "e": "Fofocas do G20 - BP 1198",
-          "p": "Petit Journal",
-          "d": "2026-12-15"
-        },
-        {
-          "i": 170,
-          "e": "Xadrez Verbal #487 Queda de Netanyahu e Mercosul",
-          "p": "Xadrez Verbal",
-          "d": "2026-12-12"
-        },
-        {
-          "i": 215,
-          "e": "É privado, mas é público - BP 1194",
-          "p": "Petit Journal",
-          "d": "2026-12-09"
-        },
-        {
-          "i": 248,
-          "e": "Xadrez Verbal #486 Mudanças climáticas e eleições na Espanha",
-          "p": "Xadrez Verbal",
-          "d": "2026-12-06"
-        },
-        {
-          "i": 314,
-          "e": "Forças de paz em Gaza? - BP 1189",
-          "p": "Petit Journal",
-          "d": "2026-12-01"
-        },
-        {
-          "i": 335,
-          "e": "Xadrez Verbal #485 Condenação de Mianmar e encontro Xi-Trump-Putin",
-          "p": "Xadrez Verbal",
-          "d": "2026-11-30"
-        }
-      ],
-      "children": []
-    },
-    {
       "id": "advertising-marketing",
       "name": "Advertising & marketing",
       "blurb": "Advertising, agencies, and brands.",
       "kind": "domain",
       "facet": "domain",
       "count": 313,
-      "hours": 14.82,
+      "hours": 15.21,
       "byYear": {
         "2019": 7,
         "2020": 20,
@@ -6546,13 +6471,88 @@
       "children": []
     },
     {
+      "id": "af-government",
+      "name": "African government",
+      "blurb": "Governments across Africa.",
+      "kind": "local",
+      "facet": "local",
+      "count": 470,
+      "hours": 14.86,
+      "byYear": {
+        "2019": 31,
+        "2020": 46,
+        "2021": 45,
+        "2022": 48,
+        "2023": 82,
+        "2024": 66,
+        "2025": 91,
+        "2026": 61
+      },
+      "evidence": {
+        "title": 0,
+        "notes": 2,
+        "transcript": 468
+      },
+      "samples": [
+        {
+          "i": 82,
+          "e": "Xadrez Verbal #488 G-20 no último do ano",
+          "p": "Xadrez Verbal",
+          "d": "2026-12-19"
+        },
+        {
+          "i": 142,
+          "e": "O encontro do G20 sob a agenda de Trump – e os interesses do Brasil",
+          "p": "O Assunto",
+          "d": "2026-12-15"
+        },
+        {
+          "i": 143,
+          "e": "Fofocas do G20 - BP 1198",
+          "p": "Petit Journal",
+          "d": "2026-12-15"
+        },
+        {
+          "i": 170,
+          "e": "Xadrez Verbal #487 Queda de Netanyahu e Mercosul",
+          "p": "Xadrez Verbal",
+          "d": "2026-12-12"
+        },
+        {
+          "i": 215,
+          "e": "É privado, mas é público - BP 1194",
+          "p": "Petit Journal",
+          "d": "2026-12-09"
+        },
+        {
+          "i": 248,
+          "e": "Xadrez Verbal #486 Mudanças climáticas e eleições na Espanha",
+          "p": "Xadrez Verbal",
+          "d": "2026-12-06"
+        },
+        {
+          "i": 314,
+          "e": "Forças de paz em Gaza? - BP 1189",
+          "p": "Petit Journal",
+          "d": "2026-12-01"
+        },
+        {
+          "i": 335,
+          "e": "Xadrez Verbal #485 Condenação de Mianmar e encontro Xi-Trump-Putin",
+          "p": "Xadrez Verbal",
+          "d": "2026-11-30"
+        }
+      ],
+      "children": []
+    },
+    {
       "id": "music",
       "name": "Music",
       "blurb": "Music and the music industry.",
       "kind": "domain",
       "facet": "domain",
       "count": 174,
-      "hours": 14.29,
+      "hours": 14.3,
       "byYear": {
         "2019": 11,
         "2020": 8,
@@ -6627,7 +6627,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 169,
-      "hours": 12.4,
+      "hours": 12.44,
       "byYear": {
         "2019": 3,
         "2020": 11,
@@ -6702,7 +6702,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 171,
-      "hours": 12.19,
+      "hours": 12.21,
       "byYear": {
         "2019": 8,
         "2020": 11,
@@ -6777,7 +6777,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 248,
-      "hours": 11.68,
+      "hours": 11.81,
       "byYear": {
         "2019": 3,
         "2020": 7,
@@ -6841,6 +6841,81 @@
           "e": "A hemorragia no STF, a odisseia em Dark Horse e pesquisa nas eleições",
           "p": "Foro de Teresina",
           "d": "2026-09-11"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "trade-tariffs",
+      "name": "Trade & tariffs",
+      "blurb": "Trade policy and tariffs.",
+      "kind": "domain",
+      "facet": "domain",
+      "count": 460,
+      "hours": 10.87,
+      "byYear": {
+        "2019": 25,
+        "2020": 22,
+        "2021": 17,
+        "2022": 17,
+        "2023": 17,
+        "2024": 39,
+        "2025": 239,
+        "2026": 84
+      },
+      "evidence": {
+        "title": 21,
+        "notes": 10,
+        "transcript": 429
+      },
+      "samples": [
+        {
+          "i": 63,
+          "e": "O tamanho do Brasil na geopolítica do agro",
+          "p": "O Assunto",
+          "d": "2026-12-21"
+        },
+        {
+          "i": 82,
+          "e": "Xadrez Verbal #488 G-20 no último do ano",
+          "p": "Xadrez Verbal",
+          "d": "2026-12-19"
+        },
+        {
+          "i": 129,
+          "e": "Lula evita banquete de Trump - BP 1199",
+          "p": "Petit Journal",
+          "d": "2026-12-16"
+        },
+        {
+          "i": 142,
+          "e": "O encontro do G20 sob a agenda de Trump – e os interesses do Brasil",
+          "p": "O Assunto",
+          "d": "2026-12-15"
+        },
+        {
+          "i": 170,
+          "e": "Xadrez Verbal #487 Queda de Netanyahu e Mercosul",
+          "p": "Xadrez Verbal",
+          "d": "2026-12-12"
+        },
+        {
+          "i": 370,
+          "e": "Governo Trump propõe tarifa de 10% sobre aviões brasileiros e sobretaxa no açúcar",
+          "p": "Boletim Folha",
+          "d": "2026-11-26"
+        },
+        {
+          "i": 372,
+          "e": "Tarifaço. De novo. BP 1186",
+          "p": "Petit Journal",
+          "d": "2026-11-26"
+        },
+        {
+          "i": 394,
+          "e": "Xadrez Verbal #484 Xi recebe Trump e Putin",
+          "p": "Xadrez Verbal",
+          "d": "2026-11-23"
         }
       ],
       "children": []
@@ -6921,88 +6996,13 @@
       "children": []
     },
     {
-      "id": "trade-tariffs",
-      "name": "Trade & tariffs",
-      "blurb": "Trade policy and tariffs.",
-      "kind": "domain",
-      "facet": "domain",
-      "count": 460,
-      "hours": 10.72,
-      "byYear": {
-        "2019": 25,
-        "2020": 22,
-        "2021": 17,
-        "2022": 17,
-        "2023": 17,
-        "2024": 39,
-        "2025": 239,
-        "2026": 84
-      },
-      "evidence": {
-        "title": 21,
-        "notes": 10,
-        "transcript": 429
-      },
-      "samples": [
-        {
-          "i": 63,
-          "e": "O tamanho do Brasil na geopolítica do agro",
-          "p": "O Assunto",
-          "d": "2026-12-21"
-        },
-        {
-          "i": 82,
-          "e": "Xadrez Verbal #488 G-20 no último do ano",
-          "p": "Xadrez Verbal",
-          "d": "2026-12-19"
-        },
-        {
-          "i": 129,
-          "e": "Lula evita banquete de Trump - BP 1199",
-          "p": "Petit Journal",
-          "d": "2026-12-16"
-        },
-        {
-          "i": 142,
-          "e": "O encontro do G20 sob a agenda de Trump – e os interesses do Brasil",
-          "p": "O Assunto",
-          "d": "2026-12-15"
-        },
-        {
-          "i": 170,
-          "e": "Xadrez Verbal #487 Queda de Netanyahu e Mercosul",
-          "p": "Xadrez Verbal",
-          "d": "2026-12-12"
-        },
-        {
-          "i": 370,
-          "e": "Governo Trump propõe tarifa de 10% sobre aviões brasileiros e sobretaxa no açúcar",
-          "p": "Boletim Folha",
-          "d": "2026-11-26"
-        },
-        {
-          "i": 372,
-          "e": "Tarifaço. De novo. BP 1186",
-          "p": "Petit Journal",
-          "d": "2026-11-26"
-        },
-        {
-          "i": 394,
-          "e": "Xadrez Verbal #484 Xi recebe Trump e Putin",
-          "p": "Xadrez Verbal",
-          "d": "2026-11-23"
-        }
-      ],
-      "children": []
-    },
-    {
       "id": "psychology-behaviour",
       "name": "Psychology & behaviour",
       "blurb": "Psychology and behaviour.",
       "kind": "domain",
       "facet": "domain",
       "count": 158,
-      "hours": 10.15,
+      "hours": 10.26,
       "byYear": {
         "2019": 6,
         "2020": 13,
@@ -7077,7 +7077,7 @@
       "kind": "local",
       "facet": "local",
       "count": 339,
-      "hours": 9.67,
+      "hours": 9.71,
       "byYear": {
         "2019": 29,
         "2020": 35,
@@ -7152,7 +7152,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 176,
-      "hours": 8.98,
+      "hours": 9.07,
       "byYear": {
         "2019": 1,
         "2020": 14,
@@ -7377,7 +7377,7 @@
       "kind": "local",
       "facet": "local",
       "count": 208,
-      "hours": 8.18,
+      "hours": 8.22,
       "byYear": {
         "2019": 12,
         "2020": 23,
@@ -7526,21 +7526,21 @@
       "blurb": "Far-right parties and politics in Europe.",
       "kind": "local",
       "facet": "local",
-      "count": 230,
-      "hours": 7.04,
+      "count": 207,
+      "hours": 6.58,
       "byYear": {
         "2019": 1,
         "2021": 1,
         "2022": 17,
-        "2023": 15,
-        "2024": 65,
-        "2025": 50,
-        "2026": 81
+        "2023": 9,
+        "2024": 59,
+        "2025": 42,
+        "2026": 78
       },
       "evidence": {
         "title": 6,
         "notes": 4,
-        "transcript": 220
+        "transcript": 197
       },
       "samples": [
         {
@@ -7601,7 +7601,7 @@
       "kind": "frame",
       "facet": "frame",
       "count": 67,
-      "hours": 6.54,
+      "hours": 6.55,
       "byYear": {
         "2019": 1,
         "2020": 3,
@@ -7826,7 +7826,7 @@
       "kind": "local",
       "facet": "local",
       "count": 91,
-      "hours": 5.31,
+      "hours": 5.34,
       "byYear": {
         "2019": 3,
         "2020": 3,
@@ -7976,7 +7976,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 39,
-      "hours": 4.04,
+      "hours": 4.05,
       "byYear": {
         "2019": 2,
         "2020": 2,
@@ -8274,7 +8274,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 53,
-      "hours": 2.24,
+      "hours": 2.31,
       "byYear": {
         "2019": 4,
         "2020": 2,
@@ -8493,7 +8493,7 @@
       "kind": "local",
       "facet": "local",
       "count": 8831,
-      "hours": 1212.76,
+      "hours": 1214.41,
       "byYear": {
         "2019": 590,
         "2020": 837,
@@ -8641,7 +8641,7 @@
       "kind": "local",
       "facet": "local",
       "count": 6832,
-      "hours": 597.61,
+      "hours": 609.58,
       "byYear": {
         "2019": 331,
         "2020": 634,
@@ -8715,7 +8715,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 5466,
-      "hours": 334.31,
+      "hours": 337.63,
       "byYear": {
         "2019": 154,
         "2020": 360,
@@ -8789,7 +8789,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 5365,
-      "hours": 330.32,
+      "hours": 331.56,
       "byYear": {
         "2019": 129,
         "2020": 177,
@@ -8863,7 +8863,7 @@
       "kind": "local",
       "facet": "local",
       "count": 4213,
-      "hours": 307.03,
+      "hours": 308.51,
       "byYear": {
         "2019": 103,
         "2020": 208,
@@ -8931,87 +8931,13 @@
       ]
     },
     {
-      "id": "eu-government",
-      "name": "European government",
-      "blurb": "European governments and EU institutions.",
-      "kind": "local",
-      "facet": "local",
-      "count": 3339,
-      "hours": 266.56,
-      "byYear": {
-        "2019": 100,
-        "2020": 159,
-        "2021": 178,
-        "2022": 293,
-        "2023": 485,
-        "2024": 597,
-        "2025": 780,
-        "2026": 747
-      },
-      "evidence": {
-        "title": 12,
-        "notes": 34,
-        "transcript": 3293
-      },
-      "samples": [
-        {
-          "i": 0,
-          "e": "Ely Ratner: The China challenge — Has America lost its way?",
-          "p": "Lowy Institute",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 1,
-          "e": "2026: The year of rupture",
-          "p": "Lowy Institute",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 3,
-          "e": "Senator Tim Ayres on the Australian Government’s National AI Plan",
-          "p": "Lowy Institute",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 4,
-          "e": "Troy Bramston: How Gough Whitlam reshaped Australia's place in the world",
-          "p": "Lowy Institute",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 27,
-          "e": "Najib's Full Pardon Next? | Muhyiddin & Saddiq's CSA | EP 110",
-          "p": "Are We OK?",
-          "d": "2026-12-25"
-        },
-        {
-          "i": 54,
-          "e": "Retrospectiva 2026",
-          "p": "Petit Journal",
-          "d": "2026-12-22"
-        },
-        {
-          "i": 78,
-          "e": "What to Do About the Refugee Crisis",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-19"
-        },
-        {
-          "i": 82,
-          "e": "Xadrez Verbal #488 G-20 no último do ano",
-          "p": "Xadrez Verbal",
-          "d": "2026-12-19"
-        }
-      ]
-    },
-    {
       "id": "israel-gaza-war",
       "name": "Israel–Gaza war",
       "blurb": "Israel–Gaza war coverage.",
       "kind": "story",
       "facet": "story",
       "count": 2509,
-      "hours": 249.96,
+      "hours": 250.96,
       "byYear": {
         "2019": 57,
         "2020": 66,
@@ -9079,13 +9005,87 @@
       ]
     },
     {
+      "id": "eu-government",
+      "name": "European government",
+      "blurb": "European governments and EU institutions.",
+      "kind": "local",
+      "facet": "local",
+      "count": 2670,
+      "hours": 224.33,
+      "byYear": {
+        "2019": 100,
+        "2020": 159,
+        "2021": 178,
+        "2022": 293,
+        "2023": 333,
+        "2024": 419,
+        "2025": 614,
+        "2026": 574
+      },
+      "evidence": {
+        "title": 12,
+        "notes": 34,
+        "transcript": 2624
+      },
+      "samples": [
+        {
+          "i": 0,
+          "e": "Ely Ratner: The China challenge — Has America lost its way?",
+          "p": "Lowy Institute",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 1,
+          "e": "2026: The year of rupture",
+          "p": "Lowy Institute",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 3,
+          "e": "Senator Tim Ayres on the Australian Government’s National AI Plan",
+          "p": "Lowy Institute",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 4,
+          "e": "Troy Bramston: How Gough Whitlam reshaped Australia's place in the world",
+          "p": "Lowy Institute",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 27,
+          "e": "Najib's Full Pardon Next? | Muhyiddin & Saddiq's CSA | EP 110",
+          "p": "Are We OK?",
+          "d": "2026-12-25"
+        },
+        {
+          "i": 54,
+          "e": "Retrospectiva 2026",
+          "p": "Petit Journal",
+          "d": "2026-12-22"
+        },
+        {
+          "i": 78,
+          "e": "What to Do About the Refugee Crisis",
+          "p": "Beyond the Ballot Box",
+          "d": "2026-12-19"
+        },
+        {
+          "i": 82,
+          "e": "Xadrez Verbal #488 G-20 no último do ano",
+          "p": "Xadrez Verbal",
+          "d": "2026-12-19"
+        }
+      ]
+    },
+    {
       "id": "diplomacy",
       "name": "Diplomacy",
       "blurb": "Diplomacy and foreign policy.",
       "kind": "domain",
       "facet": "domain",
       "count": 4302,
-      "hours": 196.78,
+      "hours": 197.09,
       "byYear": {
         "2019": 262,
         "2020": 442,
@@ -9159,7 +9159,7 @@
       "kind": "local",
       "facet": "local",
       "count": 2479,
-      "hours": 193.59,
+      "hours": 193.91,
       "byYear": {
         "2019": 89,
         "2020": 163,
@@ -9227,87 +9227,13 @@
       ]
     },
     {
-      "id": "us-defence",
-      "name": "US defence",
-      "blurb": "US military and Pentagon.",
-      "kind": "local",
-      "facet": "local",
-      "count": 3911,
-      "hours": 188.47,
-      "byYear": {
-        "2019": 103,
-        "2020": 103,
-        "2021": 147,
-        "2022": 344,
-        "2023": 537,
-        "2024": 642,
-        "2025": 985,
-        "2026": 1050
-      },
-      "evidence": {
-        "title": 71,
-        "notes": 34,
-        "transcript": 3806
-      },
-      "samples": [
-        {
-          "i": 0,
-          "e": "Ely Ratner: The China challenge — Has America lost its way?",
-          "p": "Lowy Institute",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 1,
-          "e": "2026: The year of rupture",
-          "p": "Lowy Institute",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 3,
-          "e": "Senator Tim Ayres on the Australian Government’s National AI Plan",
-          "p": "Lowy Institute",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 4,
-          "e": "Troy Bramston: How Gough Whitlam reshaped Australia's place in the world",
-          "p": "Lowy Institute",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 8,
-          "e": "The Asia Geopolitics of 2026",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 9,
-          "e": "Confident Kim’s State Visit to China",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 11,
-          "e": "US-ROK Alliance Management via Social Media",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 15,
-          "e": "Why Did China Test a Submarine-launched Ballistic Missile?",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-26"
-        }
-      ]
-    },
-    {
       "id": "ideas-society",
       "name": "Ideas & society",
       "blurb": "Ideas, society, and everyday life.",
       "kind": "domain",
       "facet": "domain",
       "count": 2994,
-      "hours": 187.99,
+      "hours": 189.41,
       "byYear": {
         "2019": 68,
         "2020": 136,
@@ -9369,6 +9295,80 @@
         {
           "i": 13,
           "e": "Transaction or Transformation? Inside the Russia-North Korea Relationship",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "us-defence",
+      "name": "US defence",
+      "blurb": "US military and Pentagon.",
+      "kind": "local",
+      "facet": "local",
+      "count": 3911,
+      "hours": 188.9,
+      "byYear": {
+        "2019": 103,
+        "2020": 103,
+        "2021": 147,
+        "2022": 344,
+        "2023": 537,
+        "2024": 642,
+        "2025": 985,
+        "2026": 1050
+      },
+      "evidence": {
+        "title": 71,
+        "notes": 34,
+        "transcript": 3806
+      },
+      "samples": [
+        {
+          "i": 0,
+          "e": "Ely Ratner: The China challenge — Has America lost its way?",
+          "p": "Lowy Institute",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 1,
+          "e": "2026: The year of rupture",
+          "p": "Lowy Institute",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 3,
+          "e": "Senator Tim Ayres on the Australian Government’s National AI Plan",
+          "p": "Lowy Institute",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 4,
+          "e": "Troy Bramston: How Gough Whitlam reshaped Australia's place in the world",
+          "p": "Lowy Institute",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 8,
+          "e": "The Asia Geopolitics of 2026",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 9,
+          "e": "Confident Kim’s State Visit to China",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 11,
+          "e": "US-ROK Alliance Management via Social Media",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 15,
+          "e": "Why Did China Test a Submarine-launched Ballistic Missile?",
           "p": "Asia Geopolitics",
           "d": "2026-12-26"
         }
@@ -9449,161 +9449,13 @@
       ]
     },
     {
-      "id": "eu-elections",
-      "name": "European elections",
-      "blurb": "Elections across Europe.",
-      "kind": "local",
-      "facet": "local",
-      "count": 2029,
-      "hours": 175.68,
-      "byYear": {
-        "2019": 74,
-        "2020": 106,
-        "2021": 111,
-        "2022": 145,
-        "2023": 260,
-        "2024": 425,
-        "2025": 423,
-        "2026": 485
-      },
-      "evidence": {
-        "title": 8,
-        "notes": 8,
-        "transcript": 2013
-      },
-      "samples": [
-        {
-          "i": 1,
-          "e": "2026: The year of rupture",
-          "p": "Lowy Institute",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 27,
-          "e": "Najib's Full Pardon Next? | Muhyiddin & Saddiq's CSA | EP 110",
-          "p": "Are We OK?",
-          "d": "2026-12-25"
-        },
-        {
-          "i": 54,
-          "e": "Retrospectiva 2026",
-          "p": "Petit Journal",
-          "d": "2026-12-22"
-        },
-        {
-          "i": 82,
-          "e": "Xadrez Verbal #488 G-20 no último do ano",
-          "p": "Xadrez Verbal",
-          "d": "2026-12-19"
-        },
-        {
-          "i": 93,
-          "e": "Making Sense of the Rise of Far-Right Movements Globally",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-18"
-        },
-        {
-          "i": 106,
-          "e": "A volta das empresas ao financiamento de campanhas eleitorais",
-          "p": "O Assunto",
-          "d": "2026-12-18"
-        },
-        {
-          "i": 111,
-          "e": "O maior dos patos mancos - BP 1201",
-          "p": "Petit Journal",
-          "d": "2026-12-18"
-        },
-        {
-          "i": 118,
-          "e": "Reino Unido vai voltar pra UE? - BP 1200",
-          "p": "Petit Journal",
-          "d": "2026-12-17"
-        }
-      ]
-    },
-    {
-      "id": "japan-korea-security",
-      "name": "Japan & Korea security",
-      "blurb": "Japan/Korea security and North Korea.",
-      "kind": "local",
-      "facet": "local",
-      "count": 960,
-      "hours": 158.7,
-      "byYear": {
-        "2019": 50,
-        "2020": 76,
-        "2021": 65,
-        "2022": 113,
-        "2023": 108,
-        "2024": 149,
-        "2025": 201,
-        "2026": 198
-      },
-      "evidence": {
-        "title": 1,
-        "notes": 23,
-        "transcript": 936
-      },
-      "samples": [
-        {
-          "i": 0,
-          "e": "Ely Ratner: The China challenge — Has America lost its way?",
-          "p": "Lowy Institute",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 1,
-          "e": "2026: The year of rupture",
-          "p": "Lowy Institute",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 8,
-          "e": "The Asia Geopolitics of 2026",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 9,
-          "e": "Confident Kim’s State Visit to China",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 11,
-          "e": "US-ROK Alliance Management via Social Media",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 13,
-          "e": "Transaction or Transformation? Inside the Russia-North Korea Relationship",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-26"
-        },
-        {
-          "i": 16,
-          "e": "A Mid-Year Check on US Asia Policy",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-26"
-        },
-        {
-          "i": 17,
-          "e": "A Fragile Framework Deal for Iran, What’s Next?",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-26"
-        }
-      ]
-    },
-    {
       "id": "br-elections",
       "name": "Brazilian elections",
       "blurb": "Elections and campaigns in Brazil.",
       "kind": "local",
       "facet": "local",
       "count": 2179,
-      "hours": 158.05,
+      "hours": 165.23,
       "byYear": {
         "2019": 64,
         "2020": 161,
@@ -9671,13 +9523,87 @@
       ]
     },
     {
+      "id": "japan-korea-security",
+      "name": "Japan & Korea security",
+      "blurb": "Japan/Korea security and North Korea.",
+      "kind": "local",
+      "facet": "local",
+      "count": 960,
+      "hours": 158.75,
+      "byYear": {
+        "2019": 50,
+        "2020": 76,
+        "2021": 65,
+        "2022": 113,
+        "2023": 108,
+        "2024": 149,
+        "2025": 201,
+        "2026": 198
+      },
+      "evidence": {
+        "title": 1,
+        "notes": 23,
+        "transcript": 936
+      },
+      "samples": [
+        {
+          "i": 0,
+          "e": "Ely Ratner: The China challenge — Has America lost its way?",
+          "p": "Lowy Institute",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 1,
+          "e": "2026: The year of rupture",
+          "p": "Lowy Institute",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 8,
+          "e": "The Asia Geopolitics of 2026",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 9,
+          "e": "Confident Kim’s State Visit to China",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 11,
+          "e": "US-ROK Alliance Management via Social Media",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 13,
+          "e": "Transaction or Transformation? Inside the Russia-North Korea Relationship",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-26"
+        },
+        {
+          "i": 16,
+          "e": "A Mid-Year Check on US Asia Policy",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-26"
+        },
+        {
+          "i": 17,
+          "e": "A Fragile Framework Deal for Iran, What’s Next?",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-26"
+        }
+      ]
+    },
+    {
       "id": "crime-policing",
       "name": "Crime & policing",
       "blurb": "Crime and policing.",
       "kind": "domain",
       "facet": "domain",
       "count": 2329,
-      "hours": 151.59,
+      "hours": 156.32,
       "byYear": {
         "2019": 68,
         "2020": 81,
@@ -9751,7 +9677,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 1518,
-      "hours": 149.78,
+      "hours": 151.42,
       "byYear": {
         "2019": 43,
         "2020": 185,
@@ -9899,7 +9825,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 1663,
-      "hours": 148.0,
+      "hours": 148.34,
       "byYear": {
         "2019": 3,
         "2020": 526,
@@ -9967,13 +9893,87 @@
       ]
     },
     {
+      "id": "eu-elections",
+      "name": "European elections",
+      "blurb": "Elections across Europe.",
+      "kind": "local",
+      "facet": "local",
+      "count": 1569,
+      "hours": 147.57,
+      "byYear": {
+        "2019": 74,
+        "2020": 106,
+        "2021": 111,
+        "2022": 145,
+        "2023": 176,
+        "2024": 299,
+        "2025": 316,
+        "2026": 342
+      },
+      "evidence": {
+        "title": 8,
+        "notes": 8,
+        "transcript": 1553
+      },
+      "samples": [
+        {
+          "i": 1,
+          "e": "2026: The year of rupture",
+          "p": "Lowy Institute",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 27,
+          "e": "Najib's Full Pardon Next? | Muhyiddin & Saddiq's CSA | EP 110",
+          "p": "Are We OK?",
+          "d": "2026-12-25"
+        },
+        {
+          "i": 54,
+          "e": "Retrospectiva 2026",
+          "p": "Petit Journal",
+          "d": "2026-12-22"
+        },
+        {
+          "i": 82,
+          "e": "Xadrez Verbal #488 G-20 no último do ano",
+          "p": "Xadrez Verbal",
+          "d": "2026-12-19"
+        },
+        {
+          "i": 93,
+          "e": "Making Sense of the Rise of Far-Right Movements Globally",
+          "p": "Beyond the Ballot Box",
+          "d": "2026-12-18"
+        },
+        {
+          "i": 111,
+          "e": "O maior dos patos mancos - BP 1201",
+          "p": "Petit Journal",
+          "d": "2026-12-18"
+        },
+        {
+          "i": 118,
+          "e": "Reino Unido vai voltar pra UE? - BP 1200",
+          "p": "Petit Journal",
+          "d": "2026-12-17"
+        },
+        {
+          "i": 142,
+          "e": "O encontro do G20 sob a agenda de Trump – e os interesses do Brasil",
+          "p": "O Assunto",
+          "d": "2026-12-15"
+        }
+      ]
+    },
+    {
       "id": "us-economy",
       "name": "US economy",
       "blurb": "US economy, Fed, markets.",
       "kind": "local",
       "facet": "local",
       "count": 3110,
-      "hours": 143.26,
+      "hours": 143.95,
       "byYear": {
         "2019": 91,
         "2020": 157,
@@ -10047,7 +10047,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 1981,
-      "hours": 126.15,
+      "hours": 126.75,
       "byYear": {
         "2019": 61,
         "2020": 109,
@@ -10121,7 +10121,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 1940,
-      "hours": 123.37,
+      "hours": 124.47,
       "byYear": {
         "2019": 54,
         "2020": 104,
@@ -10195,7 +10195,7 @@
       "kind": "local",
       "facet": "local",
       "count": 2173,
-      "hours": 112.92,
+      "hours": 116.24,
       "byYear": {
         "2019": 78,
         "2020": 178,
@@ -10263,87 +10263,13 @@
       ]
     },
     {
-      "id": "ru-government",
-      "name": "Russian government",
-      "blurb": "Russian government and Kremlin.",
-      "kind": "local",
-      "facet": "local",
-      "count": 1879,
-      "hours": 111.11,
-      "byYear": {
-        "2019": 59,
-        "2020": 81,
-        "2021": 87,
-        "2022": 302,
-        "2023": 294,
-        "2024": 280,
-        "2025": 445,
-        "2026": 331
-      },
-      "evidence": {
-        "title": 2,
-        "notes": 14,
-        "transcript": 1863
-      },
-      "samples": [
-        {
-          "i": 1,
-          "e": "2026: The year of rupture",
-          "p": "Lowy Institute",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 54,
-          "e": "Retrospectiva 2026",
-          "p": "Petit Journal",
-          "d": "2026-12-22"
-        },
-        {
-          "i": 82,
-          "e": "Xadrez Verbal #488 G-20 no último do ano",
-          "p": "Xadrez Verbal",
-          "d": "2026-12-19"
-        },
-        {
-          "i": 142,
-          "e": "O encontro do G20 sob a agenda de Trump – e os interesses do Brasil",
-          "p": "O Assunto",
-          "d": "2026-12-15"
-        },
-        {
-          "i": 143,
-          "e": "Fofocas do G20 - BP 1198",
-          "p": "Petit Journal",
-          "d": "2026-12-15"
-        },
-        {
-          "i": 144,
-          "e": "\"Acabou o globalismo\"- BP 1197",
-          "p": "Petit Journal",
-          "d": "2026-12-15"
-        },
-        {
-          "i": 170,
-          "e": "Xadrez Verbal #487 Queda de Netanyahu e Mercosul",
-          "p": "Xadrez Verbal",
-          "d": "2026-12-12"
-        },
-        {
-          "i": 190,
-          "e": "O avião misterioso - BP 1196",
-          "p": "Petit Journal",
-          "d": "2026-12-10"
-        }
-      ]
-    },
-    {
       "id": "health-medicine",
       "name": "Health & medicine",
       "blurb": "Health and medicine.",
       "kind": "domain",
       "facet": "domain",
       "count": 1526,
-      "hours": 111.08,
+      "hours": 112.82,
       "byYear": {
         "2019": 25,
         "2020": 136,
@@ -10407,6 +10333,80 @@
           "e": "Gender Gap Report 2026 - Women are Highly Educated but Severely Underrepresented",
           "p": "Beyond the Ballot Box",
           "d": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "ru-government",
+      "name": "Russian government",
+      "blurb": "Russian government and Kremlin.",
+      "kind": "local",
+      "facet": "local",
+      "count": 1879,
+      "hours": 111.37,
+      "byYear": {
+        "2019": 59,
+        "2020": 81,
+        "2021": 87,
+        "2022": 302,
+        "2023": 294,
+        "2024": 280,
+        "2025": 445,
+        "2026": 331
+      },
+      "evidence": {
+        "title": 2,
+        "notes": 14,
+        "transcript": 1863
+      },
+      "samples": [
+        {
+          "i": 1,
+          "e": "2026: The year of rupture",
+          "p": "Lowy Institute",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 54,
+          "e": "Retrospectiva 2026",
+          "p": "Petit Journal",
+          "d": "2026-12-22"
+        },
+        {
+          "i": 82,
+          "e": "Xadrez Verbal #488 G-20 no último do ano",
+          "p": "Xadrez Verbal",
+          "d": "2026-12-19"
+        },
+        {
+          "i": 142,
+          "e": "O encontro do G20 sob a agenda de Trump – e os interesses do Brasil",
+          "p": "O Assunto",
+          "d": "2026-12-15"
+        },
+        {
+          "i": 143,
+          "e": "Fofocas do G20 - BP 1198",
+          "p": "Petit Journal",
+          "d": "2026-12-15"
+        },
+        {
+          "i": 144,
+          "e": "\"Acabou o globalismo\"- BP 1197",
+          "p": "Petit Journal",
+          "d": "2026-12-15"
+        },
+        {
+          "i": 170,
+          "e": "Xadrez Verbal #487 Queda de Netanyahu e Mercosul",
+          "p": "Xadrez Verbal",
+          "d": "2026-12-12"
+        },
+        {
+          "i": 190,
+          "e": "O avião misterioso - BP 1196",
+          "p": "Petit Journal",
+          "d": "2026-12-10"
         }
       ]
     },
@@ -10491,7 +10491,7 @@
       "kind": "story",
       "facet": "story",
       "count": 1834,
-      "hours": 92.28,
+      "hours": 92.35,
       "byYear": {
         "2019": 84,
         "2020": 82,
@@ -10639,7 +10639,7 @@
       "kind": "local",
       "facet": "local",
       "count": 1369,
-      "hours": 88.65,
+      "hours": 91.44,
       "byYear": {
         "2019": 41,
         "2020": 90,
@@ -10787,7 +10787,7 @@
       "kind": "story",
       "facet": "story",
       "count": 1629,
-      "hours": 86.86,
+      "hours": 86.97,
       "byYear": {
         "2019": 23,
         "2020": 5,
@@ -10855,87 +10855,13 @@
       ]
     },
     {
-      "id": "iran-conflict",
-      "name": "Iran conflict",
-      "blurb": "Iran conflict, nuclear, and regional proxy wars.",
-      "kind": "story",
-      "facet": "story",
-      "count": 1425,
-      "hours": 83.92,
-      "byYear": {
-        "2019": 49,
-        "2020": 54,
-        "2021": 28,
-        "2022": 64,
-        "2023": 91,
-        "2024": 175,
-        "2025": 188,
-        "2026": 776
-      },
-      "evidence": {
-        "title": 84,
-        "notes": 21,
-        "transcript": 1320
-      },
-      "samples": [
-        {
-          "i": 10,
-          "e": "Will There Be a Putin-Trump-Xi Summit?",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 11,
-          "e": "US-ROK Alliance Management via Social Media",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 17,
-          "e": "A Fragile Framework Deal for Iran, What’s Next?",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-26"
-        },
-        {
-          "i": 20,
-          "e": "The Geopolitics of the Trump-Xi Meeting",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-26"
-        },
-        {
-          "i": 21,
-          "e": "Inside North Korea’s 9th Party Congress",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-26"
-        },
-        {
-          "i": 27,
-          "e": "Najib's Full Pardon Next? | Muhyiddin & Saddiq's CSA | EP 110",
-          "p": "Are We OK?",
-          "d": "2026-12-25"
-        },
-        {
-          "i": 30,
-          "e": "Reeleição de Lula. Guerra no Irã. Como foi o ano de 2026",
-          "p": "Durma com essa",
-          "d": "2026-12-25"
-        },
-        {
-          "i": 54,
-          "e": "Retrospectiva 2026",
-          "p": "Petit Journal",
-          "d": "2026-12-22"
-        }
-      ]
-    },
-    {
       "id": "br-congress",
       "name": "Brazilian Congress",
       "blurb": "Brazilian Chamber, Senate, and amendments.",
       "kind": "local",
       "facet": "local",
       "count": 1272,
-      "hours": 83.1,
+      "hours": 86.61,
       "byYear": {
         "2019": 59,
         "2020": 72,
@@ -11009,7 +10935,7 @@
       "kind": "local",
       "facet": "local",
       "count": 1354,
-      "hours": 81.84,
+      "hours": 86.56,
       "byYear": {
         "2019": 48,
         "2020": 69,
@@ -11077,13 +11003,87 @@
       ]
     },
     {
+      "id": "iran-conflict",
+      "name": "Iran conflict",
+      "blurb": "Iran conflict, nuclear, and regional proxy wars.",
+      "kind": "story",
+      "facet": "story",
+      "count": 1425,
+      "hours": 84.11,
+      "byYear": {
+        "2019": 49,
+        "2020": 54,
+        "2021": 28,
+        "2022": 64,
+        "2023": 91,
+        "2024": 175,
+        "2025": 188,
+        "2026": 776
+      },
+      "evidence": {
+        "title": 84,
+        "notes": 21,
+        "transcript": 1320
+      },
+      "samples": [
+        {
+          "i": 10,
+          "e": "Will There Be a Putin-Trump-Xi Summit?",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 11,
+          "e": "US-ROK Alliance Management via Social Media",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 17,
+          "e": "A Fragile Framework Deal for Iran, What’s Next?",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-26"
+        },
+        {
+          "i": 20,
+          "e": "The Geopolitics of the Trump-Xi Meeting",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-26"
+        },
+        {
+          "i": 21,
+          "e": "Inside North Korea’s 9th Party Congress",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-26"
+        },
+        {
+          "i": 27,
+          "e": "Najib's Full Pardon Next? | Muhyiddin & Saddiq's CSA | EP 110",
+          "p": "Are We OK?",
+          "d": "2026-12-25"
+        },
+        {
+          "i": 30,
+          "e": "Reeleição de Lula. Guerra no Irã. Como foi o ano de 2026",
+          "p": "Durma com essa",
+          "d": "2026-12-25"
+        },
+        {
+          "i": 54,
+          "e": "Retrospectiva 2026",
+          "p": "Petit Journal",
+          "d": "2026-12-22"
+        }
+      ]
+    },
+    {
       "id": "latam-government",
       "name": "Latin American government",
       "blurb": "Governments in Latin America (ex-Brazil).",
       "kind": "local",
       "facet": "local",
       "count": 1475,
-      "hours": 77.05,
+      "hours": 77.65,
       "byYear": {
         "2019": 91,
         "2020": 80,
@@ -11157,7 +11157,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 1338,
-      "hours": 72.08,
+      "hours": 73.26,
       "byYear": {
         "2019": 67,
         "2020": 80,
@@ -11231,7 +11231,7 @@
       "kind": "local",
       "facet": "local",
       "count": 1714,
-      "hours": 70.83,
+      "hours": 70.99,
       "byYear": {
         "2019": 60,
         "2020": 88,
@@ -11305,7 +11305,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 1495,
-      "hours": 69.53,
+      "hours": 69.91,
       "byYear": {
         "2019": 55,
         "2020": 76,
@@ -11379,7 +11379,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 672,
-      "hours": 68.91,
+      "hours": 69.18,
       "byYear": {
         "2019": 8,
         "2020": 8,
@@ -11453,7 +11453,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 668,
-      "hours": 64.74,
+      "hours": 65.09,
       "byYear": {
         "2019": 30,
         "2020": 53,
@@ -11601,7 +11601,7 @@
       "kind": "local",
       "facet": "local",
       "count": 1064,
-      "hours": 62.54,
+      "hours": 62.87,
       "byYear": {
         "2019": 54,
         "2020": 34,
@@ -11675,7 +11675,7 @@
       "kind": "local",
       "facet": "local",
       "count": 953,
-      "hours": 59.56,
+      "hours": 60.86,
       "byYear": {
         "2019": 16,
         "2020": 210,
@@ -11749,7 +11749,7 @@
       "kind": "local",
       "facet": "local",
       "count": 1103,
-      "hours": 57.37,
+      "hours": 57.89,
       "byYear": {
         "2019": 49,
         "2020": 43,
@@ -11823,7 +11823,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 897,
-      "hours": 52.23,
+      "hours": 52.87,
       "byYear": {
         "2019": 36,
         "2020": 39,
@@ -11897,7 +11897,7 @@
       "kind": "frame",
       "facet": "frame",
       "count": 479,
-      "hours": 49.93,
+      "hours": 50.09,
       "byYear": {
         "2019": 8,
         "2020": 36,
@@ -12045,7 +12045,7 @@
       "kind": "local",
       "facet": "local",
       "count": 956,
-      "hours": 48.78,
+      "hours": 49.14,
       "byYear": {
         "2019": 54,
         "2020": 62,
@@ -12119,7 +12119,7 @@
       "kind": "local",
       "facet": "local",
       "count": 1131,
-      "hours": 48.28,
+      "hours": 48.55,
       "byYear": {
         "2019": 47,
         "2020": 63,
@@ -12193,7 +12193,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 704,
-      "hours": 47.65,
+      "hours": 48.08,
       "byYear": {
         "2019": 6,
         "2020": 11,
@@ -12257,6 +12257,154 @@
           "e": "Economic blues and housing headaches",
           "p": "Politics Now",
           "d": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "authoritarianism",
+      "name": "Authoritarianism",
+      "blurb": "Authoritarian and illiberal politics.",
+      "kind": "frame",
+      "facet": "frame",
+      "count": 608,
+      "hours": 46.93,
+      "byYear": {
+        "2019": 33,
+        "2020": 22,
+        "2021": 51,
+        "2022": 48,
+        "2023": 97,
+        "2024": 110,
+        "2025": 177,
+        "2026": 70
+      },
+      "evidence": {
+        "title": 35,
+        "notes": 144,
+        "transcript": 429
+      },
+      "samples": [
+        {
+          "i": 56,
+          "e": "What Would You Prioritise If You Were a Dictator in Malaysia?",
+          "p": "Beyond the Ballot Box",
+          "d": "2026-12-22"
+        },
+        {
+          "i": 97,
+          "e": "Will Ideology Help Us Navigate the Problems of the 21st Century?",
+          "p": "Beyond the Ballot Box",
+          "d": "2026-12-18"
+        },
+        {
+          "i": 394,
+          "e": "Xadrez Verbal #484 Xi recebe Trump e Putin",
+          "p": "Xadrez Verbal",
+          "d": "2026-11-23"
+        },
+        {
+          "i": 820,
+          "e": "As vitórias da extrema-direita e a disputa do segundo turno",
+          "p": "Foro de Teresina",
+          "d": "2026-10-10"
+        },
+        {
+          "i": 822,
+          "e": "A Hora #116 - O primeiro golpe de Flávio e as chances de Lula",
+          "p": "A Hora",
+          "d": "2026-10-10"
+        },
+        {
+          "i": 962,
+          "e": "Lula na ONU, a turma do KN e o Peixe de Flávio Bolsonaro",
+          "p": "Foro de Teresina",
+          "d": "2026-09-26"
+        },
+        {
+          "i": 1025,
+          "e": "Xadrez Verbal #475 BRICS e entrevista com Sanna Marin",
+          "p": "Xadrez Verbal",
+          "d": "2026-09-20"
+        },
+        {
+          "i": 1177,
+          "e": "O Master, a eleição e a guerra no STF",
+          "p": "Foro de Teresina",
+          "d": "2026-09-05"
+        }
+      ]
+    },
+    {
+      "id": "us-foreign-policy",
+      "name": "US foreign policy",
+      "blurb": "US foreign policy and diplomacy.",
+      "kind": "local",
+      "facet": "local",
+      "count": 1308,
+      "hours": 46.67,
+      "byYear": {
+        "2019": 71,
+        "2020": 83,
+        "2021": 111,
+        "2022": 181,
+        "2023": 151,
+        "2024": 172,
+        "2025": 272,
+        "2026": 267
+      },
+      "evidence": {
+        "title": 18,
+        "notes": 21,
+        "transcript": 1269
+      },
+      "samples": [
+        {
+          "i": 0,
+          "e": "Ely Ratner: The China challenge — Has America lost its way?",
+          "p": "Lowy Institute",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 4,
+          "e": "Troy Bramston: How Gough Whitlam reshaped Australia's place in the world",
+          "p": "Lowy Institute",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 8,
+          "e": "The Asia Geopolitics of 2026",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 20,
+          "e": "The Geopolitics of the Trump-Xi Meeting",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-26"
+        },
+        {
+          "i": 82,
+          "e": "Xadrez Verbal #488 G-20 no último do ano",
+          "p": "Xadrez Verbal",
+          "d": "2026-12-19"
+        },
+        {
+          "i": 88,
+          "e": "O G20 de Trump, as escolhas de Lula e os negócios do Master",
+          "p": "Foro de Teresina",
+          "d": "2026-12-19"
+        },
+        {
+          "i": 118,
+          "e": "Reino Unido vai voltar pra UE? - BP 1200",
+          "p": "Petit Journal",
+          "d": "2026-12-17"
+        },
+        {
+          "i": 122,
+          "e": "Alex Pretti Murder Charges, G20 Summit Wraps, Ukraine And Russia Swap Prisoners",
+          "p": "Up First from NPR",
+          "d": "2026-12-16"
         }
       ]
     },
@@ -12335,161 +12483,13 @@
       ]
     },
     {
-      "id": "us-foreign-policy",
-      "name": "US foreign policy",
-      "blurb": "US foreign policy and diplomacy.",
-      "kind": "local",
-      "facet": "local",
-      "count": 1308,
-      "hours": 46.5,
-      "byYear": {
-        "2019": 71,
-        "2020": 83,
-        "2021": 111,
-        "2022": 181,
-        "2023": 151,
-        "2024": 172,
-        "2025": 272,
-        "2026": 267
-      },
-      "evidence": {
-        "title": 18,
-        "notes": 21,
-        "transcript": 1269
-      },
-      "samples": [
-        {
-          "i": 0,
-          "e": "Ely Ratner: The China challenge — Has America lost its way?",
-          "p": "Lowy Institute",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 4,
-          "e": "Troy Bramston: How Gough Whitlam reshaped Australia's place in the world",
-          "p": "Lowy Institute",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 8,
-          "e": "The Asia Geopolitics of 2026",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 20,
-          "e": "The Geopolitics of the Trump-Xi Meeting",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-26"
-        },
-        {
-          "i": 82,
-          "e": "Xadrez Verbal #488 G-20 no último do ano",
-          "p": "Xadrez Verbal",
-          "d": "2026-12-19"
-        },
-        {
-          "i": 88,
-          "e": "O G20 de Trump, as escolhas de Lula e os negócios do Master",
-          "p": "Foro de Teresina",
-          "d": "2026-12-19"
-        },
-        {
-          "i": 118,
-          "e": "Reino Unido vai voltar pra UE? - BP 1200",
-          "p": "Petit Journal",
-          "d": "2026-12-17"
-        },
-        {
-          "i": 122,
-          "e": "Alex Pretti Murder Charges, G20 Summit Wraps, Ukraine And Russia Swap Prisoners",
-          "p": "Up First from NPR",
-          "d": "2026-12-16"
-        }
-      ]
-    },
-    {
-      "id": "authoritarianism",
-      "name": "Authoritarianism",
-      "blurb": "Authoritarian and illiberal politics.",
-      "kind": "frame",
-      "facet": "frame",
-      "count": 608,
-      "hours": 46.45,
-      "byYear": {
-        "2019": 33,
-        "2020": 22,
-        "2021": 51,
-        "2022": 48,
-        "2023": 97,
-        "2024": 110,
-        "2025": 177,
-        "2026": 70
-      },
-      "evidence": {
-        "title": 35,
-        "notes": 144,
-        "transcript": 429
-      },
-      "samples": [
-        {
-          "i": 56,
-          "e": "What Would You Prioritise If You Were a Dictator in Malaysia?",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-22"
-        },
-        {
-          "i": 97,
-          "e": "Will Ideology Help Us Navigate the Problems of the 21st Century?",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-18"
-        },
-        {
-          "i": 394,
-          "e": "Xadrez Verbal #484 Xi recebe Trump e Putin",
-          "p": "Xadrez Verbal",
-          "d": "2026-11-23"
-        },
-        {
-          "i": 820,
-          "e": "As vitórias da extrema-direita e a disputa do segundo turno",
-          "p": "Foro de Teresina",
-          "d": "2026-10-10"
-        },
-        {
-          "i": 822,
-          "e": "A Hora #116 - O primeiro golpe de Flávio e as chances de Lula",
-          "p": "A Hora",
-          "d": "2026-10-10"
-        },
-        {
-          "i": 962,
-          "e": "Lula na ONU, a turma do KN e o Peixe de Flávio Bolsonaro",
-          "p": "Foro de Teresina",
-          "d": "2026-09-26"
-        },
-        {
-          "i": 1025,
-          "e": "Xadrez Verbal #475 BRICS e entrevista com Sanna Marin",
-          "p": "Xadrez Verbal",
-          "d": "2026-09-20"
-        },
-        {
-          "i": 1177,
-          "e": "O Master, a eleição e a guerra no STF",
-          "p": "Foro de Teresina",
-          "d": "2026-09-05"
-        }
-      ]
-    },
-    {
       "id": "press-journalism",
       "name": "Press & journalism",
       "blurb": "Press and journalism.",
       "kind": "domain",
       "facet": "domain",
       "count": 786,
-      "hours": 44.1,
+      "hours": 44.23,
       "byYear": {
         "2019": 17,
         "2020": 67,
@@ -12563,7 +12563,7 @@
       "kind": "local",
       "facet": "local",
       "count": 917,
-      "hours": 41.33,
+      "hours": 41.95,
       "byYear": {
         "2019": 53,
         "2020": 81,
@@ -12637,7 +12637,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 453,
-      "hours": 39.23,
+      "hours": 39.31,
       "byYear": {
         "2019": 7,
         "2020": 56,
@@ -12705,87 +12705,13 @@
       ]
     },
     {
-      "id": "us-climate",
-      "name": "US climate & energy",
-      "blurb": "US climate and energy policy.",
-      "kind": "local",
-      "facet": "local",
-      "count": 1052,
-      "hours": 37.47,
-      "byYear": {
-        "2019": 33,
-        "2020": 44,
-        "2021": 73,
-        "2022": 151,
-        "2023": 121,
-        "2024": 109,
-        "2025": 165,
-        "2026": 356
-      },
-      "evidence": {
-        "title": 22,
-        "notes": 12,
-        "transcript": 1018
-      },
-      "samples": [
-        {
-          "i": 8,
-          "e": "The Asia Geopolitics of 2026",
-          "p": "Asia Geopolitics",
-          "d": "2026-12-27"
-        },
-        {
-          "i": 27,
-          "e": "Najib's Full Pardon Next? | Muhyiddin & Saddiq's CSA | EP 110",
-          "p": "Are We OK?",
-          "d": "2026-12-25"
-        },
-        {
-          "i": 54,
-          "e": "Retrospectiva 2026",
-          "p": "Petit Journal",
-          "d": "2026-12-22"
-        },
-        {
-          "i": 63,
-          "e": "O tamanho do Brasil na geopolítica do agro",
-          "p": "O Assunto",
-          "d": "2026-12-21"
-        },
-        {
-          "i": 82,
-          "e": "Xadrez Verbal #488 G-20 no último do ano",
-          "p": "Xadrez Verbal",
-          "d": "2026-12-19"
-        },
-        {
-          "i": 98,
-          "e": "World War III, Climate Crisis, AI: Is the World on the Brink of Collapse?",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-18"
-        },
-        {
-          "i": 143,
-          "e": "Fofocas do G20 - BP 1198",
-          "p": "Petit Journal",
-          "d": "2026-12-15"
-        },
-        {
-          "i": 190,
-          "e": "O avião misterioso - BP 1196",
-          "p": "Petit Journal",
-          "d": "2026-12-10"
-        }
-      ]
-    },
-    {
       "id": "film-tv",
       "name": "Film & TV",
       "blurb": "Film, TV, and streaming.",
       "kind": "domain",
       "facet": "domain",
       "count": 453,
-      "hours": 37.28,
+      "hours": 38.07,
       "byYear": {
         "2019": 31,
         "2020": 29,
@@ -12853,13 +12779,87 @@
       ]
     },
     {
+      "id": "us-climate",
+      "name": "US climate & energy",
+      "blurb": "US climate and energy policy.",
+      "kind": "local",
+      "facet": "local",
+      "count": 1052,
+      "hours": 37.56,
+      "byYear": {
+        "2019": 33,
+        "2020": 44,
+        "2021": 73,
+        "2022": 151,
+        "2023": 121,
+        "2024": 109,
+        "2025": 165,
+        "2026": 356
+      },
+      "evidence": {
+        "title": 22,
+        "notes": 12,
+        "transcript": 1018
+      },
+      "samples": [
+        {
+          "i": 8,
+          "e": "The Asia Geopolitics of 2026",
+          "p": "Asia Geopolitics",
+          "d": "2026-12-27"
+        },
+        {
+          "i": 27,
+          "e": "Najib's Full Pardon Next? | Muhyiddin & Saddiq's CSA | EP 110",
+          "p": "Are We OK?",
+          "d": "2026-12-25"
+        },
+        {
+          "i": 54,
+          "e": "Retrospectiva 2026",
+          "p": "Petit Journal",
+          "d": "2026-12-22"
+        },
+        {
+          "i": 63,
+          "e": "O tamanho do Brasil na geopolítica do agro",
+          "p": "O Assunto",
+          "d": "2026-12-21"
+        },
+        {
+          "i": 82,
+          "e": "Xadrez Verbal #488 G-20 no último do ano",
+          "p": "Xadrez Verbal",
+          "d": "2026-12-19"
+        },
+        {
+          "i": 98,
+          "e": "World War III, Climate Crisis, AI: Is the World on the Brink of Collapse?",
+          "p": "Beyond the Ballot Box",
+          "d": "2026-12-18"
+        },
+        {
+          "i": 143,
+          "e": "Fofocas do G20 - BP 1198",
+          "p": "Petit Journal",
+          "d": "2026-12-15"
+        },
+        {
+          "i": 190,
+          "e": "O avião misterioso - BP 1196",
+          "p": "Petit Journal",
+          "d": "2026-12-10"
+        }
+      ]
+    },
+    {
       "id": "me-government",
       "name": "Middle East government",
       "blurb": "Middle East governments (ex Israel–Gaza).",
       "kind": "local",
       "facet": "local",
       "count": 972,
-      "hours": 34.63,
+      "hours": 34.98,
       "byYear": {
         "2019": 53,
         "2020": 52,
@@ -12933,7 +12933,7 @@
       "kind": "local",
       "facet": "local",
       "count": 704,
-      "hours": 33.62,
+      "hours": 33.63,
       "byYear": {
         "2019": 6,
         "2020": 9,
@@ -13007,7 +13007,7 @@
       "kind": "local",
       "facet": "local",
       "count": 532,
-      "hours": 30.12,
+      "hours": 30.13,
       "byYear": {
         "2019": 2,
         "2020": 75,
@@ -13081,7 +13081,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 334,
-      "hours": 28.73,
+      "hours": 29.08,
       "byYear": {
         "2019": 13,
         "2020": 19,
@@ -13155,7 +13155,7 @@
       "kind": "local",
       "facet": "local",
       "count": 666,
-      "hours": 28.14,
+      "hours": 28.74,
       "byYear": {
         "2019": 34,
         "2020": 34,
@@ -13229,7 +13229,7 @@
       "kind": "local",
       "facet": "local",
       "count": 595,
-      "hours": 27.72,
+      "hours": 27.86,
       "byYear": {
         "2019": 36,
         "2020": 33,
@@ -13303,7 +13303,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 639,
-      "hours": 27.27,
+      "hours": 27.29,
       "byYear": {
         "2019": 16,
         "2020": 15,
@@ -13377,7 +13377,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 412,
-      "hours": 26.41,
+      "hours": 26.5,
       "byYear": {
         "2019": 22,
         "2020": 18,
@@ -13451,7 +13451,7 @@
       "kind": "local",
       "facet": "local",
       "count": 659,
-      "hours": 26.1,
+      "hours": 26.16,
       "byYear": {
         "2019": 35,
         "2020": 48,
@@ -13525,7 +13525,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 522,
-      "hours": 25.87,
+      "hours": 26.13,
       "byYear": {
         "2019": 24,
         "2020": 16,
@@ -13599,7 +13599,7 @@
       "kind": "frame",
       "facet": "frame",
       "count": 366,
-      "hours": 25.53,
+      "hours": 25.94,
       "byYear": {
         "2019": 4,
         "2020": 10,
@@ -13673,7 +13673,7 @@
       "kind": "frame",
       "facet": "frame",
       "count": 261,
-      "hours": 25.25,
+      "hours": 25.45,
       "byYear": {
         "2019": 2,
         "2020": 15,
@@ -13821,7 +13821,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 415,
-      "hours": 24.61,
+      "hours": 24.78,
       "byYear": {
         "2019": 15,
         "2020": 18,
@@ -13895,7 +13895,7 @@
       "kind": "local",
       "facet": "local",
       "count": 499,
-      "hours": 23.29,
+      "hours": 23.31,
       "byYear": {
         "2019": 41,
         "2020": 48,
@@ -13969,7 +13969,7 @@
       "kind": "local",
       "facet": "local",
       "count": 538,
-      "hours": 22.92,
+      "hours": 23.13,
       "byYear": {
         "2019": 32,
         "2020": 29,
@@ -14043,7 +14043,7 @@
       "kind": "frame",
       "facet": "frame",
       "count": 279,
-      "hours": 20.65,
+      "hours": 20.96,
       "byYear": {
         "2019": 12,
         "2020": 26,
@@ -14117,7 +14117,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 264,
-      "hours": 19.87,
+      "hours": 20.23,
       "byYear": {
         "2019": 5,
         "2020": 4,
@@ -14191,7 +14191,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 661,
-      "hours": 19.05,
+      "hours": 19.4,
       "byYear": {
         "2019": 17,
         "2020": 20,
@@ -14265,7 +14265,7 @@
       "kind": "local",
       "facet": "local",
       "count": 526,
-      "hours": 18.92,
+      "hours": 18.94,
       "byYear": {
         "2019": 29,
         "2020": 46,
@@ -14413,7 +14413,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 123,
-      "hours": 17.6,
+      "hours": 17.61,
       "byYear": {
         "2019": 7,
         "2020": 18,
@@ -14560,7 +14560,7 @@
       "kind": "local",
       "facet": "local",
       "count": 482,
-      "hours": 16.32,
+      "hours": 16.35,
       "byYear": {
         "2019": 25,
         "2020": 45,
@@ -14634,7 +14634,7 @@
       "kind": "frame",
       "facet": "frame",
       "count": 263,
-      "hours": 16.16,
+      "hours": 16.27,
       "byYear": {
         "2019": 16,
         "2020": 23,
@@ -14776,87 +14776,13 @@
       ]
     },
     {
-      "id": "af-government",
-      "name": "African government",
-      "blurb": "Governments across Africa.",
-      "kind": "local",
-      "facet": "local",
-      "count": 470,
-      "hours": 14.82,
-      "byYear": {
-        "2019": 31,
-        "2020": 46,
-        "2021": 45,
-        "2022": 48,
-        "2023": 82,
-        "2024": 66,
-        "2025": 91,
-        "2026": 61
-      },
-      "evidence": {
-        "title": 0,
-        "notes": 2,
-        "transcript": 468
-      },
-      "samples": [
-        {
-          "i": 82,
-          "e": "Xadrez Verbal #488 G-20 no último do ano",
-          "p": "Xadrez Verbal",
-          "d": "2026-12-19"
-        },
-        {
-          "i": 142,
-          "e": "O encontro do G20 sob a agenda de Trump – e os interesses do Brasil",
-          "p": "O Assunto",
-          "d": "2026-12-15"
-        },
-        {
-          "i": 143,
-          "e": "Fofocas do G20 - BP 1198",
-          "p": "Petit Journal",
-          "d": "2026-12-15"
-        },
-        {
-          "i": 170,
-          "e": "Xadrez Verbal #487 Queda de Netanyahu e Mercosul",
-          "p": "Xadrez Verbal",
-          "d": "2026-12-12"
-        },
-        {
-          "i": 215,
-          "e": "É privado, mas é público - BP 1194",
-          "p": "Petit Journal",
-          "d": "2026-12-09"
-        },
-        {
-          "i": 248,
-          "e": "Xadrez Verbal #486 Mudanças climáticas e eleições na Espanha",
-          "p": "Xadrez Verbal",
-          "d": "2026-12-06"
-        },
-        {
-          "i": 314,
-          "e": "Forças de paz em Gaza? - BP 1189",
-          "p": "Petit Journal",
-          "d": "2026-12-01"
-        },
-        {
-          "i": 335,
-          "e": "Xadrez Verbal #485 Condenação de Mianmar e encontro Xi-Trump-Putin",
-          "p": "Xadrez Verbal",
-          "d": "2026-11-30"
-        }
-      ]
-    },
-    {
       "id": "advertising-marketing",
       "name": "Advertising & marketing",
       "blurb": "Advertising, agencies, and brands.",
       "kind": "domain",
       "facet": "domain",
       "count": 313,
-      "hours": 14.82,
+      "hours": 15.21,
       "byYear": {
         "2019": 7,
         "2020": 20,
@@ -14924,13 +14850,87 @@
       ]
     },
     {
+      "id": "af-government",
+      "name": "African government",
+      "blurb": "Governments across Africa.",
+      "kind": "local",
+      "facet": "local",
+      "count": 470,
+      "hours": 14.86,
+      "byYear": {
+        "2019": 31,
+        "2020": 46,
+        "2021": 45,
+        "2022": 48,
+        "2023": 82,
+        "2024": 66,
+        "2025": 91,
+        "2026": 61
+      },
+      "evidence": {
+        "title": 0,
+        "notes": 2,
+        "transcript": 468
+      },
+      "samples": [
+        {
+          "i": 82,
+          "e": "Xadrez Verbal #488 G-20 no último do ano",
+          "p": "Xadrez Verbal",
+          "d": "2026-12-19"
+        },
+        {
+          "i": 142,
+          "e": "O encontro do G20 sob a agenda de Trump – e os interesses do Brasil",
+          "p": "O Assunto",
+          "d": "2026-12-15"
+        },
+        {
+          "i": 143,
+          "e": "Fofocas do G20 - BP 1198",
+          "p": "Petit Journal",
+          "d": "2026-12-15"
+        },
+        {
+          "i": 170,
+          "e": "Xadrez Verbal #487 Queda de Netanyahu e Mercosul",
+          "p": "Xadrez Verbal",
+          "d": "2026-12-12"
+        },
+        {
+          "i": 215,
+          "e": "É privado, mas é público - BP 1194",
+          "p": "Petit Journal",
+          "d": "2026-12-09"
+        },
+        {
+          "i": 248,
+          "e": "Xadrez Verbal #486 Mudanças climáticas e eleições na Espanha",
+          "p": "Xadrez Verbal",
+          "d": "2026-12-06"
+        },
+        {
+          "i": 314,
+          "e": "Forças de paz em Gaza? - BP 1189",
+          "p": "Petit Journal",
+          "d": "2026-12-01"
+        },
+        {
+          "i": 335,
+          "e": "Xadrez Verbal #485 Condenação de Mianmar e encontro Xi-Trump-Putin",
+          "p": "Xadrez Verbal",
+          "d": "2026-11-30"
+        }
+      ]
+    },
+    {
       "id": "music",
       "name": "Music",
       "blurb": "Music and the music industry.",
       "kind": "domain",
       "facet": "domain",
       "count": 174,
-      "hours": 14.29,
+      "hours": 14.3,
       "byYear": {
         "2019": 11,
         "2020": 8,
@@ -15004,7 +15004,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 169,
-      "hours": 12.4,
+      "hours": 12.44,
       "byYear": {
         "2019": 3,
         "2020": 11,
@@ -15078,7 +15078,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 171,
-      "hours": 12.19,
+      "hours": 12.21,
       "byYear": {
         "2019": 8,
         "2020": 11,
@@ -15152,7 +15152,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 248,
-      "hours": 11.68,
+      "hours": 11.81,
       "byYear": {
         "2019": 3,
         "2020": 7,
@@ -15216,6 +15216,80 @@
           "e": "A hemorragia no STF, a odisseia em Dark Horse e pesquisa nas eleições",
           "p": "Foro de Teresina",
           "d": "2026-09-11"
+        }
+      ]
+    },
+    {
+      "id": "trade-tariffs",
+      "name": "Trade & tariffs",
+      "blurb": "Trade policy and tariffs.",
+      "kind": "domain",
+      "facet": "domain",
+      "count": 460,
+      "hours": 10.87,
+      "byYear": {
+        "2019": 25,
+        "2020": 22,
+        "2021": 17,
+        "2022": 17,
+        "2023": 17,
+        "2024": 39,
+        "2025": 239,
+        "2026": 84
+      },
+      "evidence": {
+        "title": 21,
+        "notes": 10,
+        "transcript": 429
+      },
+      "samples": [
+        {
+          "i": 63,
+          "e": "O tamanho do Brasil na geopolítica do agro",
+          "p": "O Assunto",
+          "d": "2026-12-21"
+        },
+        {
+          "i": 82,
+          "e": "Xadrez Verbal #488 G-20 no último do ano",
+          "p": "Xadrez Verbal",
+          "d": "2026-12-19"
+        },
+        {
+          "i": 129,
+          "e": "Lula evita banquete de Trump - BP 1199",
+          "p": "Petit Journal",
+          "d": "2026-12-16"
+        },
+        {
+          "i": 142,
+          "e": "O encontro do G20 sob a agenda de Trump – e os interesses do Brasil",
+          "p": "O Assunto",
+          "d": "2026-12-15"
+        },
+        {
+          "i": 170,
+          "e": "Xadrez Verbal #487 Queda de Netanyahu e Mercosul",
+          "p": "Xadrez Verbal",
+          "d": "2026-12-12"
+        },
+        {
+          "i": 370,
+          "e": "Governo Trump propõe tarifa de 10% sobre aviões brasileiros e sobretaxa no açúcar",
+          "p": "Boletim Folha",
+          "d": "2026-11-26"
+        },
+        {
+          "i": 372,
+          "e": "Tarifaço. De novo. BP 1186",
+          "p": "Petit Journal",
+          "d": "2026-11-26"
+        },
+        {
+          "i": 394,
+          "e": "Xadrez Verbal #484 Xi recebe Trump e Putin",
+          "p": "Xadrez Verbal",
+          "d": "2026-11-23"
         }
       ]
     },
@@ -15294,87 +15368,13 @@
       ]
     },
     {
-      "id": "trade-tariffs",
-      "name": "Trade & tariffs",
-      "blurb": "Trade policy and tariffs.",
-      "kind": "domain",
-      "facet": "domain",
-      "count": 460,
-      "hours": 10.72,
-      "byYear": {
-        "2019": 25,
-        "2020": 22,
-        "2021": 17,
-        "2022": 17,
-        "2023": 17,
-        "2024": 39,
-        "2025": 239,
-        "2026": 84
-      },
-      "evidence": {
-        "title": 21,
-        "notes": 10,
-        "transcript": 429
-      },
-      "samples": [
-        {
-          "i": 63,
-          "e": "O tamanho do Brasil na geopolítica do agro",
-          "p": "O Assunto",
-          "d": "2026-12-21"
-        },
-        {
-          "i": 82,
-          "e": "Xadrez Verbal #488 G-20 no último do ano",
-          "p": "Xadrez Verbal",
-          "d": "2026-12-19"
-        },
-        {
-          "i": 129,
-          "e": "Lula evita banquete de Trump - BP 1199",
-          "p": "Petit Journal",
-          "d": "2026-12-16"
-        },
-        {
-          "i": 142,
-          "e": "O encontro do G20 sob a agenda de Trump – e os interesses do Brasil",
-          "p": "O Assunto",
-          "d": "2026-12-15"
-        },
-        {
-          "i": 170,
-          "e": "Xadrez Verbal #487 Queda de Netanyahu e Mercosul",
-          "p": "Xadrez Verbal",
-          "d": "2026-12-12"
-        },
-        {
-          "i": 370,
-          "e": "Governo Trump propõe tarifa de 10% sobre aviões brasileiros e sobretaxa no açúcar",
-          "p": "Boletim Folha",
-          "d": "2026-11-26"
-        },
-        {
-          "i": 372,
-          "e": "Tarifaço. De novo. BP 1186",
-          "p": "Petit Journal",
-          "d": "2026-11-26"
-        },
-        {
-          "i": 394,
-          "e": "Xadrez Verbal #484 Xi recebe Trump e Putin",
-          "p": "Xadrez Verbal",
-          "d": "2026-11-23"
-        }
-      ]
-    },
-    {
       "id": "psychology-behaviour",
       "name": "Psychology & behaviour",
       "blurb": "Psychology and behaviour.",
       "kind": "domain",
       "facet": "domain",
       "count": 158,
-      "hours": 10.15,
+      "hours": 10.26,
       "byYear": {
         "2019": 6,
         "2020": 13,
@@ -15448,7 +15448,7 @@
       "kind": "local",
       "facet": "local",
       "count": 339,
-      "hours": 9.67,
+      "hours": 9.71,
       "byYear": {
         "2019": 29,
         "2020": 35,
@@ -15522,7 +15522,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 176,
-      "hours": 8.98,
+      "hours": 9.07,
       "byYear": {
         "2019": 1,
         "2020": 14,
@@ -15744,7 +15744,7 @@
       "kind": "local",
       "facet": "local",
       "count": 208,
-      "hours": 8.18,
+      "hours": 8.22,
       "byYear": {
         "2019": 12,
         "2020": 23,
@@ -15891,21 +15891,21 @@
       "blurb": "Far-right parties and politics in Europe.",
       "kind": "local",
       "facet": "local",
-      "count": 230,
-      "hours": 7.04,
+      "count": 207,
+      "hours": 6.58,
       "byYear": {
         "2019": 1,
         "2021": 1,
         "2022": 17,
-        "2023": 15,
-        "2024": 65,
-        "2025": 50,
-        "2026": 81
+        "2023": 9,
+        "2024": 59,
+        "2025": 42,
+        "2026": 78
       },
       "evidence": {
         "title": 6,
         "notes": 4,
-        "transcript": 220
+        "transcript": 197
       },
       "samples": [
         {
@@ -15965,7 +15965,7 @@
       "kind": "frame",
       "facet": "frame",
       "count": 67,
-      "hours": 6.54,
+      "hours": 6.55,
       "byYear": {
         "2019": 1,
         "2020": 3,
@@ -16187,7 +16187,7 @@
       "kind": "local",
       "facet": "local",
       "count": 91,
-      "hours": 5.31,
+      "hours": 5.34,
       "byYear": {
         "2019": 3,
         "2020": 3,
@@ -16335,7 +16335,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 39,
-      "hours": 4.04,
+      "hours": 4.05,
       "byYear": {
         "2019": 2,
         "2020": 2,
@@ -16629,7 +16629,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 53,
-      "hours": 2.24,
+      "hours": 2.31,
       "byYear": {
         "2019": 4,
         "2020": 2,
