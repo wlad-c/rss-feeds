@@ -73,6 +73,7 @@ SHOW_FEEDS: dict[str, str] = {
 
 SHOW_LANGUAGE: dict[str, str] = {
     "Beyond the Ballot Box": "en",
+    "Bridget's Kerusi Panas": "en",
     "Petit Journal": "pt",
     "Xadrez Verbal": "pt",
 }
@@ -230,6 +231,11 @@ def match_feed_item(feed: dict, ep: dict, audio_url: str) -> dict | None:
     cid = clip_id_from_url(audio_url)
     if cid and cid in feed["by_clip"]:
         return feed["by_clip"][cid]
+    if audio_url:
+        # Publishers sometimes rename an episode but keep the same enclosure.
+        for item in feed.get("items") or []:
+            if item.get("audio") == audio_url:
+                return item
     norm = normalize(ep.get("e") or "")
     if norm in feed["by_norm"]:
         return feed["by_norm"][norm]
