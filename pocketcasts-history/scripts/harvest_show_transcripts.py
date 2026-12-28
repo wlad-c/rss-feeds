@@ -453,7 +453,7 @@ def main() -> int:
             episodes,
             conn,
             shows,
-            max_episodes=args.max_episodes,
+            max_episodes=args.max_episodes if args.dry_run else 0,
             min_minutes=args.min_minutes,
         )
         print(f"targets={len(targets)}", flush=True)
@@ -463,13 +463,8 @@ def main() -> int:
                 print(f"  {ep.get('d')} {ep.get('dur')} {ep.get('e')}", flush=True)
             return 0
 
-        feeds = {}
-        for show in sorted({episodes[i].get("p") or "" for i in targets}):
-            try:
-                feeds[show] = load_feed_index(show)
-            except Exception as exc:  # noqa: BLE001
-                print(f"  RSS lookup failed for {show}: {exc}", flush=True)
-                feeds[show] = {"by_norm": {}, "by_clip": {}, "items": []}
+        feeds: dict[str, dict] = {}
+        dead = 0
         stats = {
             "publisher": 0,
             "stt": 0,
@@ -480,9 +475,18 @@ def main() -> int:
         with tempfile.TemporaryDirectory(prefix="show-stt-") as td:
             tdir = Path(td)
             for n, idx in enumerate(targets, 1):
+                # Dead audio links do not use up the batch.
+                if args.max_episodes and n - 1 - dead >= args.max_episodes:
+                    break
                 ep = episodes[idx]
                 show = ep.get("p") or ""
                 title = ep.get("e") or ""
+                if show not in feeds:
+                    try:
+                        feeds[show] = load_feed_index(show)
+                    except Exception as exc:  # noqa: BLE001
+                        print(f"  RSS lookup failed for {show}: {exc}", flush=True)
+                        feeds[show] = {"by_norm": {}, "by_clip": {}, "items": []}
                 audio_url = csv_audio_for(episodes, idx, csv_rows)
                 item = match_feed_item(feeds.get(show) or {"by_norm": {}, "by_clip": {}}, ep, audio_url)
                 if not audio_url and item:
@@ -518,6 +522,7 @@ def main() -> int:
                 if not audio_url:
                     stats["failed"] += 1
                     remember_skip(ep, "no audio URL")
+                    dead += 1
                     print("  skip: no audio URL", flush=True)
                     continue
                 raw = tdir / f"{idx}.audio"
@@ -546,6 +551,7 @@ def main() -> int:
                     print(f"  FAIL {exc}", flush=True)
                     if isinstance(exc, urllib.error.HTTPError) and exc.code in (404, 410):
                         remember_skip(ep, f"HTTP {exc.code}")
+                        dead += 1
                     continue
                 finally:
                     for p in (raw, wav):
@@ -579,7 +585,8 @@ def main() -> int:
                         print(f"  notes refresh skipped: {exc}", flush=True)
 
         try:
-            refresh_notes(conn, episodes)
+            if stats["publisher"] or stats["stt"] or stats["reused"]:
+                refresh_notes(conn, episodes)
         except sqlite3.Error as exc:
             print(f"  notes refresh skipped: {exc}", flush=True)
         need2, total2 = remaining_count(episodes, conn, shows)

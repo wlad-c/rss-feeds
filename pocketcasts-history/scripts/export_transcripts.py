@@ -239,8 +239,6 @@ def clear_overall_parts(folder: Path) -> None:
     stale = {
         "notebooklm.zip",
         "notebooklm-urls.txt",
-        pack_zip_name(folder.name),
-        pack_urls_name(folder.name),
     }
     for name in stale:
         path = folder / name
@@ -267,9 +265,11 @@ def part_plain_text(show: str, index: int, total: int, chunk: list[dict]) -> str
 def write_notebooklm_pack(
     folder: Path, show: str, part_meta: list[dict], txt_bodies: list[str]
 ) -> None:
-    if not part_meta:
-        return
     slug_name = folder.name
+    if not part_meta:
+        (folder / pack_zip_name(slug_name)).unlink(missing_ok=True)
+        (folder / pack_urls_name(slug_name)).unlink(missing_ok=True)
+        return
     urls = [
         f"{PUBLIC_BASE}/{slug_name}/overall-{i:02d}.html"
         for i in range(1, len(part_meta) + 1)

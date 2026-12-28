@@ -640,6 +640,7 @@ def write_slim_notes(
             "e": episode,
         }
     if preserve_notes and episodes:
+        stored_by_key = {(_norm(row["p"]), _norm(row["e"])): row for row in notes.values()}
         by_key = {
             (_norm(ep.get("p")), _norm(ep.get("e"))): i
             for i, ep in enumerate(episodes)
@@ -658,7 +659,7 @@ def write_slim_notes(
             si = str(match)
             if si in notes:
                 continue  # sqlite wins
-            entry = dict(row)
+            entry = dict(stored_by_key.get(key) or row)
             entry["p"] = episodes[match].get("p")
             entry["e"] = episodes[match].get("e")
             entry.setdefault("src", "show-notes")
