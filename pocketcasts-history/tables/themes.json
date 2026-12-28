@@ -8,15 +8,15 @@
     "childCount": 0,
     "themeCount": 113,
     "evidenceSourceCounts": {
-      "title": 8140,
-      "show-notes": 4911,
-      "stt": 4790,
-      "youtube": 3192,
-      "transcript": 1708
+      "title": 8137,
+      "show-notes": 4910,
+      "stt": 4791,
+      "youtube": 3199,
+      "transcript": 1704
     },
-    "episodesWithTranscriptEvidence": 9690,
-    "episodesWithNotesEvidence": 4911,
-    "episodesWithTitleOnlyEvidence": 8140,
+    "episodesWithTranscriptEvidence": 9694,
+    "episodesWithNotesEvidence": 4910,
+    "episodesWithTitleOnlyEvidence": 8137,
     "method": "flat-transcript-first-time-shares",
     "note": "Flat themes. Hours are within-episode time shares. Evidence: transcript → notes → title/show. Geo + actors from title/show; show priors baseline known coverage. Scrubs production/platform boilerplate; theme min_hits apply to short and long text; hard-news entertainment needs title cue or substance body terms (not bare leftover music/soundbites)."
   },
@@ -27,10 +27,10 @@
       "blurb": "US White House, Congress, federal government.",
       "kind": "local",
       "facet": "local",
-      "count": 8323,
-      "hours": 1194.25,
+      "count": 8324,
+      "hours": 1194.27,
       "byYear": {
-        "2019": 557,
+        "2019": 558,
         "2020": 778,
         "2021": 768,
         "2022": 877,
@@ -41,8 +41,8 @@
       },
       "evidence": {
         "title": 2827,
-        "notes": 253,
-        "transcript": 5243
+        "notes": 252,
+        "transcript": 5245
       },
       "samples": [
         {
@@ -191,8 +191,8 @@
       },
       "evidence": {
         "title": 3077,
-        "notes": 2488,
-        "transcript": 1264
+        "notes": 2487,
+        "transcript": 1265
       },
       "samples": [
         {
@@ -252,11 +252,11 @@
       "blurb": "Economy, markets, inflation, trade.",
       "kind": "domain",
       "facet": "domain",
-      "count": 5053,
-      "hours": 335.23,
+      "count": 5055,
+      "hours": 335.33,
       "byYear": {
-        "2019": 127,
-        "2020": 318,
+        "2019": 128,
+        "2020": 319,
         "2021": 333,
         "2022": 476,
         "2023": 809,
@@ -266,8 +266,8 @@
       },
       "evidence": {
         "title": 339,
-        "notes": 926,
-        "transcript": 3788
+        "notes": 925,
+        "transcript": 3791
       },
       "samples": [
         {
@@ -327,10 +327,10 @@
       "blurb": "Military conflict and defence.",
       "kind": "domain",
       "facet": "domain",
-      "count": 4816,
-      "hours": 314.92,
+      "count": 4817,
+      "hours": 314.94,
       "byYear": {
-        "2019": 89,
+        "2019": 90,
         "2020": 126,
         "2021": 210,
         "2022": 535,
@@ -342,7 +342,7 @@
       "evidence": {
         "title": 208,
         "notes": 650,
-        "transcript": 3958
+        "transcript": 3959
       },
       "samples": [
         {
@@ -403,7 +403,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 4326,
-      "hours": 301.15,
+      "hours": 301.02,
       "byYear": {
         "2019": 264,
         "2020": 447,
@@ -415,9 +415,9 @@
         "2026": 778
       },
       "evidence": {
-        "title": 358,
-        "notes": 1146,
-        "transcript": 2822
+        "title": 355,
+        "notes": 1145,
+        "transcript": 2826
       },
       "samples": [
         {
@@ -553,7 +553,7 @@
       "kind": "story",
       "facet": "story",
       "count": 2407,
-      "hours": 240.82,
+      "hours": 240.81,
       "byYear": {
         "2019": 52,
         "2020": 62,
@@ -565,9 +565,9 @@
         "2026": 514
       },
       "evidence": {
-        "title": 164,
+        "title": 163,
         "notes": 94,
-        "transcript": 2149
+        "transcript": 2150
       },
       "samples": [
         {
@@ -627,10 +627,10 @@
       "blurb": "European governments and EU institutions.",
       "kind": "local",
       "facet": "local",
-      "count": 2367,
-      "hours": 216.91,
+      "count": 2368,
+      "hours": 216.92,
       "byYear": {
-        "2019": 74,
+        "2019": 75,
         "2020": 118,
         "2021": 149,
         "2022": 271,
@@ -641,8 +641,8 @@
       },
       "evidence": {
         "title": 14,
-        "notes": 54,
-        "transcript": 2299
+        "notes": 53,
+        "transcript": 2301
       },
       "samples": [
         {
@@ -927,10 +927,10 @@
       "blurb": "US military and Pentagon.",
       "kind": "local",
       "facet": "local",
-      "count": 3444,
-      "hours": 169.27,
+      "count": 3445,
+      "hours": 169.28,
       "byYear": {
-        "2019": 71,
+        "2019": 72,
         "2020": 53,
         "2021": 94,
         "2022": 296,
@@ -942,7 +942,7 @@
       "evidence": {
         "title": 72,
         "notes": 62,
-        "transcript": 3310
+        "transcript": 3311
       },
       "samples": [
         {
@@ -1077,11 +1077,11 @@
       "blurb": "Pandemics and vaccines.",
       "kind": "domain",
       "facet": "domain",
-      "count": 1587,
-      "hours": 155.59,
+      "count": 1588,
+      "hours": 155.6,
       "byYear": {
         "2019": 3,
-        "2020": 502,
+        "2020": 503,
         "2021": 532,
         "2022": 185,
         "2023": 142,
@@ -1092,7 +1092,7 @@
       "evidence": {
         "title": 417,
         "notes": 674,
-        "transcript": 496
+        "transcript": 497
       },
       "samples": [
         {
@@ -1766,8 +1766,8 @@
       },
       "evidence": {
         "title": 49,
-        "notes": 54,
-        "transcript": 2638
+        "notes": 53,
+        "transcript": 2639
       },
       "samples": [
         {
@@ -1841,8 +1841,8 @@
       },
       "evidence": {
         "title": 78,
-        "notes": 275,
-        "transcript": 1366
+        "notes": 274,
+        "transcript": 1367
       },
       "samples": [
         {
@@ -1916,8 +1916,8 @@
       },
       "evidence": {
         "title": 180,
-        "notes": 549,
-        "transcript": 1281
+        "notes": 548,
+        "transcript": 1282
       },
       "samples": [
         {
@@ -1977,10 +1977,10 @@
       "blurb": "Russian government and Kremlin.",
       "kind": "local",
       "facet": "local",
-      "count": 1693,
-      "hours": 101.72,
+      "count": 1694,
+      "hours": 101.73,
       "byYear": {
-        "2019": 42,
+        "2019": 43,
         "2020": 62,
         "2021": 75,
         "2022": 271,
@@ -1992,7 +1992,7 @@
       "evidence": {
         "title": 2,
         "notes": 21,
-        "transcript": 1670
+        "transcript": 1671
       },
       "samples": [
         {
@@ -2066,8 +2066,8 @@
       },
       "evidence": {
         "title": 110,
-        "notes": 162,
-        "transcript": 1080
+        "notes": 161,
+        "transcript": 1081
       },
       "samples": [
         {
@@ -2727,10 +2727,10 @@
       "blurb": "Governments in Latin America (ex-Brazil).",
       "kind": "local",
       "facet": "local",
-      "count": 1369,
-      "hours": 75.18,
+      "count": 1370,
+      "hours": 75.19,
       "byYear": {
-        "2019": 88,
+        "2019": 89,
         "2020": 80,
         "2021": 75,
         "2022": 137,
@@ -2741,8 +2741,8 @@
       },
       "evidence": {
         "title": 88,
-        "notes": 74,
-        "transcript": 1207
+        "notes": 73,
+        "transcript": 1209
       },
       "samples": [
         {
@@ -2878,7 +2878,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 2193,
-      "hours": 68.8,
+      "hours": 68.68,
       "byYear": {
         "2019": 155,
         "2020": 249,
@@ -2890,9 +2890,9 @@
         "2026": 489
       },
       "evidence": {
-        "title": 188,
-        "notes": 306,
-        "transcript": 1699
+        "title": 185,
+        "notes": 305,
+        "transcript": 1703
       },
       "samples": [
         {
@@ -2952,10 +2952,10 @@
       "blurb": "History and memory.",
       "kind": "domain",
       "facet": "domain",
-      "count": 1055,
-      "hours": 68.62,
+      "count": 1056,
+      "hours": 68.65,
       "byYear": {
-        "2019": 47,
+        "2019": 48,
         "2020": 62,
         "2021": 75,
         "2022": 123,
@@ -2967,7 +2967,7 @@
       "evidence": {
         "title": 44,
         "notes": 106,
-        "transcript": 905
+        "transcript": 906
       },
       "samples": [
         {
@@ -3177,11 +3177,11 @@
       "blurb": "Books and literature.",
       "kind": "domain",
       "facet": "domain",
-      "count": 536,
-      "hours": 62.0,
+      "count": 537,
+      "hours": 62.02,
       "byYear": {
         "2019": 19,
-        "2020": 34,
+        "2020": 35,
         "2021": 33,
         "2022": 46,
         "2023": 61,
@@ -3192,7 +3192,7 @@
       "evidence": {
         "title": 8,
         "notes": 134,
-        "transcript": 394
+        "transcript": 395
       },
       "samples": [
         {
@@ -3266,8 +3266,8 @@
       },
       "evidence": {
         "title": 229,
-        "notes": 426,
-        "transcript": 248
+        "notes": 425,
+        "transcript": 249
       },
       "samples": [
         {
@@ -4241,8 +4241,8 @@
       },
       "evidence": {
         "title": 20,
-        "notes": 55,
-        "transcript": 939
+        "notes": 54,
+        "transcript": 940
       },
       "samples": [
         {
@@ -4602,10 +4602,10 @@
       "blurb": "Middle East governments (ex Israel–Gaza).",
       "kind": "local",
       "facet": "local",
-      "count": 887,
-      "hours": 32.28,
+      "count": 888,
+      "hours": 32.29,
       "byYear": {
-        "2019": 41,
+        "2019": 42,
         "2020": 38,
         "2021": 45,
         "2022": 66,
@@ -4617,7 +4617,7 @@
       "evidence": {
         "title": 2,
         "notes": 12,
-        "transcript": 873
+        "transcript": 874
       },
       "samples": [
         {
@@ -4977,11 +4977,11 @@
       "blurb": "Religion and belief.",
       "kind": "domain",
       "facet": "domain",
-      "count": 296,
-      "hours": 26.35,
+      "count": 297,
+      "hours": 26.36,
       "byYear": {
         "2019": 8,
-        "2020": 15,
+        "2020": 16,
         "2021": 13,
         "2022": 22,
         "2023": 46,
@@ -4992,7 +4992,7 @@
       "evidence": {
         "title": 13,
         "notes": 25,
-        "transcript": 258
+        "transcript": 259
       },
       "samples": [
         {
@@ -8477,10 +8477,10 @@
       "blurb": "US White House, Congress, federal government.",
       "kind": "local",
       "facet": "local",
-      "count": 8323,
-      "hours": 1194.25,
+      "count": 8324,
+      "hours": 1194.27,
       "byYear": {
-        "2019": 557,
+        "2019": 558,
         "2020": 778,
         "2021": 768,
         "2022": 877,
@@ -8491,8 +8491,8 @@
       },
       "evidence": {
         "title": 2827,
-        "notes": 253,
-        "transcript": 5243
+        "notes": 252,
+        "transcript": 5245
       },
       "samples": [
         {
@@ -8639,8 +8639,8 @@
       },
       "evidence": {
         "title": 3077,
-        "notes": 2488,
-        "transcript": 1264
+        "notes": 2487,
+        "transcript": 1265
       },
       "samples": [
         {
@@ -8699,11 +8699,11 @@
       "blurb": "Economy, markets, inflation, trade.",
       "kind": "domain",
       "facet": "domain",
-      "count": 5053,
-      "hours": 335.23,
+      "count": 5055,
+      "hours": 335.33,
       "byYear": {
-        "2019": 127,
-        "2020": 318,
+        "2019": 128,
+        "2020": 319,
         "2021": 333,
         "2022": 476,
         "2023": 809,
@@ -8713,8 +8713,8 @@
       },
       "evidence": {
         "title": 339,
-        "notes": 926,
-        "transcript": 3788
+        "notes": 925,
+        "transcript": 3791
       },
       "samples": [
         {
@@ -8773,10 +8773,10 @@
       "blurb": "Military conflict and defence.",
       "kind": "domain",
       "facet": "domain",
-      "count": 4816,
-      "hours": 314.92,
+      "count": 4817,
+      "hours": 314.94,
       "byYear": {
-        "2019": 89,
+        "2019": 90,
         "2020": 126,
         "2021": 210,
         "2022": 535,
@@ -8788,7 +8788,7 @@
       "evidence": {
         "title": 208,
         "notes": 650,
-        "transcript": 3958
+        "transcript": 3959
       },
       "samples": [
         {
@@ -8848,7 +8848,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 4326,
-      "hours": 301.15,
+      "hours": 301.02,
       "byYear": {
         "2019": 264,
         "2020": 447,
@@ -8860,9 +8860,9 @@
         "2026": 778
       },
       "evidence": {
-        "title": 358,
-        "notes": 1146,
-        "transcript": 2822
+        "title": 355,
+        "notes": 1145,
+        "transcript": 2826
       },
       "samples": [
         {
@@ -8996,7 +8996,7 @@
       "kind": "story",
       "facet": "story",
       "count": 2407,
-      "hours": 240.82,
+      "hours": 240.81,
       "byYear": {
         "2019": 52,
         "2020": 62,
@@ -9008,9 +9008,9 @@
         "2026": 514
       },
       "evidence": {
-        "title": 164,
+        "title": 163,
         "notes": 94,
-        "transcript": 2149
+        "transcript": 2150
       },
       "samples": [
         {
@@ -9069,10 +9069,10 @@
       "blurb": "European governments and EU institutions.",
       "kind": "local",
       "facet": "local",
-      "count": 2367,
-      "hours": 216.91,
+      "count": 2368,
+      "hours": 216.92,
       "byYear": {
-        "2019": 74,
+        "2019": 75,
         "2020": 118,
         "2021": 149,
         "2022": 271,
@@ -9083,8 +9083,8 @@
       },
       "evidence": {
         "title": 14,
-        "notes": 54,
-        "transcript": 2299
+        "notes": 53,
+        "transcript": 2301
       },
       "samples": [
         {
@@ -9365,10 +9365,10 @@
       "blurb": "US military and Pentagon.",
       "kind": "local",
       "facet": "local",
-      "count": 3444,
-      "hours": 169.27,
+      "count": 3445,
+      "hours": 169.28,
       "byYear": {
-        "2019": 71,
+        "2019": 72,
         "2020": 53,
         "2021": 94,
         "2022": 296,
@@ -9380,7 +9380,7 @@
       "evidence": {
         "title": 72,
         "notes": 62,
-        "transcript": 3310
+        "transcript": 3311
       },
       "samples": [
         {
@@ -9513,11 +9513,11 @@
       "blurb": "Pandemics and vaccines.",
       "kind": "domain",
       "facet": "domain",
-      "count": 1587,
-      "hours": 155.59,
+      "count": 1588,
+      "hours": 155.6,
       "byYear": {
         "2019": 3,
-        "2020": 502,
+        "2020": 503,
         "2021": 532,
         "2022": 185,
         "2023": 142,
@@ -9528,7 +9528,7 @@
       "evidence": {
         "title": 417,
         "notes": 674,
-        "transcript": 496
+        "transcript": 497
       },
       "samples": [
         {
@@ -10193,8 +10193,8 @@
       },
       "evidence": {
         "title": 49,
-        "notes": 54,
-        "transcript": 2638
+        "notes": 53,
+        "transcript": 2639
       },
       "samples": [
         {
@@ -10267,8 +10267,8 @@
       },
       "evidence": {
         "title": 78,
-        "notes": 275,
-        "transcript": 1366
+        "notes": 274,
+        "transcript": 1367
       },
       "samples": [
         {
@@ -10341,8 +10341,8 @@
       },
       "evidence": {
         "title": 180,
-        "notes": 549,
-        "transcript": 1281
+        "notes": 548,
+        "transcript": 1282
       },
       "samples": [
         {
@@ -10401,10 +10401,10 @@
       "blurb": "Russian government and Kremlin.",
       "kind": "local",
       "facet": "local",
-      "count": 1693,
-      "hours": 101.72,
+      "count": 1694,
+      "hours": 101.73,
       "byYear": {
-        "2019": 42,
+        "2019": 43,
         "2020": 62,
         "2021": 75,
         "2022": 271,
@@ -10416,7 +10416,7 @@
       "evidence": {
         "title": 2,
         "notes": 21,
-        "transcript": 1670
+        "transcript": 1671
       },
       "samples": [
         {
@@ -10489,8 +10489,8 @@
       },
       "evidence": {
         "title": 110,
-        "notes": 162,
-        "transcript": 1080
+        "notes": 161,
+        "transcript": 1081
       },
       "samples": [
         {
@@ -11141,10 +11141,10 @@
       "blurb": "Governments in Latin America (ex-Brazil).",
       "kind": "local",
       "facet": "local",
-      "count": 1369,
-      "hours": 75.18,
+      "count": 1370,
+      "hours": 75.19,
       "byYear": {
-        "2019": 88,
+        "2019": 89,
         "2020": 80,
         "2021": 75,
         "2022": 137,
@@ -11155,8 +11155,8 @@
       },
       "evidence": {
         "title": 88,
-        "notes": 74,
-        "transcript": 1207
+        "notes": 73,
+        "transcript": 1209
       },
       "samples": [
         {
@@ -11290,7 +11290,7 @@
       "kind": "domain",
       "facet": "domain",
       "count": 2193,
-      "hours": 68.8,
+      "hours": 68.68,
       "byYear": {
         "2019": 155,
         "2020": 249,
@@ -11302,9 +11302,9 @@
         "2026": 489
       },
       "evidence": {
-        "title": 188,
-        "notes": 306,
-        "transcript": 1699
+        "title": 185,
+        "notes": 305,
+        "transcript": 1703
       },
       "samples": [
         {
@@ -11363,10 +11363,10 @@
       "blurb": "History and memory.",
       "kind": "domain",
       "facet": "domain",
-      "count": 1055,
-      "hours": 68.62,
+      "count": 1056,
+      "hours": 68.65,
       "byYear": {
-        "2019": 47,
+        "2019": 48,
         "2020": 62,
         "2021": 75,
         "2022": 123,
@@ -11378,7 +11378,7 @@
       "evidence": {
         "title": 44,
         "notes": 106,
-        "transcript": 905
+        "transcript": 906
       },
       "samples": [
         {
@@ -11585,11 +11585,11 @@
       "blurb": "Books and literature.",
       "kind": "domain",
       "facet": "domain",
-      "count": 536,
-      "hours": 62.0,
+      "count": 537,
+      "hours": 62.02,
       "byYear": {
         "2019": 19,
-        "2020": 34,
+        "2020": 35,
         "2021": 33,
         "2022": 46,
         "2023": 61,
@@ -11600,7 +11600,7 @@
       "evidence": {
         "title": 8,
         "notes": 134,
-        "transcript": 394
+        "transcript": 395
       },
       "samples": [
         {
@@ -11673,8 +11673,8 @@
       },
       "evidence": {
         "title": 229,
-        "notes": 426,
-        "transcript": 248
+        "notes": 425,
+        "transcript": 249
       },
       "samples": [
         {
@@ -12635,8 +12635,8 @@
       },
       "evidence": {
         "title": 20,
-        "notes": 55,
-        "transcript": 939
+        "notes": 54,
+        "transcript": 940
       },
       "samples": [
         {
@@ -12991,10 +12991,10 @@
       "blurb": "Middle East governments (ex Israel–Gaza).",
       "kind": "local",
       "facet": "local",
-      "count": 887,
-      "hours": 32.28,
+      "count": 888,
+      "hours": 32.29,
       "byYear": {
-        "2019": 41,
+        "2019": 42,
         "2020": 38,
         "2021": 45,
         "2022": 66,
@@ -13006,7 +13006,7 @@
       "evidence": {
         "title": 2,
         "notes": 12,
-        "transcript": 873
+        "transcript": 874
       },
       "samples": [
         {
@@ -13361,11 +13361,11 @@
       "blurb": "Religion and belief.",
       "kind": "domain",
       "facet": "domain",
-      "count": 296,
-      "hours": 26.35,
+      "count": 297,
+      "hours": 26.36,
       "byYear": {
         "2019": 8,
-        "2020": 15,
+        "2020": 16,
         "2021": 13,
         "2022": 22,
         "2023": 46,
@@ -13376,7 +13376,7 @@
       "evidence": {
         "title": 13,
         "notes": 25,
-        "transcript": 258
+        "transcript": 259
       },
       "samples": [
         {
