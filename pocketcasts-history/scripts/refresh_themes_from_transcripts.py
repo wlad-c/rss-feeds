@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import sqlite3
 import subprocess
 import sys
@@ -37,6 +38,10 @@ STAMP_PATH = TABLES / "theme-refresh-stamp.json"
 SCRIPTS = ROOT / "scripts"
 
 def fingerprint(db_path: Path = DB_PATH) -> dict:
+    from transcript_store import active_db_path
+
+    if db_path == DB_PATH:
+        db_path = active_db_path()
     if not db_path.exists():
         return {"missing": True}
     conn = sqlite3.connect(db_path)
@@ -253,6 +258,11 @@ def main() -> int:
         action="store_true",
         help="Print fingerprint / decide only; do not rebuild or write stamp.",
     )
+    ap.add_argument(
+        "--private-store",
+        default="",
+        help="Path to the private transcript repository. Full text stays there.",
+    )
     args = ap.parse_args()
 
     sys.path.insert(0, str(SCRIPTS))
@@ -260,6 +270,15 @@ def main() -> int:
     from followed_shows import discover_followed_shows, write_followed_registry
     from publish_followed_transcripts import export_followed, import_folder_transcripts
     from transcript_store import connect, ensure_sqlite_materialized, repair_episode_indices, persist_sqlite_archive
+
+    private_store = (args.private_store or "").strip()
+    if private_store:
+        from import_private_transcripts import build_working_db
+        from transcript_store import PRIVATE_WORKING_DB
+
+        build_working_db(Path(private_store))
+        os.environ["LISTENING_LOG_TRANSCRIPT_DB"] = str(PRIVATE_WORKING_DB)
+        args.skip_export = True
 
     if not ensure_sqlite_materialized():
         print("transcript store missing", flush=True)
@@ -326,7 +345,8 @@ def main() -> int:
             return 0
         run([sys.executable, str(SCRIPTS / "build_word_cloud.py")])
         publish_tables()
-        persist_sqlite_archive()
+        if not private_store:
+            persist_sqlite_archive()
         print("refreshed word cloud", flush=True)
         return 0
 
@@ -347,7 +367,8 @@ def main() -> int:
     if followed and not args.skip_export:
         export_followed(followed)
         write_followed_registry(followed)
-    persist_sqlite_archive()
+    if not private_store:
+        persist_sqlite_archive()
     episodes = json.loads((TABLES / "episodes.json").read_text(encoding="utf-8"))
     write_stamp(
         {

@@ -8,15 +8,15 @@
     "childCount": 0,
     "themeCount": 113,
     "evidenceSourceCounts": {
-      "stt": 6575,
-      "title": 7934,
+      "stt": 6576,
+      "title": 7933,
       "transcript": 1718,
       "youtube": 3143,
       "show-notes": 3378
     },
-    "episodesWithTranscriptEvidence": 11436,
+    "episodesWithTranscriptEvidence": 11437,
     "episodesWithNotesEvidence": 3378,
-    "episodesWithTitleOnlyEvidence": 7934,
+    "episodesWithTitleOnlyEvidence": 7933,
     "method": "flat-transcript-first-time-shares",
     "note": "Flat themes. Hours are within-episode time shares. Evidence: transcript → notes → title/show. Geo + actors from title/show; show priors baseline known coverage. Scrubs production/platform boilerplate; theme min_hits apply to short and long text; hard-news entertainment needs title cue or substance body terms (not bare leftover music/soundbites)."
   },
@@ -28,7 +28,7 @@
       "kind": "local",
       "facet": "local",
       "count": 8834,
-      "hours": 1214.43,
+      "hours": 1213.97,
       "byYear": {
         "2019": 590,
         "2020": 837,
@@ -40,9 +40,9 @@
         "2026": 1683
       },
       "evidence": {
-        "title": 2810,
+        "title": 2809,
         "notes": 127,
-        "transcript": 5897
+        "transcript": 5898
       },
       "samples": [
         {
@@ -777,8 +777,8 @@
       "blurb": "Ideas, society, and everyday life.",
       "kind": "domain",
       "facet": "domain",
-      "count": 2996,
-      "hours": 189.43,
+      "count": 2997,
+      "hours": 189.53,
       "byYear": {
         "2019": 68,
         "2020": 136,
@@ -787,12 +787,12 @@
         "2023": 378,
         "2024": 455,
         "2025": 792,
-        "2026": 771
+        "2026": 772
       },
       "evidence": {
         "title": 95,
         "notes": 102,
-        "transcript": 2799
+        "transcript": 2800
       },
       "samples": [
         {
@@ -1602,8 +1602,8 @@
       "blurb": "Climate policy and energy.",
       "kind": "domain",
       "facet": "domain",
-      "count": 1981,
-      "hours": 126.75,
+      "count": 1982,
+      "hours": 126.85,
       "byYear": {
         "2019": 61,
         "2020": 109,
@@ -1612,12 +1612,12 @@
         "2023": 290,
         "2024": 260,
         "2025": 335,
-        "2026": 490
+        "2026": 491
       },
       "evidence": {
         "title": 124,
         "notes": 325,
-        "transcript": 1532
+        "transcript": 1533
       },
       "samples": [
         {
@@ -1636,6 +1636,12 @@
           "i": 35,
           "e": "Najib's Full Pardon Next? | Muhyiddin & Saddiq's CSA | EP 110",
           "p": "Are We OK?",
+          "d": "2026-12-25"
+        },
+        {
+          "i": 36,
+          "e": "A Start-Up Brought Prehistoric Wolves Back to Life. Or Did It?",
+          "p": "The Daily",
           "d": "2026-12-25"
         },
         {
@@ -1659,12 +1665,6 @@
         {
           "i": 79,
           "e": "Does Malaysia Need Socialism?",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-20"
-        },
-        {
-          "i": 80,
-          "e": "Can Technology Save Us, or Do We Need Degrowth?",
           "p": "Beyond the Ballot Box",
           "d": "2026-12-20"
         }
@@ -4227,8 +4227,8 @@
       "blurb": "Science and research.",
       "kind": "domain",
       "facet": "domain",
-      "count": 453,
-      "hours": 39.31,
+      "count": 454,
+      "hours": 39.38,
       "byYear": {
         "2019": 7,
         "2020": 56,
@@ -4237,12 +4237,12 @@
         "2023": 65,
         "2024": 68,
         "2025": 86,
-        "2026": 89
+        "2026": 90
       },
       "evidence": {
         "title": 7,
         "notes": 142,
-        "transcript": 304
+        "transcript": 305
       },
       "samples": [
         {
@@ -4250,6 +4250,12 @@
           "e": "Senator Tim Ayres on the Australian Government’s National AI Plan",
           "p": "Lowy Institute",
           "d": "2026-12-27"
+        },
+        {
+          "i": 36,
+          "e": "A Start-Up Brought Prehistoric Wolves Back to Life. Or Did It?",
+          "p": "The Daily",
+          "d": "2026-12-25"
         },
         {
           "i": 60,
@@ -4286,12 +4292,6 @@
           "e": "What Does the Future Hold For Sri Lanka?",
           "p": "Beyond the Ballot Box",
           "d": "2026-12-19"
-        },
-        {
-          "i": 95,
-          "e": "Gender Gap Report 2026 - Women are Highly Educated but Severely Underrepresented",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-19"
         }
       ],
       "children": []
@@ -4302,8 +4302,8 @@
       "blurb": "Film, TV, and streaming.",
       "kind": "domain",
       "facet": "domain",
-      "count": 453,
-      "hours": 38.08,
+      "count": 454,
+      "hours": 38.15,
       "byYear": {
         "2019": 31,
         "2020": 29,
@@ -4312,14 +4312,20 @@
         "2023": 69,
         "2024": 57,
         "2025": 90,
-        "2026": 106
+        "2026": 107
       },
       "evidence": {
         "title": 24,
         "notes": 19,
-        "transcript": 410
+        "transcript": 411
       },
       "samples": [
+        {
+          "i": 36,
+          "e": "A Start-Up Brought Prehistoric Wolves Back to Life. Or Did It?",
+          "p": "The Daily",
+          "d": "2026-12-25"
+        },
         {
           "i": 90,
           "e": "Xadrez Verbal #488 G-20 no último do ano",
@@ -4361,12 +4367,6 @@
           "e": "Xadrez Verbal #483 Espionagem na Nvidia e prisão no Paraguai",
           "p": "Xadrez Verbal",
           "d": "2026-11-17"
-        },
-        {
-          "i": 534,
-          "e": "Xadrez Verbal #482 Trump derrotado e crise no Paraguai",
-          "p": "Xadrez Verbal",
-          "d": "2026-11-07"
         }
       ],
       "children": []
@@ -4377,8 +4377,8 @@
       "blurb": "US climate and energy policy.",
       "kind": "local",
       "facet": "local",
-      "count": 1052,
-      "hours": 37.57,
+      "count": 1053,
+      "hours": 37.67,
       "byYear": {
         "2019": 33,
         "2020": 44,
@@ -4387,12 +4387,12 @@
         "2023": 121,
         "2024": 109,
         "2025": 165,
-        "2026": 356
+        "2026": 357
       },
       "evidence": {
         "title": 22,
         "notes": 12,
-        "transcript": 1018
+        "transcript": 1019
       },
       "samples": [
         {
@@ -4405,6 +4405,12 @@
           "i": 35,
           "e": "Najib's Full Pardon Next? | Muhyiddin & Saddiq's CSA | EP 110",
           "p": "Are We OK?",
+          "d": "2026-12-25"
+        },
+        {
+          "i": 36,
+          "e": "A Start-Up Brought Prehistoric Wolves Back to Life. Or Did It?",
+          "p": "The Daily",
           "d": "2026-12-25"
         },
         {
@@ -4436,12 +4442,6 @@
           "e": "Fofocas do G20 - BP 1198",
           "p": "Petit Journal",
           "d": "2026-12-15"
-        },
-        {
-          "i": 198,
-          "e": "O avião misterioso - BP 1196",
-          "p": "Petit Journal",
-          "d": "2026-12-10"
         }
       ],
       "children": []
@@ -8493,7 +8493,7 @@
       "kind": "local",
       "facet": "local",
       "count": 8834,
-      "hours": 1214.43,
+      "hours": 1213.97,
       "byYear": {
         "2019": 590,
         "2020": 837,
@@ -8505,9 +8505,9 @@
         "2026": 1683
       },
       "evidence": {
-        "title": 2810,
+        "title": 2809,
         "notes": 127,
-        "transcript": 5897
+        "transcript": 5898
       },
       "samples": [
         {
@@ -9232,8 +9232,8 @@
       "blurb": "Ideas, society, and everyday life.",
       "kind": "domain",
       "facet": "domain",
-      "count": 2996,
-      "hours": 189.43,
+      "count": 2997,
+      "hours": 189.53,
       "byYear": {
         "2019": 68,
         "2020": 136,
@@ -9242,12 +9242,12 @@
         "2023": 378,
         "2024": 455,
         "2025": 792,
-        "2026": 771
+        "2026": 772
       },
       "evidence": {
         "title": 95,
         "notes": 102,
-        "transcript": 2799
+        "transcript": 2800
       },
       "samples": [
         {
@@ -10046,8 +10046,8 @@
       "blurb": "Climate policy and energy.",
       "kind": "domain",
       "facet": "domain",
-      "count": 1981,
-      "hours": 126.75,
+      "count": 1982,
+      "hours": 126.85,
       "byYear": {
         "2019": 61,
         "2020": 109,
@@ -10056,12 +10056,12 @@
         "2023": 290,
         "2024": 260,
         "2025": 335,
-        "2026": 490
+        "2026": 491
       },
       "evidence": {
         "title": 124,
         "notes": 325,
-        "transcript": 1532
+        "transcript": 1533
       },
       "samples": [
         {
@@ -10080,6 +10080,12 @@
           "i": 35,
           "e": "Najib's Full Pardon Next? | Muhyiddin & Saddiq's CSA | EP 110",
           "p": "Are We OK?",
+          "d": "2026-12-25"
+        },
+        {
+          "i": 36,
+          "e": "A Start-Up Brought Prehistoric Wolves Back to Life. Or Did It?",
+          "p": "The Daily",
           "d": "2026-12-25"
         },
         {
@@ -10103,12 +10109,6 @@
         {
           "i": 79,
           "e": "Does Malaysia Need Socialism?",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-20"
-        },
-        {
-          "i": 80,
-          "e": "Can Technology Save Us, or Do We Need Degrowth?",
           "p": "Beyond the Ballot Box",
           "d": "2026-12-20"
         }
@@ -12636,8 +12636,8 @@
       "blurb": "Science and research.",
       "kind": "domain",
       "facet": "domain",
-      "count": 453,
-      "hours": 39.31,
+      "count": 454,
+      "hours": 39.38,
       "byYear": {
         "2019": 7,
         "2020": 56,
@@ -12646,12 +12646,12 @@
         "2023": 65,
         "2024": 68,
         "2025": 86,
-        "2026": 89
+        "2026": 90
       },
       "evidence": {
         "title": 7,
         "notes": 142,
-        "transcript": 304
+        "transcript": 305
       },
       "samples": [
         {
@@ -12659,6 +12659,12 @@
           "e": "Senator Tim Ayres on the Australian Government’s National AI Plan",
           "p": "Lowy Institute",
           "d": "2026-12-27"
+        },
+        {
+          "i": 36,
+          "e": "A Start-Up Brought Prehistoric Wolves Back to Life. Or Did It?",
+          "p": "The Daily",
+          "d": "2026-12-25"
         },
         {
           "i": 60,
@@ -12695,12 +12701,6 @@
           "e": "What Does the Future Hold For Sri Lanka?",
           "p": "Beyond the Ballot Box",
           "d": "2026-12-19"
-        },
-        {
-          "i": 95,
-          "e": "Gender Gap Report 2026 - Women are Highly Educated but Severely Underrepresented",
-          "p": "Beyond the Ballot Box",
-          "d": "2026-12-19"
         }
       ]
     },
@@ -12710,8 +12710,8 @@
       "blurb": "Film, TV, and streaming.",
       "kind": "domain",
       "facet": "domain",
-      "count": 453,
-      "hours": 38.08,
+      "count": 454,
+      "hours": 38.15,
       "byYear": {
         "2019": 31,
         "2020": 29,
@@ -12720,14 +12720,20 @@
         "2023": 69,
         "2024": 57,
         "2025": 90,
-        "2026": 106
+        "2026": 107
       },
       "evidence": {
         "title": 24,
         "notes": 19,
-        "transcript": 410
+        "transcript": 411
       },
       "samples": [
+        {
+          "i": 36,
+          "e": "A Start-Up Brought Prehistoric Wolves Back to Life. Or Did It?",
+          "p": "The Daily",
+          "d": "2026-12-25"
+        },
         {
           "i": 90,
           "e": "Xadrez Verbal #488 G-20 no último do ano",
@@ -12769,12 +12775,6 @@
           "e": "Xadrez Verbal #483 Espionagem na Nvidia e prisão no Paraguai",
           "p": "Xadrez Verbal",
           "d": "2026-11-17"
-        },
-        {
-          "i": 534,
-          "e": "Xadrez Verbal #482 Trump derrotado e crise no Paraguai",
-          "p": "Xadrez Verbal",
-          "d": "2026-11-07"
         }
       ]
     },
@@ -12784,8 +12784,8 @@
       "blurb": "US climate and energy policy.",
       "kind": "local",
       "facet": "local",
-      "count": 1052,
-      "hours": 37.57,
+      "count": 1053,
+      "hours": 37.67,
       "byYear": {
         "2019": 33,
         "2020": 44,
@@ -12794,12 +12794,12 @@
         "2023": 121,
         "2024": 109,
         "2025": 165,
-        "2026": 356
+        "2026": 357
       },
       "evidence": {
         "title": 22,
         "notes": 12,
-        "transcript": 1018
+        "transcript": 1019
       },
       "samples": [
         {
@@ -12812,6 +12812,12 @@
           "i": 35,
           "e": "Najib's Full Pardon Next? | Muhyiddin & Saddiq's CSA | EP 110",
           "p": "Are We OK?",
+          "d": "2026-12-25"
+        },
+        {
+          "i": 36,
+          "e": "A Start-Up Brought Prehistoric Wolves Back to Life. Or Did It?",
+          "p": "The Daily",
           "d": "2026-12-25"
         },
         {
@@ -12843,12 +12849,6 @@
           "e": "Fofocas do G20 - BP 1198",
           "p": "Petit Journal",
           "d": "2026-12-15"
-        },
-        {
-          "i": 198,
-          "e": "O avião misterioso - BP 1196",
-          "p": "Petit Journal",
-          "d": "2026-12-10"
         }
       ]
     },

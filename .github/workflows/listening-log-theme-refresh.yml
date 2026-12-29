@@ -44,14 +44,29 @@ jobs:
       - name: Install deps
         run: pip install -r requirements.txt
 
+      - name: Check out private transcript store
+        env:
+          PRIVATE_STORAGE_TOKEN: ${{ secrets.PRIVATE_STORAGE_TOKEN }}
+        if: env.PRIVATE_STORAGE_TOKEN != ''
+        uses: actions/checkout@v4
+        with:
+          repository: wlad-c/private-storage
+          token: ${{ secrets.PRIVATE_STORAGE_TOKEN }}
+          path: private-storage
+
       - name: Refresh themes if transcripts changed
         id: refresh
         env:
-          ADOPT_BRANCH: ${{ github.event.inputs.adopt_branch || 'cursor/xv-gemini-transcripts-8084' }}
+          ADOPT_BRANCH: ${{ github.event.inputs.adopt_branch || '' }}
           FORCE: ${{ github.event.inputs.force || 'false' }}
+          PRIVATE_STORAGE_TOKEN: ${{ secrets.PRIVATE_STORAGE_TOKEN }}
         run: |
           set -euo pipefail
-          ARGS=(python3 pocketcasts-history/scripts/refresh_themes_from_transcripts.py)
+          if [ -z "${PRIVATE_STORAGE_TOKEN}" ]; then
+            echo "PRIVATE_STORAGE_TOKEN is not set; refusing to rebuild stats from public transcript text."
+            exit 1
+          fi
+          ARGS=(python3 pocketcasts-history/scripts/refresh_themes_from_transcripts.py --private-store private-storage --skip-export)
           if [ -n "${ADOPT_BRANCH}" ]; then
             ARGS+=(--adopt-remote-branch "${ADOPT_BRANCH}")
           fi

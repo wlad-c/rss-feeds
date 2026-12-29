@@ -91,9 +91,28 @@ Daily sync must remap or rebuild index-keyed artifacts after rewriting
 the episode list. Theme refresh must rebuild when the episode digest changes,
 even if the transcript store fingerprint is unchanged.
 
+## Private transcript store
+
+New full transcripts stay in the private repository `wlad-c/private-storage`.
+Do not publish new episode text, NotebookLM packs, or transcript snippets to
+this public repository or GitHub Pages.
+
+Listening Log themes, theme weights, and the word cloud may be rebuilt from
+that private store:
+
+```bash
+python3 pocketcasts-history/scripts/refresh_themes_from_transcripts.py \
+  --private-store /path/to/private-storage --skip-export
+```
+
+`notes.json` may keep publisher show notes and transcript coverage flags only.
+GitHub Actions can read the private store only when the `rss-feeds` secret
+`PRIVATE_STORAGE_TOKEN` can read `wlad-c/private-storage`.
+
 ## Transcript folders (hard rule)
 
-Published transcripts live at https://wlad-c.github.io/rss-feeds/transcripts/.
+Already published transcripts remain at https://wlad-c.github.io/rss-feeds/transcripts/.
+Do not add new shows or new episode files there.
 The site is a catalog of per-show folders. Multiple agents harvest different
 shows, so each agent writes only into its own show folder.
 

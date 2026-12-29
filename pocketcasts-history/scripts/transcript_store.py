@@ -10,6 +10,7 @@ from __future__ import annotations
 import gzip
 import hashlib
 import json
+import os
 import shutil
 import sqlite3
 from pathlib import Path
@@ -19,8 +20,16 @@ REPO = ROOT.parent
 TABLES = ROOT / "tables"
 TRANSCRIPTS = ROOT / "transcripts"
 DB_PATH = TRANSCRIPTS / "full.sqlite"
+PRIVATE_WORKING_DB = TRANSCRIPTS / "private-working.sqlite"
 SNIPPET_CHARS = 900
+TRANSCRIPT_SRCS = {"transcript", "stt", "youtube"}
 _LFS_PREFIX = b"version https://git-lfs"
+
+
+def active_db_path() -> Path:
+    """Working transcript DB. Private refreshes point this at a local overlay."""
+    override = os.environ.get("LISTENING_LOG_TRANSCRIPT_DB")
+    return Path(override) if override else DB_PATH
 
 
 def sqlite_is_lfs_pointer(db_path: Path = DB_PATH) -> bool:
@@ -31,6 +40,7 @@ def sqlite_is_lfs_pointer(db_path: Path = DB_PATH) -> bool:
 
 
 def sqlite_ready(db_path: Path = DB_PATH) -> bool:
+    db_path = active_db_path() if db_path == DB_PATH else db_path
     return (
         db_path.exists()
         and db_path.stat().st_size > 1024
@@ -95,6 +105,7 @@ def _write_sidecar(db_path: Path, content: str) -> None:
 
 def content_digest(db_path: Path = DB_PATH) -> str:
     """Digest of the stored rows, independent of SQLite file layout."""
+    db_path = active_db_path() if db_path == DB_PATH else db_path
     conn = sqlite3.connect(db_path)
     h = hashlib.sha256()
     try:
@@ -137,6 +148,7 @@ def _inflate(paths: list[Path], dest: Path) -> None:
 
 
 def ensure_sqlite_materialized(db_path: Path = DB_PATH) -> bool:
+    db_path = active_db_path() if db_path == DB_PATH else db_path
     """Restore the working full.sqlite from the committed compressed archive.
 
     full.sqlite itself is a local working copy and is not committed. The
@@ -232,8 +244,9 @@ def _norm(s: str | None) -> str:
 
 
 def connect(db_path: Path = DB_PATH) -> sqlite3.Connection:
+    db_path = active_db_path() if db_path == DB_PATH else db_path
     TRANSCRIPTS.mkdir(parents=True, exist_ok=True)
-    if db_path == DB_PATH and not sqlite_ready(db_path):
+    if db_path == active_db_path() and not sqlite_ready(db_path):
         ensure_sqlite_materialized(db_path)
     # timeout helps when parallel harvest workers commit concurrently
     conn = sqlite3.connect(db_path, timeout=60)
@@ -628,7 +641,12 @@ def write_slim_notes(
     for idx, podcast, episode, src, url, chars, text in conn.execute(
         "SELECT episode_idx, podcast, episode, src, url, chars, text FROM transcripts"
     ):
-        snip, truncated = snippet(text)
+        # Full transcripts stay in the private store. Pages may keep only
+        # publisher show notes, plus coverage flags for transcript rows.
+        if src in TRANSCRIPT_SRCS:
+            snip, truncated = "", False
+        else:
+            snip, truncated = snippet(text)
         notes[str(idx)] = {
             "src": src,
             "text": snip,
@@ -675,8 +693,8 @@ def write_slim_notes(
         "snippetChars": SNIPPET_CHARS,
         "store": "transcripts/full.sqlite",
         "note": (
-            "notes.json holds searchable snippets for Pages. "
-            "Full text is in transcripts/full.sqlite (not shipped to docs/)."
+            "notes.json keeps publisher show notes and transcript coverage flags. "
+            "Full transcript text stays in the private store and is not shipped to Pages."
         ),
     }
     meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
