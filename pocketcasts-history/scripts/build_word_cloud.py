@@ -1100,12 +1100,13 @@ def main() -> None:
     scrub = load_scrub_patterns()
     tx_map: dict[tuple[str, str], str] = {}
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from transcript_store import content_digest, ensure_sqlite_materialized
+    from transcript_store import active_db_path, content_digest, ensure_sqlite_materialized
 
+    db_path = active_db_path()
     transcript_digest = ""
-    if ensure_sqlite_materialized(DB_PATH):
-        transcript_digest = content_digest(DB_PATH)
-        conn = sqlite3.connect(DB_PATH)
+    if ensure_sqlite_materialized(db_path):
+        transcript_digest = content_digest(db_path)
+        conn = sqlite3.connect(db_path)
         try:
             tx_map = load_transcript_map(conn)
         finally:

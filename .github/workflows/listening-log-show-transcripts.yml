@@ -44,12 +44,27 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
 
-      - name: Follow published shows
+      - name: Check out private transcript store
+        env:
+          PRIVATE_STORAGE_TOKEN: ${{ secrets.PRIVATE_STORAGE_TOKEN }}
+        if: env.PRIVATE_STORAGE_TOKEN != ''
+        uses: actions/checkout@v4
+        with:
+          repository: wlad-c/private-storage
+          token: ${{ secrets.PRIVATE_STORAGE_TOKEN }}
+          path: private-storage
+
+      - name: Refresh stats from the private transcript store
+        env:
+          PRIVATE_STORAGE_TOKEN: ${{ secrets.PRIVATE_STORAGE_TOKEN }}
         run: |
           set -euo pipefail
-          python3 pocketcasts-history/scripts/transcript_store.py load
-          python3 pocketcasts-history/scripts/publish_followed_transcripts.py \
-            --max-episodes 4
+          if [ -z "${PRIVATE_STORAGE_TOKEN}" ]; then
+            echo "PRIVATE_STORAGE_TOKEN is not set; skipping public transcript harvest."
+            exit 0
+          fi
+          python3 pocketcasts-history/scripts/refresh_themes_from_transcripts.py \
+            --private-store private-storage --skip-export
           python3 pocketcasts-history/scripts/audit_transcript_alignment.py
           python3 pocketcasts-history/scripts/test_episode_index_align.py
           python3 pocketcasts-history/scripts/test_export_transcripts.py

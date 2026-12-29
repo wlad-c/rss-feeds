@@ -60,10 +60,11 @@ def main() -> None:
     total_poison = 0
 
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from transcript_store import ensure_sqlite_materialized, sqlite_ready
+    from transcript_store import active_db_path, ensure_sqlite_materialized, sqlite_ready
 
-    if ensure_sqlite_materialized() and sqlite_ready(DB):
-        conn = sqlite3.connect(DB)
+    db = active_db_path()
+    if ensure_sqlite_materialized(db) and sqlite_ready(db):
+        conn = sqlite3.connect(db)
         pairs = [
             (int(i), p, e)
             for i, p, e in conn.execute(
