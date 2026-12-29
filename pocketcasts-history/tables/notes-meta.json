@@ -1,19 +1,19 @@
 {
   "totalEpisodes": 22748,
-  "withAnyText": 14765,
-  "withPublisherOrSttTranscript": 11395,
-  "withLongText2000plus": 11633,
-  "pctAnyText": 64.91,
-  "pctTranscript": 50.09,
-  "pctLongText": 51.14,
+  "withAnyText": 14768,
+  "withPublisherOrSttTranscript": 11398,
+  "withLongText2000plus": 11636,
+  "pctAnyText": 64.92,
+  "pctTranscript": 50.11,
+  "pctLongText": 51.15,
   "bySrc": {
     "show-notes": {
       "count": 3370,
       "chars": 3394027
     },
     "stt": {
-      "count": 6552,
-      "chars": 146117314
+      "count": 6555,
+      "chars": 146265858
     },
     "transcript": {
       "count": 1706,
@@ -24,7 +24,7 @@
       "chars": 120183378
     }
   },
-  "notesStored": 14811,
+  "notesStored": 14814,
   "snippetChars": 900,
   "store": "transcripts/full.sqlite",
   "note": "notes.json holds searchable snippets for Pages. Full text is in transcripts/full.sqlite (not shipped to docs/)."
