@@ -1,30 +1,30 @@
 {
-  "totalEpisodes": 22748,
-  "withAnyText": 15366,
-  "withPublisherOrSttTranscript": 12007,
-  "withLongText2000plus": 12251,
-  "pctAnyText": 67.55,
-  "pctTranscript": 52.78,
-  "pctLongText": 53.86,
+  "totalEpisodes": 22760,
+  "withAnyText": 14768,
+  "withPublisherOrSttTranscript": 11398,
+  "withLongText2000plus": 11636,
+  "pctAnyText": 64.89,
+  "pctTranscript": 50.08,
+  "pctLongText": 51.12,
   "bySrc": {
     "show-notes": {
-      "count": 3359,
-      "chars": 3386250
+      "count": 3370,
+      "chars": 3394027
     },
     "stt": {
-      "count": 7170,
-      "chars": 161861225
+      "count": 6555,
+      "chars": 146265858
     },
     "transcript": {
       "count": 1706,
       "chars": 32449097
     },
     "youtube": {
-      "count": 3131,
-      "chars": 120179108
+      "count": 3137,
+      "chars": 120183378
     }
   },
-  "notesStored": 15374,
+  "notesStored": 14776,
   "snippetChars": 900,
   "store": "transcripts/full.sqlite",
   "note": "notes.json keeps publisher show notes and transcript coverage flags. Full transcript text stays in the private store and is not shipped to Pages."
